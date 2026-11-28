@@ -1,0 +1,38 @@
+model,gpu,torch_version,precision,use_cache,input_tokens,output_tokens,max_new_tokens,reached_token_limit,latency_seconds,tokens_per_second,peak_allocated_gib,peak_reserved_gib,started_at,ended_at,response,configuration,bnb_version,load_time_seconds,model_allocated_mib,model_reserved_mib,loading_peak_mib,model_footprint_mib,int8_layers,int4_layers,hidden_size,num_hidden_layers,num_attention_heads,num_key_value_heads,category,prompt,run,experiment_id,random_seed,status
+Qwen/Qwen2.5-1.5B-Instruct,NVIDIA GeForce RTX 3050 Laptop GPU,2.11.0+cu128,torch.float16,True,33,128,128,True,9.481981999999334,13.499287385275462,1.1506743431091309,1.201171875,2026-11-27T21:44:23.003+05:30,2026-11-27T21:44:32.486+05:30,"To calculate the cosine similarity between two tensors in PyTorch, you can use the `torch.nn.functional.cosine_similarity` function. This function computes the cosine similarity between each pair of vectors from the input tensors and returns a tensor containing these similarities.
+
+Here's how you can implement this:
+
+```python
+import torch
+
+def calculate_cosine_similarity(tensor1, tensor2):
+    """"""
+    Calculate the cosine similarity between two tensors.
+    
+    Parameters:
+        tensor1 (torch.Tensor): The first tensor.
+        tensor2 (torch.Tensor): The second tensor.
+        
+    Returns:
+        torch.Tensor: A 1-D tensor containing the cosine",nf4,0.50.2,7.323395499999606,1159.59130859375,1220.0,1209.126953125,1070.151611328125,0,196,1536,28,12,2,coding,Write a Python function to calculate cosine similarity using PyTorch.,1,1,42,success
+Qwen/Qwen2.5-1.5B-Instruct,NVIDIA GeForce RTX 3050 Laptop GPU,2.11.0+cu128,torch.float16,True,35,128,128,True,9.81754109999929,13.037887867870426,1.150766372680664,1.201171875,2026-11-27T21:44:32.500+05:30,2026-11-27T21:44:42.317+05:30,"LoRA (Low-Rank Auto-Encoder) and QLoRA (Quantized Low-Rank Auto-Encoder) are both techniques used in deep learning for improving model efficiency, especially on resource-constrained devices like mobile phones or embedded systems.
+
+### LoRA
+
+**LoRA** stands for **Low-Rank Auto-Encoder**, which is a technique that reduces the number of parameters in a neural network by approximating it with a lower-rank matrix. This approach allows the model to be trained more efficiently using fewer parameters while still achieving good performance. The key idea behind LoRA is to approximate the original high-dimensional input space with a",nf4,0.50.2,7.323395499999606,1159.59130859375,1220.0,1209.126953125,1070.151611328125,0,196,1536,28,12,2,technical,Explain the difference between LoRA and QLoRA fine-tuning.,1,2,42,success
+Qwen/Qwen2.5-1.5B-Instruct,NVIDIA GeForce RTX 3050 Laptop GPU,2.11.0+cu128,torch.float16,True,45,128,128,True,7.3820023000007495,17.339468994745097,1.1512246131896973,1.201171875,2026-11-27T21:44:42.322+05:30,2026-11-27T21:44:49.704+05:30,"To calculate the approximate memory required to store the weights of a model with 500 million parameters, we need to consider that each parameter is typically represented using 4 bytes (since FP16 stands for ""Half Precision"" or ""Float16"").
+
+Here's how you can do it:
+
+1. **Calculate the total number of bytes needed:**
+   - Each parameter uses 4 bytes.
+   - There are 500 million parameters.
+
+\[
+\text{Total bytes} = \text{Number of parameters} \times \text{Bytes per parameter}
+\]
+
+\[
+\text{Total bytes} =",nf4,0.50.2,7.323395499999606,1159.59130859375,1220.0,1209.126953125,1070.151611328125,0,196,1536,28,12,2,reasoning,A model has 500 million parameters stored in FP16. Calculate the approximate memory required to store its weights.,1,3,42,success
+Qwen/Qwen2.5-1.5B-Instruct,NVIDIA GeForce RTX 3050 Laptop GPU,2.11.0+cu128,torch.float16,True,28,92,128,False,7.803278499999578,11.789916251227606,1.1487951278686523,1.201171875,2026-11-27T21:44:49.707+05:30,2026-11-27T21:44:57.510+05:30,"Artificial Intelligence (AI) is a branch of computer science that focuses on creating intelligent machines capable of performing tasks that typically require human intelligence, such as learning, reasoning, and problem-solving. It involves the development of algorithms and models that enable computers to analyze data, make decisions, and perform complex tasks without explicit programming. AI systems can be categorized into various types based on their capabilities, including machine learning, natural language processing, robotics, and expert systems.",nf4,0.50.2,7.323395499999606,1159.59130859375,1220.0,1209.126953125,1070.151611328125,0,196,1536,28,12,2,knowledge,Explain artificial intelligence in three sentences.,1,4,42,success

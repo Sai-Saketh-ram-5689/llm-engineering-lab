@@ -1,0 +1,156 @@
+model,input_tokens,output_tokens,ttft_ms,tpot_ms,latency_seconds,tokens_per_second,decode_throughput,peak_allocated_gib,response,experiment_id,category,run
+Qwen/Qwen2.5-0.5B-Instruct,45,128,122.03640001825988,78.22621889746065,10.05755989998579,12.726744983162451,12.783437753917331,0.9418272972106934,"To calculate the approximate memory required to store the weights of a model with 500 million parameters using Floating-Point 16 (FP16) precision, we need to consider several factors:
+
+1. **Precision**: FP16 is a form of floating-point representation that uses half as many bits for the exponent and mantissa compared to standard IEEE 754 single-precision (32-bit). This means it can represent values more precisely.
+
+2. **Number of Parameters**: The number of parameters is given as 500 million.
+
+### Step-by-Step Calculation
+
+#### 1. Convert Parameters to Bits",1,reasoning,5
+Qwen/Qwen2.5-0.5B-Instruct,35,128,100.67040001740679,67.71838188943211,8.701966599968728,14.709318695898006,14.767039201154574,0.9416027069091797,"LoRA (Local Robustness for Fine-Tuning) and QLoRA (Quantized Local Robustness for Fine-Tuning) are two different approaches to fine-tuning models in deep learning, particularly for pre-trained models like VGG16 or ResNet50.
+
+### LoRA
+
+**LoRA is a technique that allows you to fine-tune a pre-trained model by adding local modifications to it. This means that instead of using the entire original model, you can modify only a small part of it. The idea behind LoRA is to make the model more robust to variations in input data while still retaining its general",2,technical,1
+Qwen/Qwen2.5-0.5B-Instruct,33,128,126.46030000178143,87.21902519675324,11.20442299998831,11.424059944910464,11.465388402864486,0.9415578842163086,"To calculate the cosine similarity between two tensors in PyTorch, you can use the `torch.cosine_similarity` function from the `torch.nn.functional` module. This function computes the cosine of the angle between two vectors and returns a tensor where each element represents the cosine similarity between corresponding elements of the input tensors.
+
+Here's how you can implement this:
+
+```python
+import torch
+
+def calculate_cosine_similarity(tensor1, tensor2):
+    """"""
+    Calculate the cosine similarity between two tensors.
+    
+    Parameters:
+    - tensor1: A PyTorch tensor.
+    - tensor2: Another PyTorch tensor.
+    
+    Returns",3,coding,5
+Qwen/Qwen2.5-0.5B-Instruct,28,100,112.39579995162785,75.46918888898529,7.584705999994185,13.184426660713898,13.250440540324261,0.9408268928527832,"Artificial Intelligence (AI) is the simulation of human intelligence processes by computer systems, particularly in tasks that typically require human-like skills such as visual perception, speech recognition, decision-making, and language translation. AI involves developing algorithms and models that can learn from data, adapt to new situations, and perform tasks with high levels of accuracy and efficiency. This technology has numerous applications across various industries, including healthcare, finance, transportation, and entertainment, where it helps automate complex processes and improve decision-making.",4,knowledge,5
+Qwen/Qwen2.5-0.5B-Instruct,35,128,84.04940000036731,72.1952401570917,9.254019999993034,13.831826600774189,13.851328672417615,0.9416027069091797,"LoRA (Local Robustness for Fine-Tuning) and QLoRA (Quantized Local Robustness for Fine-Tuning) are two different approaches to fine-tuning models in deep learning, particularly for pre-trained models like VGG16 or ResNet50.
+
+### LoRA
+
+**LoRA is a technique that allows you to fine-tune a pre-trained model by adding local modifications to it. This means that instead of using the entire original model, you can modify only a small part of it. The idea behind LoRA is to make the model more robust to variations in input data while still retaining its general",5,technical,5
+Qwen/Qwen2.5-0.5B-Instruct,33,128,84.09800002118573,71.87571811011266,9.213267000042833,13.893008853363842,13.91290447307967,0.9415578842163086,"To calculate the cosine similarity between two tensors in PyTorch, you can use the `torch.cosine_similarity` function from the `torch.nn.functional` module. This function computes the cosine of the angle between two vectors and returns a tensor where each element represents the cosine similarity between corresponding elements of the input tensors.
+
+Here's how you can implement this:
+
+```python
+import torch
+
+def calculate_cosine_similarity(tensor1, tensor2):
+    """"""
+    Calculate the cosine similarity between two tensors.
+    
+    Parameters:
+    - tensor1: A PyTorch tensor.
+    - tensor2: Another PyTorch tensor.
+    
+    Returns",6,coding,4
+Qwen/Qwen2.5-0.5B-Instruct,45,128,79.0745000122115,73.67533937006763,9.436616700026207,13.564183442954139,13.573062690312817,0.9418272972106934,"To calculate the approximate memory required to store the weights of a model with 500 million parameters using Floating-Point 16 (FP16) precision, we need to consider several factors:
+
+1. **Precision**: FP16 is a form of floating-point representation that uses half as many bits for the exponent and mantissa compared to standard IEEE 754 single-precision (32-bit). This means it can represent values more precisely.
+
+2. **Number of Parameters**: The number of parameters is given as 500 million.
+
+### Step-by-Step Calculation
+
+#### 1. Convert Parameters to Bits",7,reasoning,1
+Qwen/Qwen2.5-0.5B-Instruct,45,128,89.6418999764137,72.45720551197057,9.292191799962893,13.775006237011933,13.801249895495777,0.9418272972106934,"To calculate the approximate memory required to store the weights of a model with 500 million parameters using Floating-Point 16 (FP16) precision, we need to consider several factors:
+
+1. **Precision**: FP16 is a form of floating-point representation that uses half as many bits for the exponent and mantissa compared to standard IEEE 754 single-precision (32-bit). This means it can represent values more precisely.
+
+2. **Number of Parameters**: The number of parameters is given as 500 million.
+
+### Step-by-Step Calculation
+
+#### 1. Convert Parameters to Bits",8,reasoning,4
+Qwen/Qwen2.5-0.5B-Instruct,35,128,84.31839995319024,75.26983543322972,9.644518599961884,13.271787354996222,13.285534560349596,0.9416027069091797,"LoRA (Local Robustness for Fine-Tuning) and QLoRA (Quantized Local Robustness for Fine-Tuning) are two different approaches to fine-tuning models in deep learning, particularly for pre-trained models like VGG16 or ResNet50.
+
+### LoRA
+
+**LoRA is a technique that allows you to fine-tune a pre-trained model by adding local modifications to it. This means that instead of using the entire original model, you can modify only a small part of it. The idea behind LoRA is to make the model more robust to variations in input data while still retaining its general",9,technical,2
+Qwen/Qwen2.5-0.5B-Instruct,33,128,89.11270002136007,74.35022677133578,9.532831899996381,13.427279673320221,13.449858102995453,0.9415578842163086,"To calculate the cosine similarity between two tensors in PyTorch, you can use the `torch.cosine_similarity` function from the `torch.nn.functional` module. This function computes the cosine of the angle between two vectors and returns a tensor where each element represents the cosine similarity between corresponding elements of the input tensors.
+
+Here's how you can implement this:
+
+```python
+import torch
+
+def calculate_cosine_similarity(tensor1, tensor2):
+    """"""
+    Calculate the cosine similarity between two tensors.
+    
+    Parameters:
+    - tensor1: A PyTorch tensor.
+    - tensor2: Another PyTorch tensor.
+    
+    Returns",10,coding,3
+Qwen/Qwen2.5-0.5B-Instruct,45,128,72.37030001124367,74.89056220483475,9.584197100019082,13.355317995259629,13.352817371898999,0.9418272972106934,"To calculate the approximate memory required to store the weights of a model with 500 million parameters using Floating-Point 16 (FP16) precision, we need to consider several factors:
+
+1. **Precision**: FP16 is a form of floating-point representation that uses half as many bits for the exponent and mantissa compared to standard IEEE 754 single-precision (32-bit). This means it can represent values more precisely.
+
+2. **Number of Parameters**: The number of parameters is given as 500 million.
+
+### Step-by-Step Calculation
+
+#### 1. Convert Parameters to Bits",11,reasoning,3
+Qwen/Qwen2.5-0.5B-Instruct,33,128,89.31939996546134,76.24638976399076,9.773123599996325,13.097143271578815,13.115375076713137,0.9415578842163086,"To calculate the cosine similarity between two tensors in PyTorch, you can use the `torch.cosine_similarity` function from the `torch.nn.functional` module. This function computes the cosine of the angle between two vectors and returns a tensor where each element represents the cosine similarity between corresponding elements of the input tensors.
+
+Here's how you can implement this:
+
+```python
+import torch
+
+def calculate_cosine_similarity(tensor1, tensor2):
+    """"""
+    Calculate the cosine similarity between two tensors.
+    
+    Parameters:
+    - tensor1: A PyTorch tensor.
+    - tensor2: Another PyTorch tensor.
+    
+    Returns",12,coding,1
+Qwen/Qwen2.5-0.5B-Instruct,28,100,82.9721000045538,71.82771111121212,7.194306500023231,13.899880412333989,13.922203346444968,0.9408268928527832,"Artificial Intelligence (AI) is the simulation of human intelligence processes by computer systems, particularly in tasks that typically require human-like skills such as visual perception, speech recognition, decision-making, and language translation. AI involves developing algorithms and models that can learn from data, adapt to new situations, and perform tasks with high levels of accuracy and efficiency. This technology has numerous applications across various industries, including healthcare, finance, transportation, and entertainment, where it helps automate complex processes and improve decision-making.",13,knowledge,2
+Qwen/Qwen2.5-0.5B-Instruct,33,128,83.31760001601651,67.56248110245296,8.665107199980412,14.771888800208883,14.80111422319707,0.9415578842163086,"To calculate the cosine similarity between two tensors in PyTorch, you can use the `torch.cosine_similarity` function from the `torch.nn.functional` module. This function computes the cosine of the angle between two vectors and returns a tensor where each element represents the cosine similarity between corresponding elements of the input tensors.
+
+Here's how you can implement this:
+
+```python
+import torch
+
+def calculate_cosine_similarity(tensor1, tensor2):
+    """"""
+    Calculate the cosine similarity between two tensors.
+    
+    Parameters:
+    - tensor1: A PyTorch tensor.
+    - tensor2: Another PyTorch tensor.
+    
+    Returns",14,coding,2
+Qwen/Qwen2.5-0.5B-Instruct,28,100,89.00660002836958,67.75304242425288,6.797297700017225,14.711728750639624,14.759484802737656,0.9408268928527832,"Artificial Intelligence (AI) is the simulation of human intelligence processes by computer systems, particularly in tasks that typically require human-like skills such as visual perception, speech recognition, decision-making, and language translation. AI involves developing algorithms and models that can learn from data, adapt to new situations, and perform tasks with high levels of accuracy and efficiency. This technology has numerous applications across various industries, including healthcare, finance, transportation, and entertainment, where it helps automate complex processes and improve decision-making.",15,knowledge,3
+Qwen/Qwen2.5-0.5B-Instruct,45,128,80.97280003130436,72.49158267692597,9.288151199987624,13.780998741727046,13.794705027433475,0.9418272972106934,"To calculate the approximate memory required to store the weights of a model with 500 million parameters using Floating-Point 16 (FP16) precision, we need to consider several factors:
+
+1. **Precision**: FP16 is a form of floating-point representation that uses half as many bits for the exponent and mantissa compared to standard IEEE 754 single-precision (32-bit). This means it can represent values more precisely.
+
+2. **Number of Parameters**: The number of parameters is given as 500 million.
+
+### Step-by-Step Calculation
+
+#### 1. Convert Parameters to Bits",16,reasoning,2
+Qwen/Qwen2.5-0.5B-Instruct,35,128,100.88089999044314,80.71785196881946,10.353759200021159,12.362659544925327,12.388833146678513,0.9416027069091797,"LoRA (Local Robustness for Fine-Tuning) and QLoRA (Quantized Local Robustness for Fine-Tuning) are two different approaches to fine-tuning models in deep learning, particularly for pre-trained models like VGG16 or ResNet50.
+
+### LoRA
+
+**LoRA is a technique that allows you to fine-tune a pre-trained model by adding local modifications to it. This means that instead of using the entire original model, you can modify only a small part of it. The idea behind LoRA is to make the model more robust to variations in input data while still retaining its general",17,technical,3
+Qwen/Qwen2.5-0.5B-Instruct,35,128,146.95070002926514,78.11884960621654,10.068821499997284,12.712510595210624,12.801007759853418,0.9416027069091797,"LoRA (Local Robustness for Fine-Tuning) and QLoRA (Quantized Local Robustness for Fine-Tuning) are two different approaches to fine-tuning models in deep learning, particularly for pre-trained models like VGG16 or ResNet50.
+
+### LoRA
+
+**LoRA is a technique that allows you to fine-tune a pre-trained model by adding local modifications to it. This means that instead of using the entire original model, you can modify only a small part of it. The idea behind LoRA is to make the model more robust to variations in input data while still retaining its general",18,technical,4
+Qwen/Qwen2.5-0.5B-Instruct,28,100,94.32809997815639,56.90046868668022,5.728186399966944,17.45753245749424,17.574547680906697,0.9408268928527832,"Artificial Intelligence (AI) is the simulation of human intelligence processes by computer systems, particularly in tasks that typically require human-like skills such as visual perception, speech recognition, decision-making, and language translation. AI involves developing algorithms and models that can learn from data, adapt to new situations, and perform tasks with high levels of accuracy and efficiency. This technology has numerous applications across various industries, including healthcare, finance, transportation, and entertainment, where it helps automate complex processes and improve decision-making.",19,knowledge,1
+Qwen/Qwen2.5-0.5B-Instruct,28,100,76.63330005016178,71.5044505048703,7.156388400006108,13.973528882238233,13.985143483228194,0.9408268928527832,"Artificial Intelligence (AI) is the simulation of human intelligence processes by computer systems, particularly in tasks that typically require human-like skills such as visual perception, speech recognition, decision-making, and language translation. AI involves developing algorithms and models that can learn from data, adapt to new situations, and perform tasks with high levels of accuracy and efficiency. This technology has numerous applications across various industries, including healthcare, finance, transportation, and entertainment, where it helps automate complex processes and improve decision-making.",20,knowledge,4

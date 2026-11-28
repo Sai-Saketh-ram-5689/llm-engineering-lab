@@ -1,0 +1,220 @@
+model,gpu,torch_version,precision,use_cache,input_tokens,output_tokens,max_new_tokens,reached_token_limit,latency_seconds,tokens_per_second,peak_allocated_gib,peak_reserved_gib,started_at,ended_at,response,configuration,bnb_version,load_time_seconds,model_allocated_mib,model_reserved_mib,loading_peak_mib,model_footprint_mib,int8_layers,int4_layers,hidden_size,num_hidden_layers,num_attention_heads,num_key_value_heads,category,prompt,run,experiment_id,random_seed,status
+Qwen/Qwen2.5-1.5B-Instruct,NVIDIA GeForce RTX 3050 Laptop GPU,2.11.0+cu128,torch.float16,True,33,256,256,True,11.158657500000118,22.941827903580453,1.156541347503662,1.203125,2026-11-27T22:04:45.665+05:30,2026-11-27T22:04:56.825+05:30,"To calculate the cosine similarity between two tensors in PyTorch, you can use the `torch.nn.functional.cosine_similarity` function. This function computes the cosine similarity between each pair of vectors from the input tensors and returns a tensor containing these similarities.
+
+Here's how you can implement this:
+
+```python
+import torch
+
+def calculate_cosine_similarity(tensor1, tensor2):
+    """"""
+    Calculate the cosine similarity between two tensors.
+    
+    Parameters:
+        tensor1 (torch.Tensor): The first tensor.
+        tensor2 (torch.Tensor): The second tensor.
+        
+    Returns:
+        torch.Tensor: A 1-D tensor containing the cosine similarity values for each pair of vectors.
+    """"""
+    # Ensure that both inputs are tensors
+    if not isinstance(tensor1, torch.Tensor) or not isinstance(tensor2, torch.Tensor):
+        raise ValueError(""Both inputs must be torch.Tensor objects."")
+    
+    # Compute the cosine similarity
+    similarity = torch.nn.functional.cosine_similarity(tensor1, tensor2)
+    
+    return similarity
+
+# Example usage
+tensor_a = torch.tensor([1.0, 2.0, 3.0])
+tensor_b = torch.tensor([4.0, 5.0, 6.0])
+
+cosine_similarities =",nf4,0.50.2,2.456355500000427,1159.59130859375,1220.0,1209.126953125,1070.151611328125,0,196,1536,28,12,2,coding,Write a Python function to calculate cosine similarity using PyTorch.,2,1,42,success
+Qwen/Qwen2.5-1.5B-Instruct,NVIDIA GeForce RTX 3050 Laptop GPU,2.11.0+cu128,torch.float16,True,35,256,256,True,11.522563299999092,22.21727868485827,1.1566333770751953,1.203125,2026-11-27T22:04:56.828+05:30,2026-11-27T22:05:08.350+05:30,"LoRA (Low-Rank Auto-Encoder) and QLoRA (Quantized Low-Rank Auto-Encoder) are both techniques used in deep learning for improving model efficiency, especially on resource-constrained devices like mobile phones or embedded systems.
+
+### LoRA
+
+**LoRA** stands for **Low-Rank Auto-Encoder**, which is a technique that reduces the number of parameters in a neural network by approximating it with a lower-rank matrix. This approach allows the model to be trained more efficiently using fewer parameters while still achieving good performance. The key idea behind LoRA is to approximate the original high-dimensional input space with a much smaller low-dimensional latent space, where the model can operate more efficiently.
+
+#### How LoRA Works:
+1. **Parameter Reduction**: By reducing the number of parameters, LoRA significantly decreases the computational complexity required during training.
+2. **Efficient Inference**: During inference, the model operates directly on the reduced representation without needing to map back into the full feature space.
+3. **Memory Efficiency**: Since less data needs to be stored and processed at any given time, LoRA can lead to significant memory savings.
+
+### QLoRA
+
+**QLoRA** (Quantized Low-Rank Auto-Encoder) is a variant of",nf4,0.50.2,2.456355500000427,1159.59130859375,1220.0,1209.126953125,1070.151611328125,0,196,1536,28,12,2,technical,Explain the difference between LoRA and QLoRA fine-tuning.,3,2,42,success
+Qwen/Qwen2.5-1.5B-Instruct,NVIDIA GeForce RTX 3050 Laptop GPU,2.11.0+cu128,torch.float16,True,28,92,256,False,4.018860100000893,22.892063349002758,1.1487951278686523,1.203125,2026-11-27T22:05:08.354+05:30,2026-11-27T22:05:12.373+05:30,"Artificial Intelligence (AI) is a branch of computer science that focuses on creating intelligent machines capable of performing tasks that typically require human intelligence, such as learning, reasoning, and problem-solving. It involves the development of algorithms and models that enable computers to analyze data, make decisions, and perform complex tasks without explicit programming. AI systems can be categorized into various types based on their capabilities, including machine learning, natural language processing, robotics, and expert systems.",nf4,0.50.2,2.456355500000427,1159.59130859375,1220.0,1209.126953125,1070.151611328125,0,196,1536,28,12,2,knowledge,Explain artificial intelligence in three sentences.,3,3,42,success
+Qwen/Qwen2.5-1.5B-Instruct,NVIDIA GeForce RTX 3050 Laptop GPU,2.11.0+cu128,torch.float16,True,33,256,256,True,11.384696299999632,22.486326666439776,1.156541347503662,1.203125,2026-11-27T22:05:12.376+05:30,2026-11-27T22:05:23.762+05:30,"To calculate the cosine similarity between two tensors in PyTorch, you can use the `torch.nn.functional.cosine_similarity` function. This function computes the cosine similarity between each pair of vectors from the input tensors and returns a tensor containing these similarities.
+
+Here's how you can implement this:
+
+```python
+import torch
+
+def calculate_cosine_similarity(tensor1, tensor2):
+    """"""
+    Calculate the cosine similarity between two tensors.
+    
+    Parameters:
+        tensor1 (torch.Tensor): The first tensor.
+        tensor2 (torch.Tensor): The second tensor.
+        
+    Returns:
+        torch.Tensor: A 1-D tensor containing the cosine similarity values for each pair of vectors.
+    """"""
+    # Ensure that both inputs are tensors
+    if not isinstance(tensor1, torch.Tensor) or not isinstance(tensor2, torch.Tensor):
+        raise ValueError(""Both inputs must be torch.Tensor objects."")
+    
+    # Compute the cosine similarity
+    similarity = torch.nn.functional.cosine_similarity(tensor1, tensor2)
+    
+    return similarity
+
+# Example usage
+tensor_a = torch.tensor([1.0, 2.0, 3.0])
+tensor_b = torch.tensor([4.0, 5.0, 6.0])
+
+cosine_similarities =",nf4,0.50.2,2.456355500000427,1159.59130859375,1220.0,1209.126953125,1070.151611328125,0,196,1536,28,12,2,coding,Write a Python function to calculate cosine similarity using PyTorch.,3,4,42,success
+Qwen/Qwen2.5-1.5B-Instruct,NVIDIA GeForce RTX 3050 Laptop GPU,2.11.0+cu128,torch.float16,True,45,256,256,True,11.097293199998603,23.06868849784308,1.1570916175842285,1.203125,2026-11-27T22:05:23.765+05:30,2026-11-27T22:05:34.862+05:30,"To calculate the approximate memory required to store the weights of a model with 500 million parameters, we need to consider that each parameter is typically represented using 4 bytes (since FP16 stands for ""Half Precision"" or ""Float16"").
+
+Here's how you can do it:
+
+1. **Calculate the total number of bytes needed:**
+   - Each parameter uses 4 bytes.
+   - There are 500 million parameters.
+
+\[
+\text{Total bytes} = \text{Number of parameters} \times \text{Bytes per parameter}
+\]
+
+\[
+\text{Total bytes} = 500,000,000 \times 4 = 2,000,000,000 \text{ bytes}
+\]
+
+2. **Convert the total bytes into gigabytes (GB):**
+
+Since there are \(1,073,741,824\) bytes in one GB:
+
+\[
+\text{Total GB} = \frac{\text{Total bytes}}{1,073,741,824}
+\]
+
+\[
+\text{Total GB} = \frac{2,000,0",nf4,0.50.2,2.456355500000427,1159.59130859375,1220.0,1209.126953125,1070.151611328125,0,196,1536,28,12,2,reasoning,A model has 500 million parameters stored in FP16. Calculate the approximate memory required to store its weights.,1,5,42,success
+Qwen/Qwen2.5-1.5B-Instruct,NVIDIA GeForce RTX 3050 Laptop GPU,2.11.0+cu128,torch.float16,True,33,256,256,True,11.075227699999232,23.114648920492872,1.156541347503662,1.203125,2026-11-27T22:05:34.865+05:30,2026-11-27T22:05:45.941+05:30,"To calculate the cosine similarity between two tensors in PyTorch, you can use the `torch.nn.functional.cosine_similarity` function. This function computes the cosine similarity between each pair of vectors from the input tensors and returns a tensor containing these similarities.
+
+Here's how you can implement this:
+
+```python
+import torch
+
+def calculate_cosine_similarity(tensor1, tensor2):
+    """"""
+    Calculate the cosine similarity between two tensors.
+    
+    Parameters:
+        tensor1 (torch.Tensor): The first tensor.
+        tensor2 (torch.Tensor): The second tensor.
+        
+    Returns:
+        torch.Tensor: A 1-D tensor containing the cosine similarity values for each pair of vectors.
+    """"""
+    # Ensure that both inputs are tensors
+    if not isinstance(tensor1, torch.Tensor) or not isinstance(tensor2, torch.Tensor):
+        raise ValueError(""Both inputs must be torch.Tensor objects."")
+    
+    # Compute the cosine similarity
+    similarity = torch.nn.functional.cosine_similarity(tensor1, tensor2)
+    
+    return similarity
+
+# Example usage
+tensor_a = torch.tensor([1.0, 2.0, 3.0])
+tensor_b = torch.tensor([4.0, 5.0, 6.0])
+
+cosine_similarities =",nf4,0.50.2,2.456355500000427,1159.59130859375,1220.0,1209.126953125,1070.151611328125,0,196,1536,28,12,2,coding,Write a Python function to calculate cosine similarity using PyTorch.,1,6,42,success
+Qwen/Qwen2.5-1.5B-Instruct,NVIDIA GeForce RTX 3050 Laptop GPU,2.11.0+cu128,torch.float16,True,45,256,256,True,11.40470920000007,22.446867825441654,1.1570916175842285,1.203125,2026-11-27T22:05:45.944+05:30,2026-11-27T22:05:57.348+05:30,"To calculate the approximate memory required to store the weights of a model with 500 million parameters, we need to consider that each parameter is typically represented using 4 bytes (since FP16 stands for ""Half Precision"" or ""Float16"").
+
+Here's how you can do it:
+
+1. **Calculate the total number of bytes needed:**
+   - Each parameter uses 4 bytes.
+   - There are 500 million parameters.
+
+\[
+\text{Total bytes} = \text{Number of parameters} \times \text{Bytes per parameter}
+\]
+
+\[
+\text{Total bytes} = 500,000,000 \times 4 = 2,000,000,000 \text{ bytes}
+\]
+
+2. **Convert the total bytes into gigabytes (GB):**
+
+Since there are \(1,073,741,824\) bytes in one GB:
+
+\[
+\text{Total GB} = \frac{\text{Total bytes}}{1,073,741,824}
+\]
+
+\[
+\text{Total GB} = \frac{2,000,0",nf4,0.50.2,2.456355500000427,1159.59130859375,1220.0,1209.126953125,1070.151611328125,0,196,1536,28,12,2,reasoning,A model has 500 million parameters stored in FP16. Calculate the approximate memory required to store its weights.,3,7,42,success
+Qwen/Qwen2.5-1.5B-Instruct,NVIDIA GeForce RTX 3050 Laptop GPU,2.11.0+cu128,torch.float16,True,35,256,256,True,11.28410310000072,22.686783143622964,1.1566333770751953,1.203125,2026-11-27T22:05:57.353+05:30,2026-11-27T22:06:08.637+05:30,"LoRA (Low-Rank Auto-Encoder) and QLoRA (Quantized Low-Rank Auto-Encoder) are both techniques used in deep learning for improving model efficiency, especially on resource-constrained devices like mobile phones or embedded systems.
+
+### LoRA
+
+**LoRA** stands for **Low-Rank Auto-Encoder**, which is a technique that reduces the number of parameters in a neural network by approximating it with a lower-rank matrix. This approach allows the model to be trained more efficiently using fewer parameters while still achieving good performance. The key idea behind LoRA is to approximate the original high-dimensional input space with a much smaller low-dimensional latent space, where the model can operate more efficiently.
+
+#### How LoRA Works:
+1. **Parameter Reduction**: By reducing the number of parameters, LoRA significantly decreases the computational complexity required during training.
+2. **Efficient Inference**: During inference, the model operates directly on the reduced representation without needing to map back into the full feature space.
+3. **Memory Efficiency**: Since less data needs to be stored and processed at any given time, LoRA can lead to significant memory savings.
+
+### QLoRA
+
+**QLoRA** (Quantized Low-Rank Auto-Encoder) is a variant of",nf4,0.50.2,2.456355500000427,1159.59130859375,1220.0,1209.126953125,1070.151611328125,0,196,1536,28,12,2,technical,Explain the difference between LoRA and QLoRA fine-tuning.,1,8,42,success
+Qwen/Qwen2.5-1.5B-Instruct,NVIDIA GeForce RTX 3050 Laptop GPU,2.11.0+cu128,torch.float16,True,35,256,256,True,11.573891600000934,22.118748718882017,1.1566333770751953,1.203125,2026-11-27T22:06:08.641+05:30,2026-11-27T22:06:20.214+05:30,"LoRA (Low-Rank Auto-Encoder) and QLoRA (Quantized Low-Rank Auto-Encoder) are both techniques used in deep learning for improving model efficiency, especially on resource-constrained devices like mobile phones or embedded systems.
+
+### LoRA
+
+**LoRA** stands for **Low-Rank Auto-Encoder**, which is a technique that reduces the number of parameters in a neural network by approximating it with a lower-rank matrix. This approach allows the model to be trained more efficiently using fewer parameters while still achieving good performance. The key idea behind LoRA is to approximate the original high-dimensional input space with a much smaller low-dimensional latent space, where the model can operate more efficiently.
+
+#### How LoRA Works:
+1. **Parameter Reduction**: By reducing the number of parameters, LoRA significantly decreases the computational complexity required during training.
+2. **Efficient Inference**: During inference, the model operates directly on the reduced representation without needing to map back into the full feature space.
+3. **Memory Efficiency**: Since less data needs to be stored and processed at any given time, LoRA can lead to significant memory savings.
+
+### QLoRA
+
+**QLoRA** (Quantized Low-Rank Auto-Encoder) is a variant of",nf4,0.50.2,2.456355500000427,1159.59130859375,1220.0,1209.126953125,1070.151611328125,0,196,1536,28,12,2,technical,Explain the difference between LoRA and QLoRA fine-tuning.,2,9,42,success
+Qwen/Qwen2.5-1.5B-Instruct,NVIDIA GeForce RTX 3050 Laptop GPU,2.11.0+cu128,torch.float16,True,28,92,256,False,4.293526599998586,21.427606853543264,1.1487951278686523,1.203125,2026-11-27T22:06:20.218+05:30,2026-11-27T22:06:24.511+05:30,"Artificial Intelligence (AI) is a branch of computer science that focuses on creating intelligent machines capable of performing tasks that typically require human intelligence, such as learning, reasoning, and problem-solving. It involves the development of algorithms and models that enable computers to analyze data, make decisions, and perform complex tasks without explicit programming. AI systems can be categorized into various types based on their capabilities, including machine learning, natural language processing, robotics, and expert systems.",nf4,0.50.2,2.456355500000427,1159.59130859375,1220.0,1209.126953125,1070.151611328125,0,196,1536,28,12,2,knowledge,Explain artificial intelligence in three sentences.,1,10,42,success
+Qwen/Qwen2.5-1.5B-Instruct,NVIDIA GeForce RTX 3050 Laptop GPU,2.11.0+cu128,torch.float16,True,28,92,256,False,4.0484302999993815,22.724857088440935,1.1487951278686523,1.203125,2026-11-27T22:06:24.515+05:30,2026-11-27T22:06:28.563+05:30,"Artificial Intelligence (AI) is a branch of computer science that focuses on creating intelligent machines capable of performing tasks that typically require human intelligence, such as learning, reasoning, and problem-solving. It involves the development of algorithms and models that enable computers to analyze data, make decisions, and perform complex tasks without explicit programming. AI systems can be categorized into various types based on their capabilities, including machine learning, natural language processing, robotics, and expert systems.",nf4,0.50.2,2.456355500000427,1159.59130859375,1220.0,1209.126953125,1070.151611328125,0,196,1536,28,12,2,knowledge,Explain artificial intelligence in three sentences.,2,11,42,success
+Qwen/Qwen2.5-1.5B-Instruct,NVIDIA GeForce RTX 3050 Laptop GPU,2.11.0+cu128,torch.float16,True,45,256,256,True,11.316065700000763,22.62270357797434,1.1570916175842285,1.203125,2026-11-27T22:06:28.566+05:30,2026-11-27T22:06:39.882+05:30,"To calculate the approximate memory required to store the weights of a model with 500 million parameters, we need to consider that each parameter is typically represented using 4 bytes (since FP16 stands for ""Half Precision"" or ""Float16"").
+
+Here's how you can do it:
+
+1. **Calculate the total number of bytes needed:**
+   - Each parameter uses 4 bytes.
+   - There are 500 million parameters.
+
+\[
+\text{Total bytes} = \text{Number of parameters} \times \text{Bytes per parameter}
+\]
+
+\[
+\text{Total bytes} = 500,000,000 \times 4 = 2,000,000,000 \text{ bytes}
+\]
+
+2. **Convert the total bytes into gigabytes (GB):**
+
+Since there are \(1,073,741,824\) bytes in one GB:
+
+\[
+\text{Total GB} = \frac{\text{Total bytes}}{1,073,741,824}
+\]
+
+\[
+\text{Total GB} = \frac{2,000,0",nf4,0.50.2,2.456355500000427,1159.59130859375,1220.0,1209.126953125,1070.151611328125,0,196,1536,28,12,2,reasoning,A model has 500 million parameters stored in FP16. Calculate the approximate memory required to store its weights.,2,12,42,success

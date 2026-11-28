@@ -1,0 +1,10 @@
+id,category,question,expected_answer,scoring,response,input_tokens,output_tokens,latency_seconds,tokens_per_second,peak_allocated_mib,reached_token_limit,correct,score,model,configuration,experiment_id,random_seed,max_new_tokens
+Q031,reasoning,What is 15 percent of 200?,30,numeric,300,46,4,0.31326480000279844,12.768750271221878,463.94921875,False,False,0,Qwen/Qwen2.5-0.5B-Instruct,nf4,1,42,128
+Q011,ai_ml,"What does LoRA stand for?
+A. Local Robustness
+B. Low-Rank Adaptation
+C. Linear Regression Algorithm
+D. Low-Rank Autoencoder",B,choice,B,74,2,0.1764444000000367,11.3350154496237,472.0380859375,False,True,1,Qwen/Qwen2.5-0.5B-Instruct,nf4,2,42,128
+Q021,python,What does print(2 ** 5) output?,32,numeric,1000,45,5,0.21176439999544527,23.611145216606484,463.94921875,False,False,0,Qwen/Qwen2.5-0.5B-Instruct,nf4,3,42,128
+Q041,instruction,Return only the word HELLO in uppercase.,HELLO,case_sensitive,HELLO,43,3,0.1285937000066042,23.32929218030066,463.90234375,False,True,1,Qwen/Qwen2.5-0.5B-Instruct,nf4,4,42,128
+Q001,knowledge,What is the capital of Japan?,Tokyo,exact,Tokyo is the capital of Japan.,38,9,0.394371799993678,22.821104349104765,463.90234375,False,False,0,Qwen/Qwen2.5-0.5B-Instruct,nf4,5,42,128

@@ -1,0 +1,2 @@
+model,configuration,gpu,torch_version,bnb_version,load_time_seconds,model_allocated_mib,model_reserved_mib,loading_peak_mib,model_footprint_mib,int8_layers,int4_layers,hidden_size,num_hidden_layers,num_attention_heads,num_key_value_heads
+Qwen/Qwen2.5-1.5B-Instruct,nf4_double,NVIDIA GeForce RTX 3050 Laptop GPU,2.11.0+cu128,0.50.2,5.110574500000439,1101.67822265625,1164.0,1153.0908203125,1070.151611328125,0,196,1536,28,12,2

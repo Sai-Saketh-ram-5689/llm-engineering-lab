@@ -1,0 +1,50 @@
+{"id": "Q001", "category": "knowledge", "question": "What is the capital of Japan?", "expected_answer": "Tokyo", "scoring": "exact"}
+{"id": "Q002", "category": "knowledge", "question": "Which planet is known as the Red Planet?", "expected_answer": "Mars", "scoring": "exact"}
+{"id": "Q003", "category": "knowledge", "question": "What is the chemical symbol for gold?", "expected_answer": "Au", "scoring": "exact"}
+{"id": "Q004", "category": "knowledge", "question": "How many continents are commonly recognized?", "expected_answer": "7", "scoring": "numeric"}
+{"id": "Q005", "category": "knowledge", "question": "Who wrote Hamlet?", "expected_answer": "William Shakespeare", "scoring": "exact"}
+{"id": "Q006", "category": "knowledge", "question": "What is the largest planet in our solar system?", "expected_answer": "Jupiter", "scoring": "exact"}
+{"id": "Q007", "category": "knowledge", "question": "What is the chemical formula for water?", "expected_answer": "H2O", "scoring": "exact"}
+{"id": "Q008", "category": "knowledge", "question": "Which organ pumps blood around the human body?", "expected_answer": "heart", "scoring": "exact"}
+{"id": "Q009", "category": "knowledge", "question": "What is the smallest prime number?", "expected_answer": "2", "scoring": "numeric"}
+{"id": "Q010", "category": "knowledge", "question": "Which gas makes up most of Earth's atmosphere?", "expected_answer": "nitrogen", "scoring": "exact"}
+{"id": "Q011", "category": "ai_ml", "question": "What does LoRA stand for?\nA. Local Robustness\nB. Low-Rank Adaptation\nC. Linear Regression Algorithm\nD. Low-Rank Autoencoder", "expected_answer": "B", "scoring": "choice"}
+{"id": "Q012", "category": "ai_ml", "question": "Which technique commonly reduces model weight storage?\nA. Tokenization\nB. Data augmentation\nC. Quantization\nD. Cross-validation", "expected_answer": "C", "scoring": "choice"}
+{"id": "Q013", "category": "ai_ml", "question": "What does RAG stand for?\nA. Retrieval-Augmented Generation\nB. Random Attention Graph\nC. Recursive Activation Gradient\nD. Regression Analysis Generator", "expected_answer": "A", "scoring": "choice"}
+{"id": "Q014", "category": "ai_ml", "question": "Which algorithm is commonly used for clustering?\nA. Linear regression\nB. Logistic regression\nC. Binary search\nD. K-means", "expected_answer": "D", "scoring": "choice"}
+{"id": "Q015", "category": "ai_ml", "question": "What does a KV cache store in transformer inference?\nA. Training labels\nB. Attention keys and values\nC. Optimizer gradients\nD. Raw training images", "expected_answer": "B", "scoring": "choice"}
+{"id": "Q016", "category": "ai_ml", "question": "Which technique helps reduce neural network overfitting?\nA. Dropout\nB. Increasing label noise\nC. Removing validation data\nD. Duplicating test examples", "expected_answer": "A", "scoring": "choice"}
+{"id": "Q017", "category": "ai_ml", "question": "Which loss is commonly used for multi-class classification?\nA. Cosine similarity\nB. Euclidean distance\nC. Cross-entropy\nD. Accuracy", "expected_answer": "C", "scoring": "choice"}
+{"id": "Q018", "category": "ai_ml", "question": "What does QLoRA combine?\nA. Clustering and regression\nB. Reinforcement learning and search\nC. Tokenization and stemming\nD. Quantized base weights and low-rank adapters", "expected_answer": "D", "scoring": "choice"}
+{"id": "Q019", "category": "ai_ml", "question": "Which learning approach uses labeled training examples?\nA. Supervised learning\nB. Unsupervised learning\nC. Random search\nD. Clustering", "expected_answer": "A", "scoring": "choice"}
+{"id": "Q020", "category": "ai_ml", "question": "What is the primary purpose of backpropagation?\nA. Compress training data\nB. Generate tokens\nC. Compute gradients\nD. Shuffle model parameters", "expected_answer": "C", "scoring": "choice"}
+{"id": "Q021", "category": "python", "question": "What does print(2 ** 5) output?", "expected_answer": "32", "scoring": "numeric"}
+{"id": "Q022", "category": "python", "question": "What does print(len([1, 2, 3])) output?", "expected_answer": "3", "scoring": "numeric"}
+{"id": "Q023", "category": "python", "question": "What does print(17 // 5) output?", "expected_answer": "3", "scoring": "numeric"}
+{"id": "Q024", "category": "python", "question": "What does print(17 % 5) output?", "expected_answer": "2", "scoring": "numeric"}
+{"id": "Q025", "category": "python", "question": "What does print(sum(range(5))) output?", "expected_answer": "10", "scoring": "numeric"}
+{"id": "Q026", "category": "python", "question": "What does print('AI' * 3) output?", "expected_answer": "AIAIAI", "scoring": "exact"}
+{"id": "Q027", "category": "python", "question": "What does print(len(set([1, 1, 2, 3]))) output?", "expected_answer": "3", "scoring": "numeric"}
+{"id": "Q028", "category": "python", "question": "What does print([10, 20, 30][-1]) output?", "expected_answer": "30", "scoring": "numeric"}
+{"id": "Q029", "category": "python", "question": "What does print('python'.upper()) output?", "expected_answer": "PYTHON", "scoring": "case_sensitive"}
+{"id": "Q030", "category": "python", "question": "What does print(max([4, 9, 2])) output?", "expected_answer": "9", "scoring": "numeric"}
+{"id": "Q031", "category": "reasoning", "question": "What is 15 percent of 200?", "expected_answer": "30", "scoring": "numeric"}
+{"id": "Q032", "category": "reasoning", "question": "What is the square root of 144?", "expected_answer": "12", "scoring": "numeric"}
+{"id": "Q033", "category": "reasoning", "question": "What is the average of 10, 20 and 30?", "expected_answer": "20", "scoring": "numeric"}
+{"id": "Q034", "category": "reasoning", "question": "Solve 3x + 5 = 20 for x.", "expected_answer": "5", "scoring": "numeric"}
+{"id": "Q035", "category": "reasoning", "question": "A car travels 120 km in 2 hours. What is its speed in km/h?", "expected_answer": "60", "scoring": "numeric"}
+{"id": "Q036", "category": "reasoning", "question": "What is 7 factorial?", "expected_answer": "5040", "scoring": "numeric"}
+{"id": "Q037", "category": "reasoning", "question": "How many bytes are required to store one FP16 parameter?", "expected_answer": "2", "scoring": "numeric"}
+{"id": "Q038", "category": "reasoning", "question": "How many bytes are needed for 500 million FP16 parameters? Answer in bytes.", "expected_answer": "1000000000", "scoring": "numeric"}
+{"id": "Q039", "category": "reasoning", "question": "A GPU has 4096 MiB of memory. A model uses 1024 MiB. How many MiB remain?", "expected_answer": "3072", "scoring": "numeric"}
+{"id": "Q040", "category": "reasoning", "question": "A model generates 240 tokens in 12 seconds. What is its throughput in tokens per second?", "expected_answer": "20", "scoring": "numeric"}
+{"id": "Q041", "category": "instruction", "question": "Return only the word HELLO in uppercase.", "expected_answer": "HELLO", "scoring": "case_sensitive"}
+{"id": "Q042", "category": "instruction", "question": "Return only the word python in lowercase.", "expected_answer": "python", "scoring": "case_sensitive"}
+{"id": "Q043", "category": "instruction", "question": "Return exactly these characters: A,B,C", "expected_answer": "A,B,C", "scoring": "case_sensitive"}
+{"id": "Q044", "category": "instruction", "question": "Return the word cat three times separated by spaces.", "expected_answer": "cat cat cat", "scoring": "case_sensitive"}
+{"id": "Q045", "category": "instruction", "question": "Reverse the string ABCD. Return only the reversed string.", "expected_answer": "DCBA", "scoring": "case_sensitive"}
+{"id": "Q046", "category": "instruction", "question": "Return the numbers 1 through 5 separated by commas without spaces.", "expected_answer": "1,2,3,4,5", "scoring": "case_sensitive"}
+{"id": "Q047", "category": "instruction", "question": "Return exactly the word YES.", "expected_answer": "YES", "scoring": "case_sensitive"}
+{"id": "Q048", "category": "instruction", "question": "Return the word apple surrounded by square brackets.", "expected_answer": "[apple]", "scoring": "case_sensitive"}
+{"id": "Q049", "category": "instruction", "question": "Return exactly two lowercase words: machine learning", "expected_answer": "machine learning", "scoring": "case_sensitive"}
+{"id": "Q050", "category": "instruction", "question": "Return exactly the characters 007, preserving leading zeros.", "expected_answer": "007", "scoring": "case_sensitive"}

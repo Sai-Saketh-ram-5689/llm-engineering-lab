@@ -1,0 +1,91 @@
+id,category,question,expected_answer,scoring,response,input_tokens,output_tokens,latency_seconds,tokens_per_second,peak_allocated_mib,reached_token_limit,correct,score,model,configuration,experiment_id,random_seed,max_new_tokens
+Q026,python,What does print('AI' * 3) output?,AIAIAI,exact,"""AIAIAI""",43,6,0.26803219999419525,22.3853701164634,463.92578125,False,False,0,Qwen/Qwen2.5-0.5B-Instruct,nf4,1,42,128
+Q024,python,What does print(17 % 5) output?,2,numeric,2,46,2,0.10537460000341525,18.979905972930656,463.92578125,False,True,1,Qwen/Qwen2.5-0.5B-Instruct,nf4,2,42,128
+Q020,ai_ml,"What is the primary purpose of backpropagation?
+A. Compress training data
+B. Generate tokens
+C. Compute gradients
+D. Shuffle model parameters",C,choice,C,71,2,0.12186400000064168,16.41173767469859,471.96142578125,False,True,1,Qwen/Qwen2.5-0.5B-Instruct,nf4,3,42,128
+Q012,ai_ml,"Which technique commonly reduces model weight storage?
+A. Tokenization
+B. Data augmentation
+C. Quantization
+D. Cross-validation",C,choice,B,66,2,0.12245640000037383,16.33234359326172,471.7998046875,False,False,0,Qwen/Qwen2.5-0.5B-Instruct,nf4,4,42,128
+Q005,knowledge,Who wrote Hamlet?,William Shakespeare,exact,William Shakespeare wrote Hamlet.,36,7,0.3696628000034252,18.936176428721364,463.85546875,False,False,0,Qwen/Qwen2.5-0.5B-Instruct,nf4,5,42,128
+Q046,instruction,Return the numbers 1 through 5 separated by commas without spaces.,"1,2,3,4,5",case_sensitive,"1,2,3,4,5",48,10,0.7694969000003766,12.995503945493615,464.04296875,False,True,1,Qwen/Qwen2.5-0.5B-Instruct,nf4,6,42,128
+Q027,python,"What does print(len(set([1, 1, 2, 3]))) output?",3,numeric,4,53,2,0.16168090000428492,12.370044946230479,464.0537109375,False,False,0,Qwen/Qwen2.5-0.5B-Instruct,nf4,7,42,128
+Q010,knowledge,Which gas makes up most of Earth's atmosphere?,nitrogen,exact,Nitrogen gases make up most of Earth's atmosphere.,41,12,0.590575300004275,20.31917013785225,463.97265625,False,False,0,Qwen/Qwen2.5-0.5B-Instruct,nf4,8,42,128
+Q030,python,"What does print(max([4, 9, 2])) output?",9,numeric,10,49,3,0.14077420000103302,21.310723129508002,463.97265625,False,False,0,Qwen/Qwen2.5-0.5B-Instruct,nf4,9,42,128
+Q017,ai_ml,"Which loss is commonly used for multi-class classification?
+A. Cosine similarity
+B. Euclidean distance
+C. Cross-entropy
+D. Accuracy",C,choice,C,70,2,0.11000320000312058,18.18128927106906,471.9189453125,False,True,1,Qwen/Qwen2.5-0.5B-Instruct,nf4,10,42,128
+Q032,reasoning,What is the square root of 144?,12,numeric,12,45,3,0.1493419999969774,20.088119886306053,463.92578125,False,True,1,Qwen/Qwen2.5-0.5B-Instruct,nf4,11,42,128
+Q022,python,"What does print(len([1, 2, 3])) output?",3,numeric,4,49,2,0.10740780000196537,18.620621593249314,463.96484375,False,False,0,Qwen/Qwen2.5-0.5B-Instruct,nf4,12,42,128
+Q013,ai_ml,"What does RAG stand for?
+A. Retrieval-Augmented Generation
+B. Random Attention Graph
+C. Recursive Activation Gradient
+D. Regression Analysis Generator",A,choice,A,71,2,0.1458894000024884,13.70901518524229,471.96142578125,False,True,1,Qwen/Qwen2.5-0.5B-Instruct,nf4,13,42,128
+Q004,knowledge,How many continents are commonly recognized?,7,numeric,5,41,2,0.10736069999984466,18.628790609626183,463.85546875,False,False,0,Qwen/Qwen2.5-0.5B-Instruct,nf4,14,42,128
+Q040,reasoning,A model generates 240 tokens in 12 seconds. What is its throughput in tokens per second?,20,numeric,3000,57,5,0.24414790000446374,20.479389746578143,464.142578125,False,False,0,Qwen/Qwen2.5-0.5B-Instruct,nf4,15,42,128
+Q039,reasoning,A GPU has 4096 MiB of memory. A model uses 1024 MiB. How many MiB remain?,3072,numeric,3048,64,5,0.2681815000032657,18.64408991648982,464.3154296875,False,False,0,Qwen/Qwen2.5-0.5B-Instruct,nf4,16,42,128
+Q011,ai_ml,"What does LoRA stand for?
+A. Local Robustness
+B. Low-Rank Adaptation
+C. Linear Regression Algorithm
+D. Low-Rank Autoencoder",B,choice,B,74,2,0.14929490000213264,13.396304897028838,472.0380859375,False,True,1,Qwen/Qwen2.5-0.5B-Instruct,nf4,17,42,128
+Q025,python,What does print(sum(range(5))) output?,10,numeric,40,44,3,0.16474920000473503,18.209496616152173,463.90234375,False,False,0,Qwen/Qwen2.5-0.5B-Instruct,nf4,18,42,128
+Q036,reasoning,What is 7 factorial?,5040,numeric,7! = 7 x 6 x 5 x 4 x 3 x 2 x 1 = 5040.,40,31,1.8255624000012176,16.98106840937309,464.18505859375,False,False,0,Qwen/Qwen2.5-0.5B-Instruct,nf4,19,42,128
+Q001,knowledge,What is the capital of Japan?,Tokyo,exact,Tokyo is the capital of Japan.,38,9,0.4619447000004584,19.482851518788003,463.90234375,False,False,0,Qwen/Qwen2.5-0.5B-Instruct,nf4,20,42,128
+Q044,instruction,Return the word cat three times separated by spaces.,cat cat cat,case_sensitive,cat cat cat,44,4,0.22755789999791887,17.577943899273908,463.92578125,False,True,1,Qwen/Qwen2.5-0.5B-Instruct,nf4,21,42,128
+Q019,ai_ml,"Which learning approach uses labeled training examples?
+A. Supervised learning
+B. Unsupervised learning
+C. Random search
+D. Clustering",A,choice,A,69,2,0.11896510000224225,16.811653165191338,471.90234375,False,True,1,Qwen/Qwen2.5-0.5B-Instruct,nf4,22,42,128
+Q034,reasoning,Solve 3x + 5 = 20 for x.,5,numeric,x = 7,49,5,0.29625769999984186,16.877198466074194,463.99609375,False,False,0,Qwen/Qwen2.5-0.5B-Instruct,nf4,23,42,128
+Q049,instruction,Return exactly two lowercase words: machine learning,machine learning,case_sensitive,"machine learning, programming",42,5,0.3294019000022672,15.179025986084433,463.90234375,False,False,0,Qwen/Qwen2.5-0.5B-Instruct,nf4,24,42,128
+Q042,instruction,Return only the word python in lowercase.,python,case_sensitive,python,42,2,0.15651909999724012,12.7779932291667,463.87890625,False,True,1,Qwen/Qwen2.5-0.5B-Instruct,nf4,25,42,128
+Q031,reasoning,What is 15 percent of 200?,30,numeric,300,46,4,0.25870920000306796,15.46137516544663,463.94921875,False,False,0,Qwen/Qwen2.5-0.5B-Instruct,nf4,26,42,128
+Q029,python,What does print('python'.upper()) output?,PYTHON,case_sensitive,"The code `print('python'.upper())` will output `'PYTHON'`. The `upper()` method is used to convert all uppercase letters in the string to lowercase, and then it prints the result.",44,42,2.275032099998498,18.461277974947137,464.47607421875,False,False,0,Qwen/Qwen2.5-0.5B-Instruct,nf4,27,42,128
+Q021,python,What does print(2 ** 5) output?,32,numeric,1000,45,5,0.2324162000004435,21.513130323920876,463.94921875,False,False,0,Qwen/Qwen2.5-0.5B-Instruct,nf4,28,42,128
+Q023,python,What does print(17 // 5) output?,3,numeric,"The expression `print(17 // 5)` will output the integer division of 17 by 5, which is 3.",46,30,1.6637507999985246,18.03154655133846,464.25537109375,False,False,0,Qwen/Qwen2.5-0.5B-Instruct,nf4,29,42,128
+Q043,instruction,"Return exactly these characters: A,B,C","A,B,C",case_sensitive,"A, B, C",42,6,0.4150761999990209,14.455177145820823,463.92578125,False,False,0,Qwen/Qwen2.5-0.5B-Instruct,nf4,30,42,128
+Q047,instruction,Return exactly the word YES.,YES,case_sensitive,YES,40,2,0.11699940000107745,17.094104755935348,463.85546875,False,True,1,Qwen/Qwen2.5-0.5B-Instruct,nf4,31,42,128
+Q037,reasoning,How many bytes are required to store one FP16 parameter?,2,numeric,4096 bytes,47,6,0.3678301999971154,16.311874337797857,463.97265625,False,False,0,Qwen/Qwen2.5-0.5B-Instruct,nf4,32,42,128
+Q033,reasoning,"What is the average of 10, 20 and 30?",20,numeric,35.0,51,5,0.28013279999868246,17.848677484477065,464.01953125,False,False,0,Qwen/Qwen2.5-0.5B-Instruct,nf4,33,42,128
+Q045,instruction,Reverse the string ABCD. Return only the reversed string.,DCBA,case_sensitive,CDABD,46,4,0.22279359999811277,17.953837094215825,463.94921875,False,False,0,Qwen/Qwen2.5-0.5B-Instruct,nf4,34,42,128
+Q014,ai_ml,"Which algorithm is commonly used for clustering?
+A. Linear regression
+B. Logistic regression
+C. Binary search
+D. K-means",D,choice,D,67,2,0.12019980000331998,16.63896279315572,471.84228515625,False,True,1,Qwen/Qwen2.5-0.5B-Instruct,nf4,35,42,128
+Q050,instruction,"Return exactly the characters 007, preserving leading zeros.",007,case_sensitive,007,47,4,0.24206319999939296,16.524610101866088,463.94921875,False,True,1,Qwen/Qwen2.5-0.5B-Instruct,nf4,36,42,128
+Q048,instruction,Return the word apple surrounded by square brackets.,[apple],case_sensitive,[apple],43,4,0.18800049999845214,21.276539158315714,463.90234375,False,True,1,Qwen/Qwen2.5-0.5B-Instruct,nf4,37,42,128
+Q003,knowledge,What is the chemical symbol for gold?,Au,exact,Au,39,2,0.11323249999986729,17.662773497029068,463.83203125,False,True,1,Qwen/Qwen2.5-0.5B-Instruct,nf4,38,42,128
+Q028,python,"What does print([10, 20, 30][-1]) output?",30,numeric,40,53,3,0.1627130000051693,18.4373713219269,464.0537109375,False,False,0,Qwen/Qwen2.5-0.5B-Instruct,nf4,39,42,128
+Q038,reasoning,How many bytes are needed for 500 million FP16 parameters? Answer in bytes.,1000000000,numeric,"32,768,000,000",54,15,0.8056847999978345,18.617702605336873,464.16162109375,False,False,0,Qwen/Qwen2.5-0.5B-Instruct,nf4,40,42,128
+Q006,knowledge,What is the largest planet in our solar system?,Jupiter,exact,Jupiter,41,3,0.1878117000014754,15.97344574367003,463.87890625,False,True,1,Qwen/Qwen2.5-0.5B-Instruct,nf4,41,42,128
+Q035,reasoning,A car travels 120 km in 2 hours. What is its speed in km/h?,60,numeric,60,55,3,0.1434880000015255,20.907671721454793,464.09765625,False,True,1,Qwen/Qwen2.5-0.5B-Instruct,nf4,42,42,128
+Q007,knowledge,What is the chemical formula for water?,H2O,exact,H2O,39,4,0.2372994999968796,16.85633555929363,463.85546875,False,True,1,Qwen/Qwen2.5-0.5B-Instruct,nf4,43,42,128
+Q009,knowledge,What is the smallest prime number?,2,numeric,2,41,2,0.12237070000264794,16.343781640186112,463.85546875,False,True,1,Qwen/Qwen2.5-0.5B-Instruct,nf4,44,42,128
+Q015,ai_ml,"What does a KV cache store in transformer inference?
+A. Training labels
+B. Attention keys and values
+C. Optimizer gradients
+D. Raw training images",B,choice,B,72,2,0.13900749999447726,14.387712893760838,471.97802734375,False,True,1,Qwen/Qwen2.5-0.5B-Instruct,nf4,45,42,128
+Q016,ai_ml,"Which technique helps reduce neural network overfitting?
+A. Dropout
+B. Increasing label noise
+C. Removing validation data
+D. Duplicating test examples",A,choice,A,72,2,0.14415530000405852,13.873926244430086,471.97802734375,False,True,1,Qwen/Qwen2.5-0.5B-Instruct,nf4,46,42,128
+Q018,ai_ml,"What does QLoRA combine?
+A. Clustering and regression
+B. Reinforcement learning and search
+C. Tokenization and stemming
+D. Quantized base weights and low-rank adapters",D,choice,B,79,2,0.14321369999379385,13.965144396706947,472.19970703125,False,False,0,Qwen/Qwen2.5-0.5B-Instruct,nf4,47,42,128
+Q002,knowledge,Which planet is known as the Red Planet?,Mars,exact,Mars,40,3,0.18230220000259578,16.45619197111874,463.85546875,False,True,1,Qwen/Qwen2.5-0.5B-Instruct,nf4,48,42,128
+Q008,knowledge,Which organ pumps blood around the human body?,heart,exact,The liver pumps blood around the human body.,40,10,0.530731900005776,18.841904923919532,463.94921875,False,False,0,Qwen/Qwen2.5-0.5B-Instruct,nf4,49,42,128
+Q041,instruction,Return only the word HELLO in uppercase.,HELLO,case_sensitive,HELLO,43,3,0.20929150000301888,14.334074723324775,463.90234375,False,True,1,Qwen/Qwen2.5-0.5B-Instruct,nf4,50,42,128

@@ -1,0 +1,156 @@
+model,gpu,torch_version,precision,use_cache,input_tokens,output_tokens,max_new_tokens,reached_token_limit,latency_seconds,tokens_per_second,peak_allocated_gib,peak_reserved_gib,response,category,prompt,run
+Qwen/Qwen2.5-0.5B-Instruct,NVIDIA GeForce RTX 3050 Laptop GPU,2.11.0+cu128,torch.float16,True,28,100,128,False,4.040557899978012,24.749057549835925,0.9408268928527832,0.994140625,"Artificial Intelligence (AI) is the simulation of human intelligence processes by computer systems, particularly in tasks that typically require human-like skills such as visual perception, speech recognition, decision-making, and language translation. AI involves developing algorithms and models that can learn from data, adapt to new situations, and perform tasks with high levels of accuracy and efficiency. This technology has numerous applications across various industries, including healthcare, finance, transportation, and entertainment, where it helps automate complex processes and improve decision-making.",knowledge,Explain artificial intelligence in three sentences.,1
+Qwen/Qwen2.5-0.5B-Instruct,NVIDIA GeForce RTX 3050 Laptop GPU,2.11.0+cu128,torch.float16,True,28,100,128,False,3.6815531000029296,27.16244945643197,0.9408268928527832,0.994140625,"Artificial Intelligence (AI) is the simulation of human intelligence processes by computer systems, particularly in tasks that typically require human-like skills such as visual perception, speech recognition, decision-making, and language translation. AI involves developing algorithms and models that can learn from data, adapt to new situations, and perform tasks with high levels of accuracy and efficiency. This technology has numerous applications across various industries, including healthcare, finance, transportation, and entertainment, where it helps automate complex processes and improve decision-making.",knowledge,Explain artificial intelligence in three sentences.,2
+Qwen/Qwen2.5-0.5B-Instruct,NVIDIA GeForce RTX 3050 Laptop GPU,2.11.0+cu128,torch.float16,True,28,100,128,False,3.6062577000120655,27.729576840741423,0.9408268928527832,0.994140625,"Artificial Intelligence (AI) is the simulation of human intelligence processes by computer systems, particularly in tasks that typically require human-like skills such as visual perception, speech recognition, decision-making, and language translation. AI involves developing algorithms and models that can learn from data, adapt to new situations, and perform tasks with high levels of accuracy and efficiency. This technology has numerous applications across various industries, including healthcare, finance, transportation, and entertainment, where it helps automate complex processes and improve decision-making.",knowledge,Explain artificial intelligence in three sentences.,3
+Qwen/Qwen2.5-0.5B-Instruct,NVIDIA GeForce RTX 3050 Laptop GPU,2.11.0+cu128,torch.float16,True,28,100,128,False,3.624511200003326,27.589927160359785,0.9408268928527832,0.994140625,"Artificial Intelligence (AI) is the simulation of human intelligence processes by computer systems, particularly in tasks that typically require human-like skills such as visual perception, speech recognition, decision-making, and language translation. AI involves developing algorithms and models that can learn from data, adapt to new situations, and perform tasks with high levels of accuracy and efficiency. This technology has numerous applications across various industries, including healthcare, finance, transportation, and entertainment, where it helps automate complex processes and improve decision-making.",knowledge,Explain artificial intelligence in three sentences.,4
+Qwen/Qwen2.5-0.5B-Instruct,NVIDIA GeForce RTX 3050 Laptop GPU,2.11.0+cu128,torch.float16,True,28,100,128,False,3.684516299981624,27.140604589128493,0.9408268928527832,0.994140625,"Artificial Intelligence (AI) is the simulation of human intelligence processes by computer systems, particularly in tasks that typically require human-like skills such as visual perception, speech recognition, decision-making, and language translation. AI involves developing algorithms and models that can learn from data, adapt to new situations, and perform tasks with high levels of accuracy and efficiency. This technology has numerous applications across various industries, including healthcare, finance, transportation, and entertainment, where it helps automate complex processes and improve decision-making.",knowledge,Explain artificial intelligence in three sentences.,5
+Qwen/Qwen2.5-0.5B-Instruct,NVIDIA GeForce RTX 3050 Laptop GPU,2.11.0+cu128,torch.float16,True,35,128,128,True,4.671509100007825,27.400139282568368,0.9416027069091797,0.994140625,"LoRA (Local Robustness for Fine-Tuning) and QLoRA (Quantized Local Robustness for Fine-Tuning) are two different approaches to fine-tuning models in deep learning, particularly for pre-trained models like VGG16 or ResNet50.
+
+### LoRA
+
+**LoRA is a technique that allows you to fine-tune a pre-trained model by adding local modifications to it. This means that instead of using the entire original model, you can modify only a small part of it. The idea behind LoRA is to make the model more robust to variations in input data while still retaining its general",technical,Explain the difference between LoRA and QLoRA fine-tuning.,1
+Qwen/Qwen2.5-0.5B-Instruct,NVIDIA GeForce RTX 3050 Laptop GPU,2.11.0+cu128,torch.float16,True,35,128,128,True,11.726609600009397,10.915345898434056,0.9416027069091797,0.994140625,"LoRA (Local Robustness for Fine-Tuning) and QLoRA (Quantized Local Robustness for Fine-Tuning) are two different approaches to fine-tuning models in deep learning, particularly for pre-trained models like VGG16 or ResNet50.
+
+### LoRA
+
+**LoRA is a technique that allows you to fine-tune a pre-trained model by adding local modifications to it. This means that instead of using the entire original model, you can modify only a small part of it. The idea behind LoRA is to make the model more robust to variations in input data while still retaining its general",technical,Explain the difference between LoRA and QLoRA fine-tuning.,2
+Qwen/Qwen2.5-0.5B-Instruct,NVIDIA GeForce RTX 3050 Laptop GPU,2.11.0+cu128,torch.float16,True,35,128,128,True,13.223958800022956,9.679400997512015,0.9416027069091797,0.994140625,"LoRA (Local Robustness for Fine-Tuning) and QLoRA (Quantized Local Robustness for Fine-Tuning) are two different approaches to fine-tuning models in deep learning, particularly for pre-trained models like VGG16 or ResNet50.
+
+### LoRA
+
+**LoRA is a technique that allows you to fine-tune a pre-trained model by adding local modifications to it. This means that instead of using the entire original model, you can modify only a small part of it. The idea behind LoRA is to make the model more robust to variations in input data while still retaining its general",technical,Explain the difference between LoRA and QLoRA fine-tuning.,3
+Qwen/Qwen2.5-0.5B-Instruct,NVIDIA GeForce RTX 3050 Laptop GPU,2.11.0+cu128,torch.float16,True,35,128,128,True,25.43984750000527,5.031476702050729,0.9416027069091797,0.994140625,"LoRA (Local Robustness for Fine-Tuning) and QLoRA (Quantized Local Robustness for Fine-Tuning) are two different approaches to fine-tuning models in deep learning, particularly for pre-trained models like VGG16 or ResNet50.
+
+### LoRA
+
+**LoRA is a technique that allows you to fine-tune a pre-trained model by adding local modifications to it. This means that instead of using the entire original model, you can modify only a small part of it. The idea behind LoRA is to make the model more robust to variations in input data while still retaining its general",technical,Explain the difference between LoRA and QLoRA fine-tuning.,4
+Qwen/Qwen2.5-0.5B-Instruct,NVIDIA GeForce RTX 3050 Laptop GPU,2.11.0+cu128,torch.float16,True,35,128,128,True,6.715691499994136,19.059839184112576,0.9416027069091797,0.994140625,"LoRA (Local Robustness for Fine-Tuning) and QLoRA (Quantized Local Robustness for Fine-Tuning) are two different approaches to fine-tuning models in deep learning, particularly for pre-trained models like VGG16 or ResNet50.
+
+### LoRA
+
+**LoRA is a technique that allows you to fine-tune a pre-trained model by adding local modifications to it. This means that instead of using the entire original model, you can modify only a small part of it. The idea behind LoRA is to make the model more robust to variations in input data while still retaining its general",technical,Explain the difference between LoRA and QLoRA fine-tuning.,5
+Qwen/Qwen2.5-0.5B-Instruct,NVIDIA GeForce RTX 3050 Laptop GPU,2.11.0+cu128,torch.float16,True,33,128,128,True,6.314982100040652,20.26925777021221,0.9415578842163086,0.994140625,"To calculate the cosine similarity between two tensors in PyTorch, you can use the `torch.cosine_similarity` function from the `torch.nn.functional` module. This function computes the cosine of the angle between two vectors and returns a tensor where each element represents the cosine similarity between corresponding elements of the input tensors.
+
+Here's how you can implement this:
+
+```python
+import torch
+
+def calculate_cosine_similarity(tensor1, tensor2):
+    """"""
+    Calculate the cosine similarity between two tensors.
+    
+    Parameters:
+    - tensor1: A PyTorch tensor.
+    - tensor2: Another PyTorch tensor.
+    
+    Returns",coding,Write a Python function to calculate cosine similarity using PyTorch.,1
+Qwen/Qwen2.5-0.5B-Instruct,NVIDIA GeForce RTX 3050 Laptop GPU,2.11.0+cu128,torch.float16,True,33,128,128,True,4.518989200005308,28.324918324622164,0.9415578842163086,0.994140625,"To calculate the cosine similarity between two tensors in PyTorch, you can use the `torch.cosine_similarity` function from the `torch.nn.functional` module. This function computes the cosine of the angle between two vectors and returns a tensor where each element represents the cosine similarity between corresponding elements of the input tensors.
+
+Here's how you can implement this:
+
+```python
+import torch
+
+def calculate_cosine_similarity(tensor1, tensor2):
+    """"""
+    Calculate the cosine similarity between two tensors.
+    
+    Parameters:
+    - tensor1: A PyTorch tensor.
+    - tensor2: Another PyTorch tensor.
+    
+    Returns",coding,Write a Python function to calculate cosine similarity using PyTorch.,2
+Qwen/Qwen2.5-0.5B-Instruct,NVIDIA GeForce RTX 3050 Laptop GPU,2.11.0+cu128,torch.float16,True,33,128,128,True,14.602626999956556,8.765546089781024,0.9415578842163086,0.994140625,"To calculate the cosine similarity between two tensors in PyTorch, you can use the `torch.cosine_similarity` function from the `torch.nn.functional` module. This function computes the cosine of the angle between two vectors and returns a tensor where each element represents the cosine similarity between corresponding elements of the input tensors.
+
+Here's how you can implement this:
+
+```python
+import torch
+
+def calculate_cosine_similarity(tensor1, tensor2):
+    """"""
+    Calculate the cosine similarity between two tensors.
+    
+    Parameters:
+    - tensor1: A PyTorch tensor.
+    - tensor2: Another PyTorch tensor.
+    
+    Returns",coding,Write a Python function to calculate cosine similarity using PyTorch.,3
+Qwen/Qwen2.5-0.5B-Instruct,NVIDIA GeForce RTX 3050 Laptop GPU,2.11.0+cu128,torch.float16,True,33,128,128,True,22.21008690004237,5.763147194158696,0.9415578842163086,0.994140625,"To calculate the cosine similarity between two tensors in PyTorch, you can use the `torch.cosine_similarity` function from the `torch.nn.functional` module. This function computes the cosine of the angle between two vectors and returns a tensor where each element represents the cosine similarity between corresponding elements of the input tensors.
+
+Here's how you can implement this:
+
+```python
+import torch
+
+def calculate_cosine_similarity(tensor1, tensor2):
+    """"""
+    Calculate the cosine similarity between two tensors.
+    
+    Parameters:
+    - tensor1: A PyTorch tensor.
+    - tensor2: Another PyTorch tensor.
+    
+    Returns",coding,Write a Python function to calculate cosine similarity using PyTorch.,4
+Qwen/Qwen2.5-0.5B-Instruct,NVIDIA GeForce RTX 3050 Laptop GPU,2.11.0+cu128,torch.float16,True,33,128,128,True,9.023231800005306,14.185604763021242,0.9415578842163086,0.994140625,"To calculate the cosine similarity between two tensors in PyTorch, you can use the `torch.cosine_similarity` function from the `torch.nn.functional` module. This function computes the cosine of the angle between two vectors and returns a tensor where each element represents the cosine similarity between corresponding elements of the input tensors.
+
+Here's how you can implement this:
+
+```python
+import torch
+
+def calculate_cosine_similarity(tensor1, tensor2):
+    """"""
+    Calculate the cosine similarity between two tensors.
+    
+    Parameters:
+    - tensor1: A PyTorch tensor.
+    - tensor2: Another PyTorch tensor.
+    
+    Returns",coding,Write a Python function to calculate cosine similarity using PyTorch.,5
+Qwen/Qwen2.5-0.5B-Instruct,NVIDIA GeForce RTX 3050 Laptop GPU,2.11.0+cu128,torch.float16,True,45,128,128,True,4.413775399967562,29.00011631786717,0.9418272972106934,0.994140625,"To calculate the approximate memory required to store the weights of a model with 500 million parameters using Floating-Point 16 (FP16) precision, we need to consider several factors:
+
+1. **Precision**: FP16 is a form of floating-point representation that uses half as many bits for the exponent and mantissa compared to standard IEEE 754 single-precision (32-bit). This means it can represent values more precisely.
+
+2. **Number of Parameters**: The number of parameters is given as 500 million.
+
+### Step-by-Step Calculation
+
+#### 1. Convert Parameters to Bits",reasoning,A model has 500 million parameters stored in FP16. Calculate the approximate memory required to store its weights.,1
+Qwen/Qwen2.5-0.5B-Instruct,NVIDIA GeForce RTX 3050 Laptop GPU,2.11.0+cu128,torch.float16,True,45,128,128,True,4.215997599996626,30.360548592366946,0.9418272972106934,0.994140625,"To calculate the approximate memory required to store the weights of a model with 500 million parameters using Floating-Point 16 (FP16) precision, we need to consider several factors:
+
+1. **Precision**: FP16 is a form of floating-point representation that uses half as many bits for the exponent and mantissa compared to standard IEEE 754 single-precision (32-bit). This means it can represent values more precisely.
+
+2. **Number of Parameters**: The number of parameters is given as 500 million.
+
+### Step-by-Step Calculation
+
+#### 1. Convert Parameters to Bits",reasoning,A model has 500 million parameters stored in FP16. Calculate the approximate memory required to store its weights.,2
+Qwen/Qwen2.5-0.5B-Instruct,NVIDIA GeForce RTX 3050 Laptop GPU,2.11.0+cu128,torch.float16,True,45,128,128,True,4.341529500030447,29.482697284241038,0.9418272972106934,0.994140625,"To calculate the approximate memory required to store the weights of a model with 500 million parameters using Floating-Point 16 (FP16) precision, we need to consider several factors:
+
+1. **Precision**: FP16 is a form of floating-point representation that uses half as many bits for the exponent and mantissa compared to standard IEEE 754 single-precision (32-bit). This means it can represent values more precisely.
+
+2. **Number of Parameters**: The number of parameters is given as 500 million.
+
+### Step-by-Step Calculation
+
+#### 1. Convert Parameters to Bits",reasoning,A model has 500 million parameters stored in FP16. Calculate the approximate memory required to store its weights.,3
+Qwen/Qwen2.5-0.5B-Instruct,NVIDIA GeForce RTX 3050 Laptop GPU,2.11.0+cu128,torch.float16,True,45,128,128,True,4.263077699986752,30.025256166547884,0.9418272972106934,0.994140625,"To calculate the approximate memory required to store the weights of a model with 500 million parameters using Floating-Point 16 (FP16) precision, we need to consider several factors:
+
+1. **Precision**: FP16 is a form of floating-point representation that uses half as many bits for the exponent and mantissa compared to standard IEEE 754 single-precision (32-bit). This means it can represent values more precisely.
+
+2. **Number of Parameters**: The number of parameters is given as 500 million.
+
+### Step-by-Step Calculation
+
+#### 1. Convert Parameters to Bits",reasoning,A model has 500 million parameters stored in FP16. Calculate the approximate memory required to store its weights.,4
+Qwen/Qwen2.5-0.5B-Instruct,NVIDIA GeForce RTX 3050 Laptop GPU,2.11.0+cu128,torch.float16,True,45,128,128,True,4.295000699989032,29.802090602762153,0.9418272972106934,0.994140625,"To calculate the approximate memory required to store the weights of a model with 500 million parameters using Floating-Point 16 (FP16) precision, we need to consider several factors:
+
+1. **Precision**: FP16 is a form of floating-point representation that uses half as many bits for the exponent and mantissa compared to standard IEEE 754 single-precision (32-bit). This means it can represent values more precisely.
+
+2. **Number of Parameters**: The number of parameters is given as 500 million.
+
+### Step-by-Step Calculation
+
+#### 1. Convert Parameters to Bits",reasoning,A model has 500 million parameters stored in FP16. Calculate the approximate memory required to store its weights.,5
