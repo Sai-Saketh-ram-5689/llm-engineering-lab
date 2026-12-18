@@ -1,281 +1,256 @@
 # LLM Engineering Lab
 
-**Reproducible LLM inference benchmarking, GPU profiling, quantization and model evaluation on consumer hardware.**
+**Practical LLM engineering research on resource-constrained consumer GPUs.**
 
-![Python](https://img.shields.io/badge/Python-3.12-blue)
-![PyTorch](https://img.shields.io/badge/PyTorch-CUDA-orange)
-![Tests](https://img.shields.io/badge/Unit%20Tests-27%20Passed-brightgreen)
-![GPU](https://img.shields.io/badge/GPU-RTX%203050-76B900)
+[![Repository Tests](https://github.com/Sai-Saketh-ram-5689/llm-engineering-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/Sai-Saketh-ram-5689/llm-engineering-lab/actions/workflows/ci.yml)
+![Python 3.12](https://img.shields.io/badge/Python-3.12-1E3A8A)
+![PyTorch CUDA 12.8](https://img.shields.io/badge/PyTorch-CUDA%2012.8-334155)
+![GPU](https://img.shields.io/badge/GPU-RTX%203050%20Laptop%204%20GiB-475569)
+[![License: MIT](https://img.shields.io/badge/License-MIT-64748B)](LICENSE)
 
-## Overview
+How much LLM can you run, and how fast, on a 4 GiB laptop GPU? This repository measures it. It holds
+benchmark scripts, the raw CSV results of every run, and the code that turns them into charts. The experiments
+cover quantization (FP16, INT8, NF4), KV caching, time to first token, context-length scaling, GPU telemetry and
+a deterministic quality evaluation of Qwen2.5 0.5B and 1.5B.
 
-LLM Engineering Lab is an experimental AI engineering project investigating the performance, memory efficiency and response quality of small language models on resource-constrained consumer GPUs.
+Every number below is recomputed from the CSV files in [`results/`](results/). Every chart regenerates from those
+files without a GPU.
 
-The project implements reproducible benchmarking pipelines, GPU telemetry collection, inference optimization, model quantization and deterministic quality evaluation.
+## Findings at a glance
 
-All GPU experiments were conducted locally on an NVIDIA RTX 3050 Laptop GPU with 4 GiB VRAM.
+| Finding | Setup | Evidence |
+| --- | --- | --- |
+| **NF4 with double quantization cuts model memory by 54.01%** (949.42 → 436.63 MiB) and keeps 71% of FP16 throughput (14.99 vs 21.04 tok/s) | Qwen2.5-0.5B, 12 timed runs per configuration | [quantization](#quantization) |
+| **INT8 is the slowest option here**: 36.5% less memory than FP16 but 6.22 tok/s, 3.4× slower | bitsandbytes LLM.int8, same 12 runs | [quantization](#quantization) |
+| **The 1.5B model scores 70% vs 46% for 0.5B** on strict accuracy and uses 2.5× the peak memory (1,178 vs 472 MiB) | Both NF4, greedy decoding, 50 custom questions | [quality evaluation](#quality-evaluation) |
+| **A 4,096-token prompt fits in 3.10 GiB**; mean time to first token grows from 73 ms at 128 tokens to 3.1 s at 4,096 | Qwen2.5-0.5B FP16, 9 lengths × 3 runs | [context scaling](#context-scaling) |
+| **Decoding runs at about 13.7 tok/s** (median inter-token latency 73.5 ms) after a median 89 ms time to first token | Qwen2.5-0.5B FP16, 20 runs, 2,400 timed tokens | [token latency](#token-latency) |
+| **Throughput tracks the GPU clock** (Pearson r = 0.916) | 20 FP16 runs matched to `nvidia-smi` samples at about 1 s | [GPU telemetry](#gpu-telemetry) |
+| **The KV cache helps only a little at this scale**: +4.8% aggregate throughput, median paired speedup 1.06×, and 4 of 20 runs were slower with the cache | Qwen2.5-0.5B FP16, 20 paired runs, 128 new tokens | [KV cache](#kv-cache) |
 
-## Key Results
+## What I learned
 
-| Experiment | Result |
-|---|---|
-| NF4 double quantization | 54.01% reduction in model allocation |
-| GPU clock and throughput | Pearson correlation of 0.916 |
-| KV cache optimization | 4.8% measured aggregate throughput improvement |
-| Context scaling | Successfully evaluated 4,096 input tokens |
-| Model quality | Strict accuracy improved from 46% to 70% |
-| Automated quality evaluation | 100 measured inference runs |
-| Software testing | 27 passing unit tests |
+- **Memory, not compute, decides what runs on 4 GiB.** NF4 fits a model in under half the memory at a modest speed
+  cost. That headroom is what makes the 1.5B model, and its 24-point accuracy gain, usable on this card.
+- **Quantization is not automatically faster.** bitsandbytes INT8 (LLM.int8) saves memory but, at batch size 1 on
+  this card, was the slowest configuration measured: 3.4× slower than FP16 and 2.4× slower than NF4.
+- **Prefill cost grows faster than linearly with prompt length.** Time to first token rose about 42× while the prompt
+  grew 32×. Peak memory grew by about 2.2 GiB, far more than the model's theoretical KV cache (48 MiB at 4,096
+  tokens), so temporary tensors during prefill, not the cache itself, set the memory ceiling at long context.
+- **Small, short generations hide the KV cache benefit.** With 128 new tokens on a 0.5B model, per-token overhead
+  dominates. In the paired runs the four largest speedups were all fifth repetitions, which points to GPU clock
+  state as a confounder. That is why the telemetry experiment exists.
+- **Strict scoring measures format as well as knowledge.** A correct answer wrapped in an unrequested explanation
+  can be marked wrong. The scorer is deliberately strict, and the limitation is documented rather than tuned away.
 
-## Research Areas
-
-- Local LLM inference with Hugging Face Transformers
-- Randomized and repeated inference benchmarking
-- GPU telemetry and hardware performance analysis
-- KV cache optimization
-- Time to first token and inter-token latency
-- Context length and GPU memory scaling
-- FP16, INT8, NF4 and double quantization
-- Multi-model performance comparison
-- Deterministic model quality evaluation
-
-## Experimental Environment
+## Hardware and software
 
 | Component | Configuration |
-|---|---|
-| GPU | NVIDIA GeForce RTX 3050 Laptop GPU |
-| VRAM | 4 GiB |
-| Operating system | Windows |
-| Python | 3.12 |
-| Framework | PyTorch with CUDA 12.8 |
-| Inference | Hugging Face Transformers |
-| Quantization | bitsandbytes |
-| Dependency management | uv |
-| Data analysis | pandas and NumPy |
-| Visualization | Matplotlib |
-| Testing | unittest |
+| --- | --- |
+| GPU | NVIDIA GeForce RTX 3050 Laptop GPU, 4 GiB VRAM |
+| OS | Windows |
+| Python | 3.12 (managed with `uv`, locked in `uv.lock`) |
+| Framework | PyTorch 2.11 with CUDA 12.8, Hugging Face Transformers |
+| Quantization | bitsandbytes 0.50 |
+| Models | `Qwen/Qwen2.5-0.5B-Instruct`, `Qwen/Qwen2.5-1.5B-Instruct` |
+| Analysis | pandas, NumPy, Matplotlib |
+| Tests | `unittest`, run on every push by GitHub Actions |
 
-## Models
+## Methodology
 
-- Qwen/Qwen2.5-0.5B-Instruct
-- Qwen/Qwen2.5-1.5B-Instruct
+- **Prompts.** Four categories (knowledge, technical, coding, reasoning). The benchmarks use greedy decoding
+  (`do_sample=False`) and 128 new tokens unless stated.
+- **Order and warm-up.** Each benchmark script runs untimed warm-up generations first (2 in the throughput,
+  quantization and model-comparison scripts), then shuffles the run plan with a fixed seed so that slow drift such
+  as thermal state does not line up with one category or configuration.
+- **Repetitions.** Throughput, TTFT and KV cache benchmarks run 5 repetitions per category (20 runs). The quantization
+  and model-comparison scripts run 3 repetitions per prompt. Context scaling runs 3 repetitions per length and
+  generates 64 tokens.
+- **Throughput.** "Aggregate throughput" is total generated tokens divided by total generation time across a set of
+  runs, so long runs are not under-weighted.
+- **Latency.** Time to first token (TTFT) is measured from the start of generation to the first new token.
+  Inter-token latency (ITL) is the gap between consecutive tokens. TPOT is the mean ITL of one run.
+- **Memory.** "Model allocation" is the CUDA memory allocated after loading. "Peak allocation" is
+  `torch.cuda.max_memory_allocated` during generation.
+- **Telemetry.** GPU clock, power, temperature and utilisation were sampled with `nvidia-smi` at about 1 s
+  intervals. Samples were matched to runs by timestamp.
+- **Quality.** 50 questions, 10 per category (knowledge, AI/ML, Python output prediction, reasoning, instruction
+  following). Each question names a deterministic scoring method: normalised exact match, case-sensitive match,
+  numeric parsing or multiple-choice extraction. Strict accuracy requires the right answer in the requested format.
 
-## Experimental Results
-
-### GPU Performance Profiling
-
-GPU telemetry was synchronized with inference experiment timestamps to investigate performance variability.
-
-![GPU clock correlation](reports/figures/02_gpu_clock_correlation.png)
-
-GPU graphics clock and inference throughput exhibited a strong positive correlation. The experiment identifies an association rather than establishing causation.
-
-### KV Cache Optimization
-
-![KV cache comparison](reports/figures/03_kv_cache_comparison.png)
-
-Aggregate throughput increased from 16.07 to 16.84 tokens per second when KV caching was enabled in the tested workload.
-
-### Context Scaling
-
-![Context scaling](reports/figures/04_context_scaling.png)
-
-Increasing input context length resulted in higher time to first token and peak GPU memory allocation.
-
-The maximum successfully tested input length was 4,096 tokens. This is not a determination of the model's maximum supported context length.
+## Results
 
 ### Quantization
 
+| Configuration | Model allocation | vs FP16 | Aggregate tok/s |
+| --- | ---: | ---: | ---: |
+| FP16 | 949.42 MiB | — | 21.04 |
+| INT8 | 602.58 MiB | −36.5% | 6.22 |
+| NF4 | 452.20 MiB | −52.4% | 15.18 |
+| NF4 + double quantization | 436.63 MiB | −54.0% | 14.99 |
+
 ![Quantization memory](reports/figures/05_quantization_memory.png)
-
-| Configuration | Model allocation | Aggregate tokens/s |
-|---|---:|---:|
-| FP16 | 949.42 MiB | 21.04 |
-| INT8 | 602.58 MiB | 6.22 |
-| NF4 | 452.20 MiB | 15.18 |
-| NF4 + Double Quantization | 436.63 MiB | 14.99 |
-
-NF4 provided a favorable memory-throughput trade-off for the tested 0.5B model.
-
 ![Quantization trade-off](reports/figures/06_quantization_tradeoff.png)
 
-### Model Quality Evaluation
+Analysis: [docs/quantization_analysis.md](docs/quantization_analysis.md)
 
-A custom 50-question evaluation dataset was developed across five categories:
+### Quality evaluation
 
-- Factual knowledge
-- AI and machine learning concepts
-- Python code-output prediction
-- Mathematical reasoning
-- Instruction following
-
-Both models were evaluated using greedy decoding, NF4 quantization and deterministic scoring.
-
-![Model quality comparison](reports/figures/07_model_quality_comparison.png)
-
-| Category | Qwen 0.5B | Qwen 1.5B |
-|---|---:|---:|
+| Category | Qwen2.5-0.5B | Qwen2.5-1.5B |
+| --- | ---: | ---: |
 | Knowledge | 50% | 80% |
 | AI/ML | 80% | 40% |
-| Python | 10% | 80% |
+| Python output prediction | 10% | 80% |
 | Reasoning | 20% | 60% |
 | Instruction following | 70% | 90% |
-| **Overall strict accuracy** | **46%** | **70%** |
+| **Overall strict accuracy** | **46% (23/50)** | **70% (35/50)** |
+| Peak memory (NF4) | 472 MiB | 1,178 MiB |
 
-Strict accuracy measures both correctness and answer-format compliance. Correct answers accompanied by unexpected explanations may be rejected by the scoring engine.
+The smaller model wins on AI/ML questions (80% vs 40%). Ten questions per category is too few to read much into a
+single category.
 
+![Model quality comparison](reports/figures/07_model_quality_comparison.png)
 ![Accuracy versus memory](reports/figures/08_accuracy_vs_memory.png)
 
-## Repository Structure
+Analysis: [docs/quality_evaluation_analysis.md](docs/quality_evaluation_analysis.md) ·
+[docs/model_comparison_analysis.md](docs/model_comparison_analysis.md)
 
-```text
-llm-engineering-lab/
-├── .github/workflows/
-├── src/
-│   ├── inference.py
-│   ├── model_inspector.py
-│   ├── benchmark.py
-│   ├── kv_cache_benchmark.py
-│   ├── ttft_benchmark.py
-│   ├── context_scaling_benchmark.py
-│   ├── quantization_benchmark.py
-│   └── model_comparison.py
-├── evaluation/
-│   ├── build_dataset.py
-│   ├── scorer.py
-│   └── run_evaluation.py
-├── datasets/
-├── results/
-├── reports/
-│   ├── generate_figures.py
-│   └── figures/
-├── docs/
-├── tests/
-├── run_profiled_benchmark.ps1
-├── pyproject.toml
-├── uv.lock
-└── README.md
-```
+### Context scaling
 
-## Getting Started
+| Prompt length | Mean TTFT | Peak allocation |
+| ---: | ---: | ---: |
+| 128 tokens | 73 ms | 966 MiB |
+| 2,048 tokens | 852 ms | 1,548 MiB |
+| 4,096 tokens | 3,105 ms | 3,177 MiB |
 
-### Prerequisites
+4,096 tokens is the longest prompt tested, not the model's context limit.
 
-- Python 3.12
-- uv package manager
-- Compatible NVIDIA GPU and driver for GPU experiments
-- Internet access for initial model downloads
+![Context scaling](reports/figures/04_context_scaling.png)
 
-### Install Dependencies
+Analysis: [docs/context_scaling_analysis.md](docs/context_scaling_analysis.md)
+
+### Token latency
+
+![Token latency](reports/figures/09_token_latency.png)
+
+Median TTFT is 89 ms (p95 128 ms) and the median inter-token latency is 73.5 ms across 2,400 tokens.
+
+### GPU telemetry
+
+![GPU clock correlation](reports/figures/02_gpu_clock_correlation.png)
+
+Throughput and the mean graphics clock during each run correlate strongly (r = 0.916, 20 runs). This is an
+association, not proof of cause. [`randomized_fp16.csv`](results/randomized_fp16.csv) and the profiled run file are
+the same run saved under two names.
+
+Analysis: [docs/gpu_performance_analysis.md](docs/gpu_performance_analysis.md)
+
+### KV cache
+
+![KV cache comparison](reports/figures/03_kv_cache_comparison.png)
+![KV cache paired runs](reports/figures/10_kv_cache_paired.png)
+
+Aggregate throughput rose from 16.07 to 16.84 tok/s with the cache. The per-run view is more mixed: median
+speedup 1.06×, range 0.72× to 1.86×, and 4 of 20 runs were slower with the cache.
+
+### Sequential vs randomized order
+
+![Inference throughput](reports/figures/01_inference_throughput.png)
+
+## Where the data lives
+
+| Experiment | Script | Raw results | Figure |
+| --- | --- | --- | --- |
+| Throughput baseline | `src/benchmark.py` | `results/baseline_fp16*.csv`, `results/randomized_fp16*.csv` | 01 |
+| GPU telemetry | `src/benchmark.py` + `nvidia-smi` | `results/profiled_fp16_*.csv`, `results/gpu_telemetry_*.csv` | 02 |
+| KV cache | `src/kv_cache_benchmark.py` | `results/kv_cache_*.csv` | 03, 10 |
+| Context scaling | `src/context_scaling_benchmark.py` | `results/context_scaling_*.csv` | 04 |
+| Quantization | `src/quantization_benchmark.py` | `results/quantization_*.csv` | 05, 06 |
+| Quality | `evaluation/run_evaluation.py` | `results/quality/*.csv`, `datasets/evaluation_dataset.jsonl` | 07, 08 |
+| Token latency | `src/ttft_benchmark.py` | `results/ttft_*.csv`, `results/token_timings.csv` | 09 |
+| Model comparison | `src/model_comparison.py` | `results/comparison_*.csv` | — |
+
+Files ending in `_summary.csv` hold per-category aggregates. Files ending in `_memory.csv` hold load-time memory.
+Files with `_validation` in the name come from short smoke runs (`--validation`), not the reported results.
+
+## Reproduce
+
+### Without a GPU: check the analysis
 
 ```bash
-uv sync --locked
+# 27 unit tests for the dataset and scorers (standard library only)
+python -m unittest discover -s tests -v
+
+# Regenerate all 10 figures from the committed CSVs
+uv run --no-project --with pandas --with matplotlib python reports/generate_figures.py
 ```
 
-### Inspect Model Architecture
+### With an NVIDIA GPU: rerun the experiments
 
 ```bash
-uv run python src/model_inspector.py
-```
+uv sync --locked                       # installs PyTorch for CUDA 12.8 from the PyTorch index
 
-### Run Interactive Inference
-
-```bash
-uv run python src/inference.py
-```
-
-### Run Inference Benchmark
-
-```bash
-uv run python src/benchmark.py
-```
-
-### Run KV Cache Benchmark
-
-```bash
+uv run python src/model_inspector.py   # parameter count and memory footprint
+uv run python src/benchmark.py         # throughput baseline
 uv run python src/kv_cache_benchmark.py
-```
-
-### Measure Token Latency
-
-```bash
 uv run python src/ttft_benchmark.py
-```
+uv run python src/context_scaling_benchmark.py
 
-### Run Quantization Benchmark
+uv run python src/quantization_benchmark.py --mode nf4 --validation   # quick check
+uv run python src/quantization_benchmark.py --mode nf4                # full run; modes: fp16, int8, nf4, nf4_double
 
-```bash
-uv run python src/quantization_benchmark.py --mode nf4 --validation
-```
-
-### Compare Models
-
-Download the larger model before running the comparison:
-
-```bash
 uv run hf download Qwen/Qwen2.5-1.5B-Instruct
-```
+uv run python src/model_comparison.py --model 1.5b --mode nf4
 
-```bash
-uv run python src/model_comparison.py --model 1.5b --mode nf4 --validation
-```
-
-### Run Quality Evaluation
-
-```bash
 uv run python evaluation/build_dataset.py
 uv run python evaluation/run_evaluation.py --model 0.5b --mode nf4
 uv run python evaluation/run_evaluation.py --model 1.5b --mode nf4
-```
 
-### Generate Research Figures
-
-```bash
 uv run python reports/generate_figures.py
 ```
 
-Existing experimental CSV files allow figure generation without running GPU inference again.
-
-### Run Unit Tests
+For telemetry, sample the GPU in a second terminal while a benchmark runs:
 
 ```bash
-uv run python -m unittest discover -s tests -v
+nvidia-smi --query-gpu=timestamp,temperature.gpu,utilization.gpu,memory.used,power.draw,clocks.gr,clocks.mem --format=csv -l 1 > results/gpu_telemetry.csv
 ```
 
-The test suite validates dataset integrity, answer normalization, numerical scoring, multiple-choice scoring and instruction-format compliance.
+`run_profiled_benchmark.ps1`, the wrapper that originally automated this step, is an empty file in this repository.
+The command above produces the same columns as the committed telemetry CSV.
 
-## Research Documentation
+## Repository structure
 
-- [GPU performance analysis](docs/gpu_performance_analysis.md)
-- [Context scaling analysis](docs/context_scaling_analysis.md)
-- [Quantization analysis](docs/quantization_analysis.md)
-- [Model comparison analysis](docs/model_comparison_analysis.md)
+```text
+llm-engineering-lab/
+├── src/            benchmark scripts (inference, throughput, KV cache, TTFT, context, quantization, comparison)
+├── evaluation/     dataset builder, deterministic scorers, evaluation runner
+├── datasets/       50-question evaluation set (JSONL)
+├── results/        raw CSV results for every experiment
+├── reports/        figure generation script and the 10 figures
+├── docs/           written analysis per experiment
+├── tests/          unit tests for the dataset and scorers
+└── .github/        CI: syntax check and unit tests on every push
+```
 
 ## Limitations
 
-- Experiments were conducted on a single consumer GPU.
-- GPU clock and power variability can affect performance comparisons.
-- The quality evaluation dataset contains only 50 custom questions.
-- Strict scoring may reject semantically correct answers.
-- Validation questions overlap with the full evaluation dataset.
-- Python output prediction does not establish general code-generation capability.
-- Results are workload-specific and should not be generalized to all hardware or language models.
+- One consumer GPU on Windows. Clock and power behaviour vary between laptops, so treat absolute numbers as
+  specific to this machine.
+- Small samples: 12 timed runs per quantization configuration, 20 per latency benchmark, 3 per context length, and
+  10 questions per quality category.
+- Batch size 1 and short generations (64–128 tokens) only. Serving workloads with batching behave differently.
+- Telemetry was sampled at about 1 s, which is coarse next to runs of 3–18 s.
+- Strict scoring can reject correct answers that include extra explanation. Validation-mode questions overlap with
+  the full dataset.
+- Python output prediction does not measure general code generation.
 
-## Future Work
+## Roadmap
 
-- Parameter-efficient fine-tuning with LoRA and QLoRA
-- Supervised fine-tuning and preference optimization
-- Standardized LLM evaluation benchmarks
-- Advanced retrieval-augmented generation
-- Agentic AI and Model Context Protocol
-- Production model serving and observability
+- LoRA and QLoRA fine-tuning within the same 4 GiB budget
+- Comparing serving engines (llama.cpp, vLLM where it fits) on identical prompts
+- Standard benchmarks alongside the custom evaluation set
+- Batch-size and generation-length sweeps for the KV cache study
 
-## Author
+## License
 
-Sai Saketh Ram
-
-AI Engineering Portfolio — 2026
-
-## Acknowledgements
-
-This project uses open-source models and tools from the Qwen, PyTorch, Hugging Face, bitsandbytes and Python communities.
+MIT. See [LICENSE](LICENSE). Model weights are downloaded from Hugging Face under their own licenses.

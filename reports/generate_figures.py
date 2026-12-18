@@ -563,6 +563,90 @@ def plot_accuracy_memory():
 
 
 # ==========================================
+# FIGURE 9: TOKEN LATENCY
+# ==========================================
+
+def plot_token_latency():
+
+    ttft = read_csv("ttft_benchmark.csv")
+    timings = read_csv("token_timings.csv")
+
+    categories = [
+        "knowledge",
+        "technical",
+        "coding",
+        "reasoning",
+    ]
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 5))
+
+    ax1.boxplot(
+        [ttft.loc[ttft["category"] == c, "ttft_ms"] for c in categories],
+        tick_labels=categories,
+        patch_artist=True,
+        boxprops={"facecolor": "#dbeafe", "edgecolor": BLUE},
+        medianprops={"color": BLUE, "linewidth": 2},
+    )
+
+    ax1.set_ylabel("Time to first token (ms)")
+    ax1.set_title("Time to First Token by Category")
+
+    itl = timings["itl_ms"]
+
+    ax2.hist(
+        itl,
+        bins=40,
+        color=TEAL,
+        alpha=0.85,
+    )
+
+    ax2.axvline(
+        itl.median(),
+        color=GRAY,
+        linestyle="--",
+        label=f"Median {itl.median():.1f} ms",
+    )
+
+    ax2.set_xlabel("Inter-token latency (ms)")
+    ax2.set_ylabel("Tokens")
+    ax2.set_title("Inter-Token Latency Distribution")
+    ax2.legend()
+
+    save(fig, "09_token_latency.png")
+
+
+# ==========================================
+# FIGURE 10: KV CACHE PAIRED RUNS
+# ==========================================
+
+def plot_kv_cache_paired():
+
+    df = read_csv("kv_cache_paired.csv").sort_values("latency_speedup")
+
+    colors = [
+        TEAL if speedup >= 1 else ORANGE
+        for speedup in df["latency_speedup"]
+    ]
+
+    labels = [
+        f"{category} #{run}"
+        for category, run in zip(df["category"], df["run"])
+    ]
+
+    fig, ax = plt.subplots(figsize=(10, 7))
+
+    ax.barh(labels, df["latency_speedup"], color=colors)
+    ax.axvline(1.0, color=GRAY, linestyle="--", linewidth=1)
+
+    ax.set_xlabel("Latency speedup with KV cache (no-cache time / cache time)")
+    ax.set_title(
+        f"KV Cache: Paired Runs (median speedup {df['latency_speedup'].median():.2f}x)"
+    )
+
+    save(fig, "10_kv_cache_paired.png")
+
+
+# ==========================================
 # MAIN
 # ==========================================
 
@@ -579,6 +663,8 @@ def main():
         plot_quantization_tradeoff,
         plot_quality_comparison,
         plot_accuracy_memory,
+        plot_token_latency,
+        plot_kv_cache_paired,
     ]
 
     failures = []
@@ -597,7 +683,7 @@ def main():
             )
 
     print("\n===== GENERATION SUMMARY =====")
-    print(f"Figures generated: {len(generated)}/8")
+    print(f"Figures generated: {len(generated)}/{len(functions)}")
     print(f"Failed figures: {len(failures)}")
     print(f"Output directory: {FIGURES}")
 
