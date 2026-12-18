@@ -209,14 +209,36 @@ uv run python evaluation/run_evaluation.py --model 1.5b --mode nf4
 uv run python reports/generate_figures.py
 ```
 
-For telemetry, sample the GPU in a second terminal while a benchmark runs:
+### GPU telemetry with `run_profiled_benchmark.ps1`
+
+The PowerShell wrapper runs one benchmark while `nvidia-smi` samples temperature, utilisation, memory, power and
+clocks (the same columns as the committed telemetry). It writes `results/gpu_telemetry_<timestamp>.csv`, prints peak
+memory, power and temperature, and for the baseline benchmark also saves
+`results/profiled_fp16_<timestamp>.csv` and `results/profiled_fp16_summary_<timestamp>.csv`, the files used by the
+[GPU telemetry](#gpu-telemetry) analysis.
+
+```powershell
+.\run_profiled_benchmark.ps1                                    # baseline: src/benchmark.py
+.\run_profiled_benchmark.ps1 -Benchmark ttft                    # also kv_cache, context, quantization, comparison, evaluation
+.\run_profiled_benchmark.ps1 -Benchmark quantization -BenchmarkArgs '--mode','nf4','--validation'
+.\run_profiled_benchmark.ps1 -SampleIntervalMs 500 -Python .venv\Scripts\python.exe
+```
+
+Requirements:
+
+- Windows PowerShell 5.1 or PowerShell 7. If scripts are blocked, run
+  `powershell -ExecutionPolicy Bypass -File .\run_profiled_benchmark.ps1`.
+- An NVIDIA GPU and driver that provide `nvidia-smi`, and CUDA-enabled PyTorch (`uv sync --locked` installs the
+  CUDA 12.8 build).
+- `uv`, unless you pass `-Python`.
+- VRAM: the FP16 baseline with Qwen2.5-0.5B peaked at about 1.1 GiB of GPU memory in a test run on the RTX 3050
+  (4 GiB). The committed 1.5B runs all use 8-bit or 4-bit quantization.
+
+On Linux or macOS, run the benchmark and sample the GPU in a second terminal instead:
 
 ```bash
 nvidia-smi --query-gpu=timestamp,temperature.gpu,utilization.gpu,memory.used,power.draw,clocks.gr,clocks.mem --format=csv -l 1 > results/gpu_telemetry.csv
 ```
-
-`run_profiled_benchmark.ps1`, the wrapper that originally automated this step, is an empty file in this repository.
-The command above produces the same columns as the committed telemetry CSV.
 
 ## Repository structure
 
@@ -229,6 +251,7 @@ llm-engineering-lab/
 ├── reports/        figure generation script and the 10 figures
 ├── docs/           written analysis per experiment
 ├── tests/          unit tests for the dataset and scorers
+├── run_profiled_benchmark.ps1   runs a benchmark with nvidia-smi GPU telemetry (Windows)
 └── .github/        CI: syntax check and unit tests on every push
 ```
 
