@@ -113,4 +113,15 @@ Outcomes:
 
 ## 6. Deviations
 
-None so far.
+**D1 (2026-12-19, made after the first `supplementary-2b` output was seen).** This changes the
+supplementary 2B analysis only.
+* **What went wrong.** As committed in `4d7aa48`, the code computed the slow label's 20th percentile
+  within each session. The reference label in section 1 (182/540) pools each (model, config, batch)
+  cell over the three sessions. With within-session cells, a session that runs slow throughout is
+  measured against its own slow P20, so most of its slow trials are not flagged: 46 within-session
+  vs 182 pooled.
+* **What changed.** Both labels are now reported (`sessions` and `sessions_pooled_cells`). The pooled
+  label is the one consistent with section 1. The moving-block bootstrap also reports the registered
+  Bonferroni level (99.44%) next to the 95% interval, so it can be compared with the registered decisions.
+* **What did not change.** The first output's within-session numbers are unchanged. No trial is excluded.
+  The registered 2B decisions are unchanged.

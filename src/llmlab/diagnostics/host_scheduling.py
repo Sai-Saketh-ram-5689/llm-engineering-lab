@@ -509,16 +509,32 @@ def supplementary_2b(out: Path) -> dict[str, Any]:
     runs = sorted(RUNS_DIR.glob("*_confirm_batch_scaling_s*"))
     result: dict[str, Any] = {"label": "supplementary, not part of the registered decision rules", "sessions": {}}
     pooled: dict[tuple, list] = {}
+    per_run: dict[str, list] = {}
     for run in runs:
         recs = [json.loads(x) for x in (run / "trials.jsonl").read_text(encoding="utf-8").splitlines() if x.strip()]
         m = sorted((r for r in recs if r["record_type"] == "measured" and r["status"] == "success"),
                    key=lambda r: r["start_perf"])
+        per_run[run.name] = m
         flags = classify_slow([r["tpot_ms"] for r in m],
                               [(r["model"], r["load_config"], r["condition"]["batch_size"]) for r in m])
         result["sessions"][run.name] = {"n": len(m), "n_slow": sum(flags), "runs_test": runs_test(flags),
                                         "episode_lengths": episodes(flags), "transitions": transition_matrix(flags)}
         for r in m:
             pooled.setdefault((r["model"], r["load_config"]), []).append((run.name, r))
+    # Deviation D1 (2H protocol): the slow label with cells pooled over sessions, as in protocol section 1.
+    # The within-session label above stays; a session that is slow throughout hides from its own P20.
+    flat = [(name, r) for name, m in per_run.items() for r in m]
+    pooled_flags = classify_slow([r["tpot_ms"] for _, r in flat],
+                                 [(r["model"], r["load_config"], r["condition"]["batch_size"]) for _, r in flat])
+    result["label_cells"] = {"sessions": "P20 within each session (as first implemented)",
+                             "sessions_pooled_cells": "P20 over all sessions per (model, config, batch); deviation D1"}
+    result["sessions_pooled_cells"] = {}
+    i = 0
+    for name, m in per_run.items():
+        f = pooled_flags[i:i + len(m)]
+        i += len(m)
+        result["sessions_pooled_cells"][name] = {"n": len(m), "n_slow": sum(f), "runs_test": runs_test(f),
+                                                 "episode_lengths": episodes(f), "transitions": transition_matrix(f)}
     rng = np.random.default_rng(SEED)
     sens = []
     for h in HYPOTHESES:
@@ -539,8 +555,12 @@ def supplementary_2b(out: Path) -> dict[str, Any]:
             point = ratio(blocks)
             boots = [ratio([blocks[i] for i in rng.integers(0, len(blocks), len(blocks))]) for _ in range(2000)]
             boots = [b for b in boots if np.isfinite(b)]
+            a = 0.05 / len(HYPOTHESES) / len(CONFIGS)  # registered Bonferroni level (deviation D1 addition)
             sens.append({"hypothesis": h.hid, "model": model, "load_config": cfg, "ratio": float(point),
                          "ci95_block_bootstrap": [float(np.quantile(boots, 0.025)), float(np.quantile(boots, 0.975))],
+                         "ci_bonferroni_block_bootstrap": [float(np.quantile(boots, a / 2)),
+                                                           float(np.quantile(boots, 1 - a / 2))],
+                         "bonferroni_level": 1 - a, "threshold": h.threshold, "direction": h.direction,
                          "n_blocks": len(blocks)})
     result["block_bootstrap_ratios"] = sens
     out.mkdir(parents=True, exist_ok=True)
