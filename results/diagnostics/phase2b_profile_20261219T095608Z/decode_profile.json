@@ -1,0 +1,597 @@
+{
+  "kind": "diagnostic",
+  "protocol": "docs/protocols/phase2b_batch_scaling.md#9",
+  "environment": {
+    "hardware": {
+      "os": "Windows-11-10.0.26300-SP0",
+      "machine": "AMD64",
+      "cpu": "12th Gen Intel(R) Core(TM) i5-12450H",
+      "cpu_physical_cores": 8,
+      "cpu_logical_cores": 12,
+      "ram_total_gib": 15.68,
+      "ram_available_gib": 2.14,
+      "disk_free_gib": 24.93,
+      "nvidia_driver": "610.91",
+      "gpus": [
+        {
+          "index": 0,
+          "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+          "compute_capability": "8.6",
+          "total_memory_mib": 4095.5,
+          "free_memory_mib": 3303.7,
+          "multiprocessors": 16,
+          "bf16_supported": true
+        }
+      ],
+      "power_plugged": true
+    },
+    "software": {
+      "python": "3.12.12",
+      "python_implementation": "CPython",
+      "torch": "2.11.0+cu128",
+      "transformers": "4.57.6",
+      "accelerate": "1.16.0",
+      "bitsandbytes": "0.50.2",
+      "huggingface-hub": "0.36.2",
+      "safetensors": "0.8.0",
+      "tokenizers": "0.22.2",
+      "numpy": "2.5.4",
+      "pandas": "3.1.1",
+      "psutil": "7.2.2",
+      "pyyaml": "6.0.4",
+      "nvidia-ml-py": "13.620.70",
+      "torch_cuda": "12.8",
+      "cudnn": 91900
+    },
+    "git": {
+      "commit": "7b10f5d851e616a4dd8b1d55e93804e78f7a4a3b",
+      "dirty": true,
+      "branch": "main"
+    }
+  },
+  "preflight": {
+    "captured_at": "2026-12-19T09:56:15.054+00:00",
+    "capture_seconds": 3.281,
+    "values": {
+      "windows_power_plan": {
+        "guid": "381b4222-f694-41f0-9685-ff5bb260df2e",
+        "name": "Balanced"
+      },
+      "windows_power_mode_ac": {
+        "guid": "ded574b5-45a0-4f42-8737-46345c09c238",
+        "name_by_known_guid": "best_performance"
+      },
+      "windows_power_mode_dc": {
+        "guid": "ded574b5-45a0-4f42-8737-46345c09c238",
+        "name_by_known_guid": "best_performance"
+      },
+      "power_source": {
+        "ac_power": true,
+        "battery_percent": 96
+      },
+      "cpu_model": "12th Gen Intel(R) Core(TM) i5-12450H",
+      "cpu_logical_cores": 12,
+      "cpu_utilization_pct_1s": 18.7,
+      "cpu_frequency_mhz": {
+        "current": 2000.0,
+        "min": 0.0,
+        "max": 2000.0
+      },
+      "system_ram": {
+        "total_gib": 15.68,
+        "available_gib": 2.17,
+        "used_pct": 86.1,
+        "swap_used_gib": 1.1
+      },
+      "gpu_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "gpu_driver_version": "610.91",
+      "cuda_driver_api_version": "13.3",
+      "gpu_driver_model": "WDDM",
+      "gpu_temperature_c": 43,
+      "gpu_pstate": 0,
+      "gpu_power_draw_w": 10.421,
+      "gpu_enforced_power_limit_w": 70.0,
+      "gpu_default_power_limit_w": 60.0,
+      "gpu_power_limit_constraints_w": [
+        1.0,
+        75.0
+      ],
+      "gpu_clocks_mhz": {
+        "graphics": 1500,
+        "sm": 1500,
+        "memory": 5871
+      },
+      "gpu_max_clocks_mhz": {
+        "graphics": 2100,
+        "memory": 5871
+      },
+      "gpu_memory_mib": {
+        "total": 4096.0,
+        "used": 198.5,
+        "free": 3897.5
+      },
+      "gpu_pcie_link": {
+        "gen_current": 4,
+        "gen_max": 4,
+        "width_current": 8,
+        "width_max": 16
+      },
+      "gpu_clock_event_reasons": [],
+      "gpu_compute_process_count": 1,
+      "torch": {
+        "torch_version": "2.11.0+cu128",
+        "cuda_runtime": "12.8",
+        "cuda_available": true,
+        "free_vram_mib": 3303.7,
+        "total_vram_mib": 4095.5,
+        "flash_sdp_enabled": true,
+        "mem_efficient_sdp_enabled": true,
+        "math_sdp_enabled": true,
+        "fp16_bf16_reduction_math_sdp_allowed": false
+      },
+      "windows_gpu_shared_memory": {
+        "luid": "luid_0x00000000_0x0001453B_phys_0",
+        "proc_dedicated_mib": 64.6796875,
+        "proc_shared_mib": 74.0,
+        "adapter_dedicated_mib": 68.64453125,
+        "adapter_shared_mib": 74.25
+      }
+    },
+    "unavailable": {
+      "gpu_power_limit_w": "NVMLError_NotSupported: Not Supported"
+    },
+    "manual": {
+      "nvidia_sysmem_fallback_policy": {
+        "value": null,
+        "how_to_check": "NVIDIA Control Panel > Manage 3D settings > Program Settings > python.exe > 'CUDA - Sysmem Fallback Policy'. Record 'Driver Default', 'Prefer Sysmem Fallback' or 'Prefer No Sysmem Fallback'. NVML and NVAPI-free tools cannot read it."
+      },
+      "vendor_performance_mode": {
+        "value": null,
+        "how_to_check": "Laptop vendor utility (for example Lenovo Vantage, Armoury Crate, Omen Gaming Hub, MSI Center) fan/performance profile, if installed."
+      },
+      "display_attached_gpu": {
+        "value": null,
+        "how_to_check": "Whether the internal display is driven by the NVIDIA GPU (MUX/Advanced Optimus) or the integrated GPU. Check NVIDIA Control Panel > Display or the vendor utility."
+      },
+      "background_workload": {
+        "value": null,
+        "how_to_check": "Applications open during the run (browsers, video, games). Close GPU-using apps and record what remained open."
+      }
+    },
+    "model_context": null
+  },
+  "P1_bandwidth": {
+    "size_mib": 256,
+    "reps": 50,
+    "median_s": 0.003009600011864677,
+    "effective_gb_per_s": 178.38613433130854,
+    "best_gb_per_s": 179.11220434409634
+  },
+  "P2_launch": {
+    "kernels": 10000,
+    "eager_issue_us_per_kernel": 12.519089999841526,
+    "eager_total_us_per_kernel": 12.523830001009628,
+    "graph_replay_us_per_kernel": 1.0269499965943396
+  },
+  "P3": [
+    {
+      "model": "qwen2.5-0.5b-instruct",
+      "quantization": "none",
+      "input_tokens": 128,
+      "batch_size": 1,
+      "decode_steps": 32,
+      "unprofiled_tpot_ms_median": 32.70447096832457,
+      "unprofiled_tpot_ms": [
+        33.54282903244659,
+        30.519632256454635,
+        32.17583225717048,
+        34.18194516111286,
+        32.70447096832457
+      ],
+      "kernel_ms_per_decode_step": 12.039602281249048,
+      "kernels_per_decode_step": 1392.0,
+      "aten_self_cpu_ms_per_decode_step_profiled": 22.73822812500076,
+      "gpu_kernel_fraction_of_step": 0.36813322230192397,
+      "profiles": {
+        "prefill_plus_1": {
+          "kernel_time_ms": 20.21108200000007,
+          "kernel_count": 1576,
+          "aten_self_cpu_ms": 38.143600000000276
+        },
+        "prefill_plus_33": {
+          "kernel_time_ms": 405.4783549999696,
+          "kernel_count": 46120,
+          "aten_self_cpu_ms": 765.7669000000245
+        }
+      }
+    },
+    {
+      "model": "qwen2.5-0.5b-instruct",
+      "quantization": "none",
+      "input_tokens": 128,
+      "batch_size": 8,
+      "decode_steps": 32,
+      "unprofiled_tpot_ms_median": 47.159170968488105,
+      "unprofiled_tpot_ms": [
+        48.100377419858326,
+        49.99617741991495,
+        45.71326774349736,
+        47.159170968488105,
+        44.59064838761884
+      ],
+      "kernel_ms_per_decode_step": 12.707978218749998,
+      "kernels_per_decode_step": 1415.0,
+      "aten_self_cpu_ms_per_decode_step_profiled": 27.538021875000105,
+      "gpu_kernel_fraction_of_step": 0.26946992404174164,
+      "profiles": {
+        "prefill_plus_1": {
+          "kernel_time_ms": 107.33889500000004,
+          "kernel_count": 1625,
+          "aten_self_cpu_ms": 25.543699999999816
+        },
+        "prefill_plus_33": {
+          "kernel_time_ms": 513.994198,
+          "kernel_count": 46905,
+          "aten_self_cpu_ms": 906.7604000000032
+        }
+      }
+    },
+    {
+      "model": "qwen2.5-0.5b-instruct",
+      "quantization": "none",
+      "input_tokens": 128,
+      "batch_size": 32,
+      "decode_steps": 32,
+      "unprofiled_tpot_ms_median": 57.6632612895581,
+      "unprofiled_tpot_ms": [
+        57.59279032222806,
+        58.08285161319579,
+        57.6632612895581,
+        53.10160967694115,
+        58.985212902283116
+      ],
+      "kernel_ms_per_decode_step": 35.28263415625029,
+      "kernels_per_decode_step": 1438.75,
+      "aten_self_cpu_ms_per_decode_step_profiled": 36.027698093749,
+      "gpu_kernel_fraction_of_step": 0.6118737193700734,
+      "profiles": {
+        "prefill_plus_1": {
+          "kernel_time_ms": 385.6354850000004,
+          "kernel_count": 1628,
+          "aten_self_cpu_ms": 42.506700000000116
+        },
+        "prefill_plus_33": {
+          "kernel_time_ms": 1514.6797780000097,
+          "kernel_count": 47668,
+          "aten_self_cpu_ms": 1195.3930389999682
+        }
+      }
+    },
+    {
+      "model": "qwen2.5-0.5b-instruct",
+      "quantization": "nf4",
+      "input_tokens": 128,
+      "batch_size": 1,
+      "decode_steps": 32,
+      "unprofiled_tpot_ms_median": 69.38105484005064,
+      "unprofiled_tpot_ms": [
+        66.29621290278831,
+        72.33947419351148,
+        72.47150645050552,
+        69.38105484005064,
+        63.800877420186644
+      ],
+      "kernel_ms_per_decode_step": 35.10251349999922,
+      "kernels_per_decode_step": 1392.0,
+      "aten_self_cpu_ms_per_decode_step_profiled": 30.36865937499936,
+      "gpu_kernel_fraction_of_step": 0.5059380198373127,
+      "profiles": {
+        "prefill_plus_1": {
+          "kernel_time_ms": 67.9132400000002,
+          "kernel_count": 1660,
+          "aten_self_cpu_ms": 38.6610999999999
+        },
+        "prefill_plus_33": {
+          "kernel_time_ms": 1191.1936719999753,
+          "kernel_count": 46204,
+          "aten_self_cpu_ms": 1010.4581999999795
+        }
+      }
+    },
+    {
+      "model": "qwen2.5-0.5b-instruct",
+      "quantization": "nf4",
+      "input_tokens": 128,
+      "batch_size": 8,
+      "decode_steps": 32,
+      "unprofiled_tpot_ms_median": 72.60304193515631,
+      "unprofiled_tpot_ms": [
+        69.01040967674024,
+        74.14223225937495,
+        73.98298387077728,
+        72.60304193515631,
+        70.182332258311
+      ],
+      "kernel_ms_per_decode_step": 15.344279656250727,
+      "kernels_per_decode_step": 1439.0,
+      "aten_self_cpu_ms_per_decode_step_profiled": 35.900181250001786,
+      "gpu_kernel_fraction_of_step": 0.2113448589379369,
+      "profiles": {
+        "prefill_plus_1": {
+          "kernel_time_ms": 145.9771509999995,
+          "kernel_count": 1755,
+          "aten_self_cpu_ms": 39.91980000000006
+        },
+        "prefill_plus_33": {
+          "kernel_time_ms": 636.9941000000227,
+          "kernel_count": 47803,
+          "aten_self_cpu_ms": 1188.7256000000573
+        }
+      }
+    },
+    {
+      "model": "qwen2.5-0.5b-instruct",
+      "quantization": "nf4",
+      "input_tokens": 128,
+      "batch_size": 32,
+      "decode_steps": 32,
+      "unprofiled_tpot_ms_median": 73.61285483855154,
+      "unprofiled_tpot_ms": [
+        69.24641290266489,
+        78.63390322534306,
+        74.62536774185155,
+        69.16508387075737,
+        73.61285483855154
+      ],
+      "kernel_ms_per_decode_step": 26.719379343750756,
+      "kernels_per_decode_step": 1487.0,
+      "aten_self_cpu_ms_per_decode_step_profiled": 34.083106249997726,
+      "gpu_kernel_fraction_of_step": 0.3629716494809496,
+      "profiles": {
+        "prefill_plus_1": {
+          "kernel_time_ms": 391.3740269999997,
+          "kernel_count": 1751,
+          "aten_self_cpu_ms": 58.143900000000265
+        },
+        "prefill_plus_33": {
+          "kernel_time_ms": 1246.394166000024,
+          "kernel_count": 49335,
+          "aten_self_cpu_ms": 1148.8032999999275
+        }
+      }
+    }
+  ],
+  "weights_mib": {
+    "none": 949.41650390625,
+    "nf4": 461.17041015625
+  },
+  "P4_streamer": {
+    "a_ms": [
+      3522.2274999832734,
+      3509.0747000067495,
+      3750.8512000204064,
+      3202.329199993983,
+      3586.002100026235,
+      3450.1206999993883,
+      3394.842099980451,
+      3568.186099990271,
+      3432.748300023377,
+      3747.3846999928355
+    ],
+    "b_ms": [
+      3542.0252999756485,
+      3563.653899997007,
+      3376.370100013446,
+      3196.936399966944,
+      3390.742599964142,
+      3546.7766000074334,
+      3426.4803000260144,
+      3730.0316000473686,
+      3706.6152000334114,
+      3438.075600017328
+    ],
+    "median_a_ms": 3515.6510999950115,
+    "median_b_ms": 3490.050449996488,
+    "median_paired_diff_ms": -25.718000018969178,
+    "per_token_diff_ms": -0.4018437502963934,
+    "permutation_p": {
+      "n_pairs": 10,
+      "mean_difference": 24.6058999968227,
+      "cohens_dz": 0.11929062649579567,
+      "p_value": 0.7134143292835359
+    },
+    "a": "with streamer",
+    "b": "without streamer"
+  },
+  "P5_cudnn_decode": {
+    "L=128": {
+      "a_ms": [
+        3527.7680999715813,
+        3906.935299979523,
+        3744.8697999934666,
+        3490.17659999663,
+        3604.075199982617,
+        3692.2310999943875,
+        3384.9996000062674,
+        3658.035699976608,
+        3434.9295999854803,
+        3576.422400015872
+      ],
+      "b_ms": [
+        24743.617800006177,
+        3009.241799998563,
+        2907.8558000037447,
+        3068.873699987307,
+        3329.0298999636434,
+        3063.315599982161,
+        2973.8852999871597,
+        2636.689100007061,
+        2742.590600042604,
+        2977.8126000310294
+      ],
+      "median_a_ms": 3590.2487999992445,
+      "median_b_ms": 2993.527200014796,
+      "median_paired_diff_ms": 613.7626499985345,
+      "per_token_diff_ms": 9.590041406227101,
+      "permutation_p": {
+        "n_pairs": 10,
+        "mean_difference": -1543.2468800107017,
+        "cohens_dz": -0.22313593452016914,
+        "p_value": 1.0
+      },
+      "a": "default SDPA",
+      "b": "cuDNN-first SDPA"
+    },
+    "L=2048": {
+      "a_ms": [
+        4108.8407000061125,
+        3852.329400018789,
+        4457.546299963724,
+        4007.5381999486126,
+        4461.475299962331,
+        4186.786900041625,
+        4285.427200025879,
+        4432.797999994364,
+        4355.79089995008,
+        4259.6762999892235
+      ],
+      "b_ms": [
+        24883.52049997775,
+        3423.7998999888077,
+        2893.0707999970764,
+        3186.124400002882,
+        3320.028199988883,
+        3029.339400003664,
+        3034.817000036128,
+        3137.2437000391074,
+        2992.7379000000656,
+        3044.29180000443
+      ],
+      "median_a_ms": 4272.551750007551,
+      "median_b_ms": 3090.7677500217687,
+      "median_paired_diff_ms": 1186.416000011377,
+      "per_token_diff_ms": 18.537750000177766,
+      "permutation_p": {
+        "n_pairs": 10,
+        "mean_difference": -1053.6764400138054,
+        "cohens_dz": -0.15190743318863564,
+        "p_value": 1.0
+      },
+      "a": "default SDPA",
+      "b": "cuDNN-first SDPA"
+    }
+  },
+  "finished_preflight": {
+    "captured_at": "2026-12-19T10:06:39.185+00:00",
+    "capture_seconds": 3.389,
+    "values": {
+      "windows_power_plan": {
+        "guid": "381b4222-f694-41f0-9685-ff5bb260df2e",
+        "name": "Balanced"
+      },
+      "windows_power_mode_ac": {
+        "guid": "ded574b5-45a0-4f42-8737-46345c09c238",
+        "name_by_known_guid": "best_performance"
+      },
+      "windows_power_mode_dc": {
+        "guid": "ded574b5-45a0-4f42-8737-46345c09c238",
+        "name_by_known_guid": "best_performance"
+      },
+      "power_source": {
+        "ac_power": true,
+        "battery_percent": 98
+      },
+      "cpu_model": "12th Gen Intel(R) Core(TM) i5-12450H",
+      "cpu_logical_cores": 12,
+      "cpu_utilization_pct_1s": 4.6,
+      "cpu_frequency_mhz": {
+        "current": 2000.0,
+        "min": 0.0,
+        "max": 2000.0
+      },
+      "system_ram": {
+        "total_gib": 15.68,
+        "available_gib": 2.9,
+        "used_pct": 81.5,
+        "swap_used_gib": 1.07
+      },
+      "gpu_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "gpu_driver_version": "610.91",
+      "cuda_driver_api_version": "13.3",
+      "gpu_driver_model": "WDDM",
+      "gpu_temperature_c": 49,
+      "gpu_pstate": 8,
+      "gpu_power_draw_w": 3.164,
+      "gpu_enforced_power_limit_w": 70.0,
+      "gpu_default_power_limit_w": 60.0,
+      "gpu_power_limit_constraints_w": [
+        1.0,
+        75.0
+      ],
+      "gpu_clocks_mhz": {
+        "graphics": 210,
+        "sm": 210,
+        "memory": 375
+      },
+      "gpu_max_clocks_mhz": {
+        "graphics": 2100,
+        "memory": 5871
+      },
+      "gpu_memory_mib": {
+        "total": 4096.0,
+        "used": 1280.5,
+        "free": 2815.5
+      },
+      "gpu_pcie_link": {
+        "gen_current": 1,
+        "gen_max": 4,
+        "width_current": 8,
+        "width_max": 16
+      },
+      "gpu_clock_event_reasons": [
+        "gpu_idle"
+      ],
+      "gpu_compute_process_count": 1,
+      "torch": {
+        "torch_version": "2.11.0+cu128",
+        "cuda_runtime": "12.8",
+        "cuda_available": true,
+        "free_vram_mib": 2221.7,
+        "total_vram_mib": 4095.5,
+        "flash_sdp_enabled": true,
+        "mem_efficient_sdp_enabled": true,
+        "math_sdp_enabled": true,
+        "fp16_bf16_reduction_math_sdp_allowed": false
+      },
+      "windows_gpu_shared_memory": {
+        "luid": "luid_0x00000000_0x0001453B_phys_0",
+        "proc_dedicated_mib": 1146.69921875,
+        "proc_shared_mib": 78.0,
+        "adapter_dedicated_mib": 1150.6640625,
+        "adapter_shared_mib": 78.25
+      }
+    },
+    "unavailable": {
+      "gpu_power_limit_w": "NVMLError_NotSupported: Not Supported"
+    },
+    "manual": {
+      "nvidia_sysmem_fallback_policy": {
+        "value": null,
+        "how_to_check": "NVIDIA Control Panel > Manage 3D settings > Program Settings > python.exe > 'CUDA - Sysmem Fallback Policy'. Record 'Driver Default', 'Prefer Sysmem Fallback' or 'Prefer No Sysmem Fallback'. NVML and NVAPI-free tools cannot read it."
+      },
+      "vendor_performance_mode": {
+        "value": null,
+        "how_to_check": "Laptop vendor utility (for example Lenovo Vantage, Armoury Crate, Omen Gaming Hub, MSI Center) fan/performance profile, if installed."
+      },
+      "display_attached_gpu": {
+        "value": null,
+        "how_to_check": "Whether the internal display is driven by the NVIDIA GPU (MUX/Advanced Optimus) or the integrated GPU. Check NVIDIA Control Panel > Display or the vendor utility."
+      },
+      "background_workload": {
+        "value": null,
+        "how_to_check": "Applications open during the run (browsers, video, games). Close GPU-using apps and record what remained open."
+      }
+    },
+    "model_context": null
+  }
+}
