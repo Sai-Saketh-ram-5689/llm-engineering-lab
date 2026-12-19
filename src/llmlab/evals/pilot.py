@@ -90,6 +90,7 @@ def run(model_key: str, datasets: list[str], n: int, thinking: bool | None, out_
     from llmlab.loader import LoadConfig, format_chat, load_model, unload
     from llmlab.registry import get_model
     from llmlab.telemetry import TelemetrySampler
+    from llmlab.provenance import code_state
 
     spec = get_model(model_key)
     if thinking is not None:
@@ -116,7 +117,8 @@ def run(model_key: str, datasets: list[str], n: int, thinking: bool | None, out_
             "chat_template_kwargs": spec.chat_template_kwargs, "budgets": BUDGETS, "n_requested": n, "pool": pool,
             "decoding": "sampled (generation_config)" if thinking else "greedy",
             "sampling": {k: gen_cfg.get(k) for k in ("temperature", "top_p", "top_k")} if thinking else None,
-            "started_at": stamp, "load_metadata": loaded.metadata}
+            "started_at": stamp, "load_metadata": loaded.metadata,
+            "code_state": code_state(out / "uncommitted.diff")}
     (out / "run.json").write_text(json.dumps(meta, indent=2, default=str), encoding="utf-8")
     try:
         with TelemetrySampler(interval_s=0.1) as sampler:

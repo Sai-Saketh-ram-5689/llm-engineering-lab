@@ -161,6 +161,25 @@ and this study's `attention_backend` pool. The section 6 data rules are amended 
 
 Hypotheses, metrics, margins and the analysis are unchanged.
 
+**A2 (2026-12-19, before any data were collected): host-CPU placement probe (measurement only).**
+The Phase 2B sessions showed an episodic slow host regime, with these features:
+* TPOT was about 2×;
+* the GPU waited at low clocks, and `gpu_idle` was the only throttle reason;
+* total CPU utilization did not rise, and the regime was not thermal;
+* it was more frequent when the machine was otherwise idle.
+
+See `results/confirmatory/phase2b_batch_scaling/diagnostics/`. Every timed call now also records:
+* the logical CPU of the launching thread before and after the call, with its Windows efficiency class
+  (`llmlab.hostcpu`, read-only);
+* per-core utilization during the call;
+* at session start, the process power-throttling state.
+
+Nothing is changed or set. The analysis adds an **exploratory** placement summary per arm and an
+exploratory H-D2 sensitivity analysis restricted to calls known to run on a performance core. The
+confirmatory decisions use all non-spilled calls, as registered. The within-round interleaving of the SDPA
+arms (section 2) already exposes those arms to the same host regime. Eager-vs-SDPA contrasts span separate
+blocks and are more exposed, so they remain secondary.
+
 **Execution order (as planned, recorded for clarity).** The steps run in this order:
 1. Timing, memory, profiling and attribution (`attention_backends collect`), after the Phase 2B, 2C and 2E
    sequence has finished.

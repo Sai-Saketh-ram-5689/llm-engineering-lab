@@ -226,20 +226,23 @@ def _ac_power() -> bool | None:
     return _power_plugged()
 
 
-def _timed(fn: Callable[[], Any]) -> tuple[float, float]:
-    """(CUDA-event ms, wall ms) for one call."""
+def _timed(fn: Callable[[], Any]) -> dict[str, Any]:
+    """CUDA-event ms, wall ms and host-CPU placement (read-only probe) for one call."""
     import torch
+
+    from llmlab.hostcpu import CallProbe
 
     torch.cuda.synchronize()
     start, end = torch.cuda.Event(enable_timing=True), torch.cuda.Event(enable_timing=True)
-    w0 = time.perf_counter()
-    start.record()
-    out = fn()
-    end.record()
-    torch.cuda.synchronize()
-    wall = (time.perf_counter() - w0) * 1000
+    with CallProbe() as probe:
+        w0 = time.perf_counter()
+        start.record()
+        out = fn()
+        end.record()
+        torch.cuda.synchronize()
+        wall = (time.perf_counter() - w0) * 1000
     del out
-    return float(start.elapsed_time(end)), wall
+    return {"cuda_ms": float(start.elapsed_time(end)), "wall_ms": wall, "host": probe.result}
 
 
 def _shared_now(sampler) -> float | None:
@@ -354,8 +357,7 @@ def run_block(block: int, impl: str, write, sampler, attempt: int) -> None:
             for arm in arms:  # cold call, warm-ups and an untimed memory call per arm
                 def cold(arm=arm):
                     with arm_context(arm):
-                        cuda_ms, wall_ms = _timed(call)
-                    return {"cuda_ms": cuda_ms, "wall_ms": wall_ms}
+                        return _timed(call)
                 t0 = time.perf_counter()
                 rec = _guarded(cold)
                 write({"type": "cold", **where, "arm": arm, "L": L, **rec,
@@ -374,8 +376,7 @@ def run_block(block: int, impl: str, write, sampler, attempt: int) -> None:
                 for arm in order:
                     def timed(arm=arm):
                         with arm_context(arm):
-                            cuda_ms, wall_ms = _timed(call)
-                        return {"cuda_ms": cuda_ms, "wall_ms": wall_ms}
+                            return _timed(call)
                     t0 = time.perf_counter()
                     rec = _guarded(timed)
                     write({"type": "timed", **where, "arm": arm, "L": L, "round": rnd, "order": order.index(arm),
@@ -418,8 +419,7 @@ def _extended(block, where, model, tok, write, sampler, baseline_shared, free_by
             _require_ac(write, {**where, "L": L, "round": rnd})
             def timed():
                 with arm_context(arm):
-                    cuda_ms, wall_ms = _timed(call)
-                return {"cuda_ms": cuda_ms, "wall_ms": wall_ms}
+                    return _timed(call)
             t0 = time.perf_counter()
             rec = _guarded(timed)
             write({"type": "extended_timed", **where, "arm": arm, "L": L, "round": rnd, **rec,
@@ -497,6 +497,8 @@ def profile_and_attribute(write, sampler) -> None:
 def collect(resume: Path | None = None) -> Path:
     from llmlab.preflight import capture
     from llmlab.telemetry import TelemetrySampler
+    from llmlab.hostcpu import describe
+    from llmlab.provenance import code_state
 
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     out = resume or (RESULTS_DIR / "diagnostics" / f"phase2d_backends_smoke_{stamp}" if PLAN["smoke"]
@@ -514,7 +516,8 @@ def collect(resume: Path | None = None) -> Path:
            "plan_effective": {k: list(v) if isinstance(v, tuple) else v for k, v in PLAN.items()},
            "confirmatory": not PLAN["smoke"] and not PLAN["allow_battery"],
            "plan": block_plan(), "protocol": "docs/protocols/phase2d_attention_backends.md",
-           "preflight": capture(manual={}, model_context=None, include_cpu_sample=True)})
+           "preflight": capture(manual={}, model_context=None, include_cpu_sample=True),
+           "code_state": code_state(out / f"uncommitted_{stamp}.diff"), "host_cpu": describe()})
     with TelemetrySampler(interval_s=TELEMETRY_INTERVAL_S) as sampler:
         try:
             for block, impl in enumerate(block_plan()):
@@ -669,6 +672,15 @@ def analyse(records: list[dict[str, Any]], numerics: dict[str, Any] | None = Non
                             "memory": [{k: m.get(k) for k in ("type", "block", "status", "peak_extra_mib",
                                                               "predicted_mib", "spilled")} for m in ms]}
     hd5 = (numerics or {}).get("H-D5", {"status": "numerics not yet collected"})
+    # Exploratory (amendment A2): host placement of the launching thread per arm.
+    host = {}
+    for arm in ARMS:
+        flags = [(r.get("host") or {}).get("on_performance_core") for r in timed if r["arm"] == arm]
+        known = [f for f in flags if f is not None]
+        host[arm] = {"n_calls": len(flags), "n_known": len(known),
+                     "fraction_on_performance_core": (sum(known) / len(known)) if known else None}
+    sens_pcore = {str(L): ratio_test([r for r in timed if (r.get("host") or {}).get("on_performance_core") is not False],
+                                     ("sdpa_cudnn", L), ("sdpa_default", L)) for L in (2048, 3072, 4096)}
     return {
         "confirmatory_session": bool(start.get("confirmatory")),
         "blocks_complete": blocks_complete,
@@ -681,6 +693,9 @@ def analyse(records: list[dict[str, Any]], numerics: dict[str, Any] | None = Non
         "H-D5": hd5,
         "thermal_sensitivity": {"H-D2": {str(L): {**t, "decision": decide_hd2(t)} for L, t in sens["H-D2"].items()},
                                 "H-D3": {**sens["H-D3"], "decision": decide_hd3(sens["H-D3"])}},
+        "host_placement": host,
+        "exploratory_sensitivity_performance_core_only": {"H-D2": {L: {**t, "decision": decide_hd2(t)}
+                                                                   for L, t in sens_pcore.items()}},
         "table": table,
         "extended_cudnn": ext_table,
         "profiles": [{k: r.get(k) for k in ("arm", "L", "category_ms", "kernel_total_ms", "backend_observed",

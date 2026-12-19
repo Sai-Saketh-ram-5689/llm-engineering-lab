@@ -328,8 +328,12 @@ def collect(run_dir: Path) -> Path:
     def stage_done(name: str) -> bool:
         return (out / f"stage_{name}.done").exists()
 
+    from llmlab.provenance import code_state
+
     def mark(name: str, extra: dict[str, Any]) -> None:
-        (out / f"stage_{name}.done").write_text(json.dumps({"ac_power": _power_plugged(), **extra}), encoding="utf-8")
+        state = code_state(out / f"uncommitted_{name}.diff")
+        (out / f"stage_{name}.done").write_text(json.dumps({"ac_power": _power_plugged(), "code_state": state,
+                                                            **extra}), encoding="utf-8")
 
     def append(name: str, rows: list[dict[str, Any]]) -> None:
         with (out / name).open("a", encoding="utf-8") as fh:
