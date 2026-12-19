@@ -65,7 +65,7 @@ def summarize(records: list[dict[str, Any]]) -> dict[str, Any]:
             "n_instructions_supported": len(inst),
             "instruction_strict": sum(i["strict"] for i in inst) / len(inst) if inst else None,
             "instruction_loose": sum(i["loose"] for i in inst) / len(inst) if inst else None,
-            "note": "Partial checker subset, not validated against the reference implementation; "
-                    "not comparable to published IFEval scores.",
+            "note": "Port of the reference checkers; see results/evals/ifeval_validation for agreement with "
+                    "the reference evaluator. Pilot subsets are not comparable to published IFEval scores.",
         }
     return out

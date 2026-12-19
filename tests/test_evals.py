@@ -223,3 +223,22 @@ class TestRecordsAndMetrics(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestPilotHelpers(unittest.TestCase):
+    def test_partition_disjoint_and_deterministic(self):
+        from llmlab.evals import pilot
+
+        p = pilot.partition("gsm8k", 1319)
+        self.assertEqual(p, pilot.partition("gsm8k", 1319))
+        self.assertEqual(len(p["validation"]), pilot.VALIDATION_N)
+        self.assertEqual(len(p["confirmatory"]), pilot.CONFIRMATORY_N)
+        self.assertFalse(set(p["validation"]) & set(p["confirmatory"]))
+        self.assertNotEqual(p["validation"], pilot.partition("boolq", 1319)["validation"])
+
+    def test_split_thinking(self):
+        from llmlab.evals.pilot import split_thinking
+
+        self.assertEqual(split_thinking([1, 2, 9, 3, 4], 9), ([1, 2, 9], [3, 4], True))
+        self.assertEqual(split_thinking([1, 2, 3], 9), ([1, 2, 3], [], False))
+        self.assertEqual(split_thinking([1, 2], None), ([], [1, 2], None))

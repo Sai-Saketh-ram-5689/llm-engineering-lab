@@ -88,4 +88,4 @@ datasets:
     gated: false
     paper: arXiv:2311.07911
     task_type: instruction_following
-    protocol: single turn, the prompt as given; partial checker subset (llmlab.evals.ifeval), so prompts with unsupported instructions are reported as unscorable
+    protocol: single turn, the prompt as given; reference checker port (llmlab.evals.ifeval); prompts whose checkers lack optional dependencies are reported as unscorable

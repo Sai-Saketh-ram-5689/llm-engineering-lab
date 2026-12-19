@@ -1,7 +1,8 @@
 # Evaluation protocol (Phase 3 preparation)
 
-**Status: implemented and unit-tested on synthetic examples. No dataset has been downloaded and no
-model has been evaluated with this infrastructure.**
+**Status (2026-12-19): implemented and unit-tested on synthetic examples. The pilot runner, dataset fetcher
+and IFEval reference validation are implemented but not yet executed. No dataset has been downloaded and
+no model has been evaluated with this infrastructure.**
 
 ## Components
 
@@ -10,9 +11,12 @@ model has been evaluated with this infrastructure.**
 | `configs/datasets.yaml` | Registry: Hub repository, pinned revision SHA, config, evaluation split, split sizes, license, gating, paper, task type, prompt protocol. Each entry has `kind: benchmark` or `generated`; generated data must never enter benchmark scores. |
 | `llmlab.evals.registry` | Registry validation and **adapters**: pure functions from a raw dataset row to chat messages, gold answer and choice metadata |
 | `llmlab.evals.extract` | Answer extraction in **strict** and **normalized** modes with an explicit outcome taxonomy |
-| `llmlab.evals.ifeval` | Partial IFEval checker subset with fidelity labels |
+| `llmlab.evals.ifeval` | Port of all 25 reference IFEval checkers (logic mirrored line by line from the official `instructions.py`) |
+| `llmlab.evals.ifeval_validate` | Agreement of the port with the unmodified reference evaluator in `third_party/instruction_following_eval` |
+| `llmlab.evals.data` | Fetches benchmark files at the pinned revisions into the HF cache; manifest with SHA-256 and row counts |
+| `llmlab.evals.pilot` | Pilot runner on the frozen validation pool; per-item tokens, latency, VRAM, energy |
 | `llmlab.evals.records` | Prediction records (raw output stored verbatim) and summary metrics with Wilson 95% CIs |
-| `tests/test_evals.py` | 29 synthetic tests (extraction edge cases, adapters, IFEval checkers, metrics) |
+| `tests/test_evals.py` | Synthetic tests (extraction edge cases, adapters, IFEval checkers, metrics, sample partition, thinking split) |
 
 ## Datasets (metadata verified 2026-12-19 from the Hub API; no data downloaded)
 
@@ -57,16 +61,59 @@ Design choices tested on synthetic cases:
 
 ## IFEval coverage
 
-22 of the 25 instruction types are implemented (18 `exact`, 4 `approximate`: word count and three
-capitalization checks). Not implemented: `language:response_language` (needs a language detector),
-`length_constraints:number_sentences` (needs the reference sentence splitter) and
-`length_constraints:nth_paragraph_first_word`. A prompt that contains any unsupported instruction is
-**unscorable** at prompt level, and the number of such prompts is reported. Strict and loose (IFEval-style
-response variants) accuracies are computed at prompt and instruction level.
+All 25 instruction types registered in the reference `INSTRUCTION_DICT` are ported. Each
+`check_following` reproduces the reference logic, including its quirks:
+* keywords are used as unescaped regular expressions;
+* words are counted as `\w+` tokens, so "don't" counts as two words;
+* paragraphs are split on `\n\n` for `nth_paragraph_first_word`;
+* an undetectable language counts as "followed".
 
-**This subset has not been validated against the reference implementation.** Before IFEval numbers
-are reported, both checkers must score the same responses and their agreement must be recorded here.
-Scores are not comparable to published IFEval results.
+Strict and loose (the reference's eight response variants) results are computed at prompt and instruction level.
+
+Five checkers need optional libraries, as the reference does: `language:response_language`,
+`change_case:english_capital` and `change_case:english_lowercase` need `langdetect`, and
+`length_constraints:number_sentences` and `change_case:capital_word_frequency` need `nltk` with `punkt`.
+Without them these checkers report `supported: false`, and their prompts are counted as **unscorable**,
+never dropped. `langdetect` is randomized, and the reference does not seed it. This port sets
+`DetectorFactory.seed = 0` and records that it did.
+
+**Validation against the reference.** `python -m llmlab.evals.ifeval_validate --synthetic` scores a
+deterministic edge-case suite (about 150 cases across all 25 types) with both evaluators. It uses the
+unmodified reference files with recorded SHA-256 sums. `--responses` does the same for real model
+outputs. Results go to `results/evals/ifeval_validation/`. **Status: not yet run** (it needs the optional
+dependency group, which will be installed after the timing experiments). Until agreement is recorded here,
+IFEval numbers from this lab are labelled unvalidated. Even after validation, scores on a 20- to 50-prompt
+pilot sample are not comparable to published full-set IFEval results.
+
+## Pilot protocol (Phase 3, validation pool only)
+
+* **Sample separation.** For each dataset, a seeded permutation of the evaluation split (seed 2026121950
+  plus the CRC32 of the dataset key) defines a **validation pool** (the first 50 items, for pilots and
+  development) and a **confirmatory pool** (the next 300 items, reserved). Both are frozen in
+  `results/evals/samples/<dataset>.json` together with the SHA-256 of the rows. The pilot runner refuses
+  to run if the data differ, and never touches the confirmatory pool.
+* **Token budgets** (`max_new_tokens`; non-thinking / thinking): numeric (GSM8K) 512 / 2048; multiple
+  choice 32 / 1024; yes/no 16 / 1024; IFEval 1024 / 2048. Hitting the budget without an end-of-sequence
+  token is recorded as `hit_budget`.
+* **Qwen3 thinking.** The chat-template switch `enable_thinking` is set per run and recorded. Output is split at the
+  `</think>` token ID, and only the text after it is scored. An unclosed block counts as a format failure,
+  flagged `thinking_truncated`, and the thinking-token count is reported separately. Non-thinking runs
+  decode greedily. Thinking runs use the model's own `generation_config` sampling (temperature 0.6, top-p 0.95,
+  top-k 20 for Qwen3), because the vendor recommends against greedy decoding in thinking mode. Each item uses a
+  fixed seed. Thinking-mode results are therefore single samples, not expectations.
+* **Recorded per item:**
+  * the raw output (full, verbatim) and the scored answer text;
+  * strict and normalized outcomes, or IFEval strict and loose results;
+  * prompt, generated and thinking tokens;
+  * CUDA-synchronized latency;
+  * peak allocated VRAM;
+  * energy (NVML energy counter, otherwise integrated power);
+  * GPU temperature and Windows shared-memory spill.
+* **Summary per dataset:**
+  * accuracy (strict, normalized and given an answer) with Wilson CIs;
+  * format-failure rate;
+  * **invalid-response rate**, where invalid means an empty answer, a budget hit or a generation error;
+  * mean tokens, mean and median latency, maximum VRAM, and energy per item and per generated token.
 
 ## Comparability caveats
 
@@ -75,9 +122,11 @@ Scores are not comparable to published IFEval results.
 * MMLU and ARC use zero-shot chat prompting. 5-shot MMLU is a separate protocol.
 * Small models often fail the strict format. Read strict and normalized scores together.
 
-## Next steps (not started)
+## Next steps
 
-1. Download the evaluation splits at the pinned revisions (needs approval if large; total size to be
-   checked first) into a cache kept separate from `datasets/` (legacy, generated).
-2. Validation run: 20 items per dataset, one model, then inspect raw outputs by hand before any full run.
-3. Pre-register model comparisons (paired McNemar with Holm across datasets) before full runs.
+1. After the timing experiments: install the optional `evals` and `ifeval` dependency groups (pyarrow;
+   langdetect, nltk with punkt, absl-py, immutabledict), fetch GSM8K, ARC-Easy, BoolQ and IFEval at the
+   pinned revisions (dry run first to check sizes), and run the IFEval reference validation.
+2. Pilot: 20 validation items per dataset per model and mode, then inspect raw outputs by hand.
+3. Pre-register model comparisons on the confirmatory pool (paired McNemar with Holm across datasets)
+   before any confirmatory run.
