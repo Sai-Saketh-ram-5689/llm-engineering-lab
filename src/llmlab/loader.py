@@ -29,6 +29,10 @@ class LoadConfig:
     attn_implementation: str | None = "sdpa"
     max_gpu_memory_mib: int | None = None  # offload only
     max_cpu_memory_gib: int | None = None  # offload only
+    # SDPA backend preference applied around generate (None = torch default).
+    # "cudnn" puts cuDNN attention first, then efficient, then math. See
+    # docs/phase2d_attention_memory.md for why this matters on this machine.
+    sdpa_backend: str | None = None
 
     def validate(self) -> None:
         """Raise ``ValueError`` for combinations this lab does not support."""
@@ -44,13 +48,33 @@ class LoadConfig:
             raise ValueError("use fp16 or bf16 as the compute dtype for quantized models")
         if self.device == "offload" and self.max_gpu_memory_mib is None:
             raise ValueError("offload requires max_gpu_memory_mib")
+        if self.sdpa_backend not in (None, "cudnn", "efficient", "math"):
+            raise ValueError("sdpa_backend must be one of None, cudnn, efficient, math")
+        if self.sdpa_backend is not None and self.attn_implementation != "sdpa":
+            raise ValueError("sdpa_backend requires attn_implementation='sdpa'")
 
     @property
     def label(self) -> str:
         """Short, filesystem-safe identifier, e.g. ``gpu-fp16-nf4-sdpa``."""
-        return "-".join(
-            [self.device, self.precision, self.quantization, self.attn_implementation or "default"]
-        )
+        parts = [self.device, self.precision, self.quantization, self.attn_implementation or "default"]
+        if self.sdpa_backend:
+            parts.append(self.sdpa_backend)
+        return "-".join(parts)
+
+    def sdpa_context(self):
+        """Context manager that applies ``sdpa_backend`` (no-op when unset)."""
+        import contextlib
+
+        if not self.sdpa_backend:
+            return contextlib.nullcontext()
+        from torch.nn.attention import SDPBackend, sdpa_kernel
+
+        order = {
+            "cudnn": [SDPBackend.CUDNN_ATTENTION, SDPBackend.EFFICIENT_ATTENTION, SDPBackend.MATH],
+            "efficient": [SDPBackend.EFFICIENT_ATTENTION, SDPBackend.MATH],
+            "math": [SDPBackend.MATH],
+        }[self.sdpa_backend]
+        return sdpa_kernel(order, set_priority=True)
 
 
 @dataclass

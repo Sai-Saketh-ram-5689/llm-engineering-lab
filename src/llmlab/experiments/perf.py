@@ -248,7 +248,7 @@ def _measure(
     energy0 = sampler.energy_mj() if sampler else None
     wall0 = time.time()
     t0 = time.perf_counter()
-    with torch.inference_mode():
+    with torch.inference_mode(), loaded.config.sdpa_context():
         output = model.generate(**batch, streamer=streamer, **gen_kwargs)
     if use_cuda:
         torch.cuda.synchronize()
