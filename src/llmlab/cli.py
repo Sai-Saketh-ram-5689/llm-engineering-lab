@@ -3,6 +3,7 @@
 Commands
 --------
 env                         Print hardware/software/git snapshot as JSON.
+preflight [--manual K=V]    Capture the pre-experiment environment (explicit gaps).
 models list                 List registry entries, cache state and weight estimates.
 models check KEY            Compatibility + memory-fit estimate for one config.
 models download KEY --yes   Download pinned weights (size and disk shown first).
@@ -152,6 +153,33 @@ def cmd_models_download(args: argparse.Namespace) -> int:
     return 0
 
 
+def _parse_manual(items: list[str] | None) -> dict[str, str]:
+    """Parse repeated ``KEY=VALUE`` options."""
+    out: dict[str, str] = {}
+    for item in items or []:
+        if "=" not in item:
+            raise SystemExit(f"--manual expects KEY=VALUE, got {item!r}")
+        key, value = item.split("=", 1)
+        out[key.strip()] = value.strip()
+    return out
+
+
+def cmd_preflight(args: argparse.Namespace) -> int:
+    from llmlab.preflight import capture
+
+    if args.init_cuda:
+        try:
+            import torch
+
+            if torch.cuda.is_available():
+                torch.empty(1, device="cuda")
+        except ImportError:
+            pass
+    report = capture(manual=_parse_manual(args.manual))
+    print(json.dumps(report, indent=2, default=str))
+    return 0
+
+
 # ---------------------------------------------------------------- experiments
 def cmd_perf_run(args: argparse.Namespace) -> int:
     from llmlab.analysis import write_perf_artifacts
@@ -184,7 +212,12 @@ def cmd_perf_run(args: argparse.Namespace) -> int:
     store.start_session(environment)
 
     try:
-        counts = perf.run(config, store)
+        counts = perf.run(config, store, manual=_parse_manual(args.manual))
+    except perf.PreflightAbort as error:
+        store.set_status("aborted_preflight", error=str(error))
+        write_perf_artifacts(store)
+        print(f"Aborted before/while measuring: {error}")
+        return 6
     except KeyboardInterrupt:
         store.set_status("interrupted")
         write_perf_artifacts(store)
@@ -258,7 +291,16 @@ def build_parser() -> argparse.ArgumentParser:
     run.add_argument("--config", required=True)
     run.add_argument("--resume", default=None, help="existing run directory")
     run.add_argument("--dry-run", action="store_true")
+    run.add_argument(
+        "--manual", action="append", metavar="KEY=VALUE",
+        help="record a setting that cannot be detected (repeatable)",
+    )
     run.set_defaults(func=cmd_perf_run)
+
+    pre = sub.add_parser("preflight", help="capture and print the environment state")
+    pre.add_argument("--manual", action="append", metavar="KEY=VALUE")
+    pre.add_argument("--init-cuda", action="store_true", help="create a CUDA context first (enables PDH counters)")
+    pre.set_defaults(func=cmd_preflight)
 
     summarize = sub.add_parser("summarize")
     summarize.add_argument("run_dir")

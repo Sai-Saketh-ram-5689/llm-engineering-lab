@@ -62,6 +62,9 @@ class Sample:
     cpu_util_pct: float | None = None
     process_rss_mib: float | None = None
     system_ram_used_mib: float | None = None
+    win_proc_dedicated_mib: float | None = None
+    win_proc_shared_mib: float | None = None
+    win_adapter_shared_mib: float | None = None
 
 
 class _Nvml:
@@ -147,9 +150,15 @@ class TelemetrySampler:
             stats = sampler.window_stats(t0, t1, e0, e1)
     """
 
-    def __init__(self, interval_s: float = 0.1, gpu_index: int = 0) -> None:
+    def __init__(self, interval_s: float = 0.1, gpu_index: int = 0, windows_counters: bool = True) -> None:
         self.interval_s = interval_s
         self._nvml = _Nvml(gpu_index)
+        self._pdh = None
+        if windows_counters:
+            from llmlab.winpdh import PdhGpuMemory
+
+            pdh = PdhGpuMemory()
+            self._pdh = pdh if pdh.available else None
         self._samples: list[Sample] = []
         self._lock = threading.Lock()
         self._stop = threading.Event()
@@ -178,9 +187,34 @@ class TelemetrySampler:
         """Current cumulative GPU energy in millijoules, when supported."""
         return self._nvml.energy_mj()
 
+    @property
+    def windows_counters_available(self) -> bool:
+        """True when Windows PDH GPU memory counters are readable."""
+        return self._pdh is not None
+
+    def gpu_memory_counters(self) -> dict[str, Any] | None:
+        """Immediate Windows GPU memory reading (direct spill measurement)."""
+        if self._pdh is None:
+            return None
+        with self._lock:
+            return self._pdh.read()
+
+    def gpu_temperature(self) -> float | None:
+        """Immediate GPU temperature reading (for thermal guards)."""
+        sample = Sample(t=0.0, wall=0.0)
+        self._nvml.read(sample)
+        return sample.temperature_c
+
     def _sample_once(self) -> None:
         sample = Sample(t=time.perf_counter(), wall=time.time())
         self._nvml.read(sample)
+        if self._pdh is not None:
+            with self._lock:
+                reading = self._pdh.read()
+            if reading and reading.get("luid"):
+                sample.win_proc_dedicated_mib = reading["proc_dedicated_mib"]
+                sample.win_proc_shared_mib = reading["proc_shared_mib"]
+                sample.win_adapter_shared_mib = reading["adapter_shared_mib"]
         if self._psutil is not None:
             sample.cpu_util_pct = self._psutil.cpu_percent(interval=None)
             sample.process_rss_mib = self._process.memory_info().rss / 2**20
@@ -212,6 +246,8 @@ class TelemetrySampler:
         if self._thread is not None:
             self._thread.join(timeout=5)
         self._nvml.close()
+        if self._pdh is not None:
+            self._pdh.close()
 
     def __enter__(self) -> "TelemetrySampler":
         return self.start()
@@ -267,6 +303,7 @@ def summarize_window(
     util, temp, power = col("gpu_util_pct"), col("temperature_c"), col("power_w")
     gclk, mclk, cpu = col("graphics_clock_mhz"), col("memory_clock_mhz"), col("cpu_util_pct")
     mem_used, rss, ram = col("gpu_mem_used_mib"), col("process_rss_mib"), col("system_ram_used_mib")
+    win_ded, win_shared = col("win_proc_dedicated_mib"), col("win_proc_shared_mib")
 
     mask = 0
     for s in window:
@@ -304,6 +341,8 @@ def summarize_window(
         "cpu_util_mean_pct": _mean(cpu),
         "process_rss_max_mib": max(rss) if rss else None,
         "system_ram_used_max_mib": max(ram) if ram else None,
+        "win_proc_dedicated_max_mib": max(win_ded) if win_ded else None,
+        "win_proc_shared_max_mib": max(win_shared) if win_shared else None,
         "gpu_energy_j": energy_j,
         "energy_method": method,
     }
