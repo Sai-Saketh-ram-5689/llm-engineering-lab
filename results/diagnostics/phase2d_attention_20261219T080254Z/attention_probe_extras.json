@@ -1,0 +1,254 @@
+{
+  "kind": "diagnostic_exploratory",
+  "environment": {
+    "hardware": {
+      "os": "Windows-11-10.0.26300-SP0",
+      "machine": "AMD64",
+      "cpu": "12th Gen Intel(R) Core(TM) i5-12450H",
+      "cpu_physical_cores": 8,
+      "cpu_logical_cores": 12,
+      "ram_total_gib": 15.68,
+      "ram_available_gib": 3.06,
+      "disk_free_gib": 25.14,
+      "nvidia_driver": "610.91",
+      "gpus": [
+        {
+          "index": 0,
+          "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+          "compute_capability": "8.6",
+          "total_memory_mib": 4095.5,
+          "free_memory_mib": 3303.7,
+          "multiprocessors": 16,
+          "bf16_supported": true
+        }
+      ],
+      "power_plugged": false
+    },
+    "software": {
+      "python": "3.12.12",
+      "python_implementation": "CPython",
+      "torch": "2.11.0+cu128",
+      "transformers": "4.57.6",
+      "accelerate": "1.16.0",
+      "bitsandbytes": "0.50.2",
+      "huggingface-hub": "0.36.2",
+      "safetensors": "0.8.0",
+      "tokenizers": "0.22.2",
+      "numpy": "2.5.4",
+      "pandas": "3.1.1",
+      "psutil": "7.2.2",
+      "pyyaml": "6.0.4",
+      "nvidia-ml-py": "13.620.70",
+      "torch_cuda": "12.8",
+      "cudnn": 91900
+    },
+    "git": {
+      "commit": "1cd1ea0c487e42a97641e6c7c4027de2ba9508f3",
+      "dirty": true,
+      "branch": "main"
+    }
+  },
+  "preflight": {
+    "captured_at": "2026-12-19T08:07:58.689+00:00",
+    "capture_seconds": 2.897,
+    "values": {
+      "windows_power_plan": {
+        "guid": "381b4222-f694-41f0-9685-ff5bb260df2e",
+        "name": "Balanced"
+      },
+      "windows_power_mode_ac": {
+        "guid": "ded574b5-45a0-4f42-8737-46345c09c238",
+        "name_by_known_guid": "best_performance"
+      },
+      "windows_power_mode_dc": {
+        "guid": "ded574b5-45a0-4f42-8737-46345c09c238",
+        "name_by_known_guid": "best_performance"
+      },
+      "power_source": {
+        "ac_power": false,
+        "battery_percent": 46
+      },
+      "cpu_model": "12th Gen Intel(R) Core(TM) i5-12450H",
+      "cpu_logical_cores": 12,
+      "cpu_utilization_pct_1s": 28.4,
+      "cpu_frequency_mhz": {
+        "current": 2000.0,
+        "min": 0.0,
+        "max": 2000.0
+      },
+      "system_ram": {
+        "total_gib": 15.68,
+        "available_gib": 2.86,
+        "used_pct": 81.7,
+        "swap_used_gib": 1.55
+      },
+      "gpu_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "gpu_driver_version": "610.91",
+      "cuda_driver_api_version": "13.3",
+      "gpu_driver_model": "WDDM",
+      "gpu_temperature_c": 56,
+      "gpu_pstate": 3,
+      "gpu_power_draw_w": 13.964,
+      "gpu_enforced_power_limit_w": 30.0,
+      "gpu_default_power_limit_w": 60.0,
+      "gpu_power_limit_constraints_w": [
+        1.0,
+        75.0
+      ],
+      "gpu_clocks_mhz": {
+        "graphics": 1500,
+        "sm": 1500,
+        "memory": 5486
+      },
+      "gpu_max_clocks_mhz": {
+        "graphics": 2100,
+        "memory": 5871
+      },
+      "gpu_memory_mib": {
+        "total": 4096.0,
+        "used": 327.2,
+        "free": 3768.8
+      },
+      "gpu_pcie_link": {
+        "gen_current": 4,
+        "gen_max": 4,
+        "width_current": 8,
+        "width_max": 16
+      },
+      "gpu_clock_event_reasons": [
+        "sw_power_cap",
+        "sw_thermal_slowdown"
+      ],
+      "gpu_compute_process_count": 3,
+      "torch": {
+        "torch_version": "2.11.0+cu128",
+        "cuda_runtime": "12.8",
+        "cuda_available": true,
+        "free_vram_mib": 3303.7,
+        "total_vram_mib": 4095.5,
+        "flash_sdp_enabled": true,
+        "mem_efficient_sdp_enabled": true,
+        "math_sdp_enabled": true,
+        "fp16_bf16_reduction_math_sdp_allowed": false
+      },
+      "windows_gpu_shared_memory": {
+        "luid": "luid_0x00000000_0x0001453B_phys_0",
+        "proc_dedicated_mib": 64.6796875,
+        "proc_shared_mib": 74.0,
+        "adapter_dedicated_mib": 197.9765625,
+        "adapter_shared_mib": 122.42578125
+      }
+    },
+    "unavailable": {
+      "gpu_power_limit_w": "NVMLError_NotSupported: Not Supported"
+    },
+    "manual": {
+      "nvidia_sysmem_fallback_policy": {
+        "value": null,
+        "how_to_check": "NVIDIA Control Panel > Manage 3D settings > Program Settings > python.exe > 'CUDA - Sysmem Fallback Policy'. Record 'Driver Default', 'Prefer Sysmem Fallback' or 'Prefer No Sysmem Fallback'. NVML and NVAPI-free tools cannot read it."
+      },
+      "vendor_performance_mode": {
+        "value": null,
+        "how_to_check": "Laptop vendor utility (for example Lenovo Vantage, Armoury Crate, Omen Gaming Hub, MSI Center) fan/performance profile, if installed."
+      },
+      "display_attached_gpu": {
+        "value": null,
+        "how_to_check": "Whether the internal display is driven by the NVIDIA GPU (MUX/Advanced Optimus) or the integrated GPU. Check NVIDIA Control Panel > Display or the vendor utility."
+      },
+      "background_workload": {
+        "value": null,
+        "how_to_check": "Applications open during the run (browsers, video, games). Close GPU-using apps and record what remained open."
+      }
+    },
+    "model_context": null
+  },
+  "dispatch": {
+    "priority_order": [
+      "FLASH_ATTENTION",
+      "EFFICIENT_ATTENTION",
+      "MATH",
+      "CUDNN_ATTENTION",
+      "OVERRIDEABLE"
+    ],
+    "choice_enable_gqa_no_mask_causal": "MATH",
+    "choice_repeat_kv_no_mask_causal": "EFFICIENT_ATTENTION",
+    "choice_enable_gqa_decode_step": "MATH",
+    "eligibility_stdout": [
+      "efficient_gqa False",
+      "flash_gqa False",
+      "cudnn_gqa True"
+    ],
+    "eligibility_stderr_warnings": [
+      "[W1219 13:38:01.000000000 sdp_utils_cpp.h:426] Warning: For dense input, both fused kernels require query, key and value to have the same num_heads. Query.sizes(): [1, 14, 256, 64], Key sizes(): [1, 2, 256, 64], Value sizes(): [1, 2, 256, 64] instead. To broadcast dense inputs, try using unsqueeze and expand_to before passing them into the kernel. (function check_batch_size_and_num_heads_dense)",
+      "[W1219 13:38:01.000000000 sdp_utils.cpp:797] Warning: Torch was not compiled with flash attention. (function can_use_flash_attention)"
+    ]
+  },
+  "cudnn_validation": [
+    {
+      "L": 512,
+      "variant": "sdpa_math",
+      "reference": "eager",
+      "last_logits_max_abs_diff": 0.05078125,
+      "last_logits_mean_abs_diff": 0.00989248976111412,
+      "argmax_equal": true,
+      "greedy_tokens_equal": 32,
+      "greedy_tokens_total": 32,
+      "first_divergence_index": null
+    },
+    {
+      "L": 512,
+      "variant": "sdpa_cudnn",
+      "reference": "eager",
+      "last_logits_max_abs_diff": 0.046875,
+      "last_logits_mean_abs_diff": 0.008425585925579071,
+      "argmax_equal": true,
+      "greedy_tokens_equal": 32,
+      "greedy_tokens_total": 32,
+      "first_divergence_index": null
+    },
+    {
+      "L": 2048,
+      "variant": "sdpa_math",
+      "reference": "eager",
+      "last_logits_max_abs_diff": 0.041015625,
+      "last_logits_mean_abs_diff": 0.007100944872945547,
+      "argmax_equal": true,
+      "greedy_tokens_equal": 32,
+      "greedy_tokens_total": 32,
+      "first_divergence_index": null
+    },
+    {
+      "L": 2048,
+      "variant": "sdpa_cudnn",
+      "reference": "eager",
+      "last_logits_max_abs_diff": 0.041015625,
+      "last_logits_mean_abs_diff": 0.009476805105805397,
+      "argmax_equal": true,
+      "greedy_tokens_equal": 32,
+      "greedy_tokens_total": 32,
+      "first_divergence_index": null
+    },
+    {
+      "L": 4096,
+      "variant": "sdpa_math",
+      "reference": "eager",
+      "last_logits_max_abs_diff": 0.03125,
+      "last_logits_mean_abs_diff": 0.004826691932976246,
+      "argmax_equal": true,
+      "greedy_tokens_equal": 32,
+      "greedy_tokens_total": 32,
+      "first_divergence_index": null
+    },
+    {
+      "L": 4096,
+      "variant": "sdpa_cudnn",
+      "reference": "eager",
+      "last_logits_max_abs_diff": 0.025390625,
+      "last_logits_mean_abs_diff": 0.004234528634697199,
+      "argmax_equal": true,
+      "greedy_tokens_equal": 32,
+      "greedy_tokens_total": 32,
+      "first_divergence_index": null
+    }
+  ]
+}
