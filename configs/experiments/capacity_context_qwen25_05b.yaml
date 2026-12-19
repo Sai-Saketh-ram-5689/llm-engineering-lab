@@ -1,0 +1,25 @@
+# Maximum successful input length (capacity mode, ascending, stops at first OOM).
+# The two attention implementations test hypothesis H2.3 (docs/research_questions.md):
+# the historical memory growth at long context is driven by attention
+# materialisation, not the KV cache.
+experiment: inference_performance
+name: capacity_context_qwen25_05b
+seed: 42
+models:
+  - qwen2.5-0.5b-instruct
+load_configs:
+  - {precision: fp16, quantization: none, device: gpu, attn_implementation: sdpa}
+  - {precision: fp16, quantization: none, device: gpu, attn_implementation: eager}
+workload:
+  input_tokens: [1024, 2048, 4096, 6144, 8192, 12288, 16384]
+  output_tokens: [16]
+  batch_sizes: [1]
+  use_cache: [true]
+  decoding: {do_sample: false}
+protocol:
+  mode: capacity
+  repetitions: 2
+  warmup_runs: 1
+telemetry:
+  enabled: true
+  interval_ms: 100

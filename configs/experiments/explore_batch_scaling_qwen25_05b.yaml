@@ -1,0 +1,24 @@
+# EXPLORATORY. Motivated by the perf_validation run (2026-12-19), where batch-1
+# decode showed ~25-30% mean GPU utilisation and the NVML 'gpu_idle' clock
+# reason in 87% of samples. If decode is host/launch-overhead bound, TPOT
+# should grow far less than linearly with batch size. A confirmatory version
+# must be pre-registered in docs/research_questions.md (H2.1) before it runs.
+experiment: inference_performance
+name: explore_batch_scaling_qwen25_05b
+seed: 7
+models:
+  - qwen2.5-0.5b-instruct
+load_configs:
+  - {precision: fp16, quantization: none, device: gpu, attn_implementation: sdpa}
+workload:
+  input_tokens: [128]
+  output_tokens: [64]
+  batch_sizes: [1, 2, 4, 8, 16, 32]
+  use_cache: [true]
+  decoding: {do_sample: false}
+protocol:
+  repetitions: 3
+  warmup_runs: 2
+telemetry:
+  enabled: true
+  interval_ms: 100
