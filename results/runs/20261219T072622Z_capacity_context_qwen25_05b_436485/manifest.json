@@ -1,0 +1,109 @@
+{
+  "run_id": "20261219T072622Z_capacity_context_qwen25_05b_436485",
+  "experiment_type": "inference_performance",
+  "created_at": "2026-12-19T07:26:22.089+00:00",
+  "config": {
+    "experiment": "inference_performance",
+    "name": "capacity_context_qwen25_05b",
+    "seed": 42,
+    "models": [
+      "qwen2.5-0.5b-instruct"
+    ],
+    "load_configs": [
+      {
+        "precision": "fp16",
+        "quantization": "none",
+        "device": "gpu",
+        "attn_implementation": "sdpa"
+      },
+      {
+        "precision": "fp16",
+        "quantization": "none",
+        "device": "gpu",
+        "attn_implementation": "eager"
+      }
+    ],
+    "workload": {
+      "input_tokens": [
+        1024,
+        2048,
+        4096,
+        6144,
+        8192,
+        12288,
+        16384
+      ],
+      "output_tokens": [
+        16
+      ],
+      "batch_sizes": [
+        1
+      ],
+      "use_cache": [
+        true
+      ],
+      "decoding": {
+        "do_sample": false
+      }
+    },
+    "protocol": {
+      "mode": "capacity",
+      "repetitions": 2,
+      "warmup_runs": 1
+    },
+    "telemetry": {
+      "enabled": true,
+      "interval_ms": 100
+    }
+  },
+  "config_hash": "c959c59d33f9d0493a3da1e79b3acc0ba55e3090154599b81f3b3b09f7b00319",
+  "environment": {
+    "hardware": {
+      "os": "Windows-11-10.0.26300-SP0",
+      "machine": "AMD64",
+      "cpu": "12th Gen Intel(R) Core(TM) i5-12450H",
+      "cpu_physical_cores": 8,
+      "cpu_logical_cores": 12,
+      "ram_total_gib": 15.68,
+      "ram_available_gib": 3.15,
+      "disk_free_gib": 16.77,
+      "nvidia_driver": "610.91",
+      "gpus": [
+        {
+          "index": 0,
+          "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+          "compute_capability": "8.6",
+          "total_memory_mib": 4095.5,
+          "free_memory_mib": 3305.7,
+          "multiprocessors": 16,
+          "bf16_supported": true
+        }
+      ],
+      "power_plugged": true
+    },
+    "software": {
+      "python": "3.12.12",
+      "python_implementation": "CPython",
+      "torch": "2.11.0+cu128",
+      "transformers": "4.57.6",
+      "accelerate": "1.16.0",
+      "bitsandbytes": "0.50.2",
+      "huggingface-hub": "0.36.2",
+      "safetensors": "0.8.0",
+      "tokenizers": "0.22.2",
+      "numpy": "2.5.4",
+      "pandas": "3.1.1",
+      "psutil": "7.2.2",
+      "pyyaml": "6.0.4",
+      "nvidia-ml-py": "13.620.70",
+      "torch_cuda": "12.8",
+      "cudnn": 91900
+    },
+    "git": {
+      "commit": "503d4469ed447c9276373bb4c9f0d863be6745eb",
+      "dirty": true,
+      "branch": "main"
+    }
+  },
+  "schema_version": 1
+}

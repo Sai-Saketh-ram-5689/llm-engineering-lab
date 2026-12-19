@@ -52,6 +52,8 @@ Thumbs.db
 # Temporary files and archives
 *.tmp
 *.log
+# Structured run logs are part of the experiment record
+!results/runs/**/run.log
 *.zip
 *.tar.gz
 
