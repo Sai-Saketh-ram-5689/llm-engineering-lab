@@ -28,7 +28,8 @@ from typing import Any
 from llmlab.paths import RUNS_DIR
 
 RAW_FILES = ("manifest.json", "trials.jsonl", "telemetry.csv")
-COMPLETED_STATUSES = ("success", "oom")
+# Deterministic outcomes are not retried on resume; ``error`` is.
+COMPLETED_STATUSES = ("success", "oom", "timeout", "skipped_preflight")
 
 
 def canonical_json(obj: Any) -> str:

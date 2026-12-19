@@ -57,7 +57,23 @@ class TestPerfEndToEnd(unittest.TestCase):
             rows = summarize_perf(store)["conditions"]
             self.assertEqual({r["batch_size"] for r in rows}, {1, 2})
             types = {r["record_type"] for r in store.trials()}
-            self.assertTrue({"load", "cold_probe", "warmup", "measured"} <= types)
+            self.assertTrue({"load", "cold_probe", "warmup", "measured", "preflight"} <= types)
+
+            pre = [r for r in store.trials() if r["record_type"] == "preflight"]
+            scopes = {r["scope"] for r in pre}
+            self.assertEqual(scopes, {"session", "group"})
+            group_pre = next(r for r in pre if r["scope"] == "group")["preflight"]
+            self.assertEqual(group_pre["model_context"]["revision"], get_model("qwen2.5-0.5b-instruct").revision)
+            for key in ("gpu_driver_version", "gpu_temperature_c", "torch"):
+                self.assertIn(key, group_pre["values"])
+
+            measured = [r for r in store.trials() if r["record_type"] == "measured"]
+            for r in measured:
+                self.assertIn("spill_method", r)
+                self.assertIn("request_latency_ms", r)
+                if sys.platform == "win32":
+                    self.assertEqual(r["spill_method"], perf.SPILL_DIRECT)
+                    self.assertFalse(r["spill_detected_direct"])
 
 
 if __name__ == "__main__":

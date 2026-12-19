@@ -14,7 +14,7 @@ from typing import Any
 
 from llmlab.experiments.perf import build_plan
 from llmlab.stats import bootstrap_ci, describe
-from llmlab.tracking import RunStore
+from llmlab.tracking import COMPLETED_STATUSES, RunStore
 
 CONDITION_KEYS = ("model", "load_config", "input_tokens", "output_tokens", "batch_size", "use_cache")
 
@@ -36,6 +36,10 @@ METRICS = (
     "cpu_util_mean_pct",
     "process_rss_max_mib",
     "gpu_energy_per_output_token_j",
+    "request_latency_ms",
+    "per_sequence_output_tokens_per_s",
+    "spill_direct_mib",
+    "win_proc_shared_max_mib",
 )
 
 
@@ -80,7 +84,12 @@ def summarize_perf(store: RunStore) -> dict[str, Any]:
             n_success=len(ok),
             n_oom=sum(r["status"] == "oom" for r in group),
             n_error=sum(r["status"] == "error" for r in group),
+            n_timeout=sum(r["status"] == "timeout" for r in group),
+            n_skipped_preflight=sum(r["status"] == "skipped_preflight" for r in group),
             n_exceeds_dedicated_vram=sum(bool(exceeded_dedicated(r, dedicated)) for r in ok),
+            n_spill_direct=sum(bool(r.get("spill_detected_direct")) for r in ok),
+            n_spill_measured=sum(r.get("spill_detected_direct") is not None for r in ok),
+            n_output_length_mismatch=sum(r.get("output_length_ok") is False for r in ok),
         )
         for metric in METRICS:
             stats = describe([r.get(metric) for r in ok])
@@ -131,7 +140,11 @@ def summarize_perf(store: RunStore) -> dict[str, Any]:
             "Pooled ITL percentiles pool tokens across repetitions; tokens are not independent.",
             "p90/p95/CI fields are null where the sample size gate is not met (see llmlab.stats).",
             "n_exceeds_dedicated_vram > 0 means the Windows driver backed CUDA memory with "
-            "shared system RAM (sysmem fallback); latency in those trials is not comparable.",
+            "shared system RAM (sysmem fallback); latency in those trials is not comparable. "
+            "This is an inferred spill signal and misses partial spill.",
+            "n_spill_direct counts trials whose Windows 'GPU Process Memory\\Shared Usage' rose by "
+            "more than protocol.spill_threshold_mib during the trial (direct measurement); "
+            "n_spill_measured is the number of trials where that counter was readable.",
         ],
     }
 
@@ -156,7 +169,11 @@ def _capacity(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
         n_in = row["input_tokens"]
         if row["n_success"] > 0:
             entry["max_input_any_success"] = max(entry["max_input_any_success"] or 0, n_in)
-            if row["n_exceeds_dedicated_vram"] == 0 and row["n_oom"] == 0 and row["n_error"] == 0:
+            clean = (
+                row["n_exceeds_dedicated_vram"] == 0 and row.get("n_spill_direct", 0) == 0
+                and row["n_oom"] == 0 and row["n_error"] == 0 and row.get("n_timeout", 0) == 0
+            )
+            if clean:
                 entry["max_input_within_dedicated_vram"] = max(
                     entry["max_input_within_dedicated_vram"] or 0, n_in
                 )
@@ -181,18 +198,19 @@ def validate_perf(store: RunStore) -> dict[str, Any]:
         if r["trial_key"] not in planned:
             issues.append(f"record {r['trial_key']} not in plan")
     duplicates = [k for k, n in seen.items() if n > 1]
-    completed = {r["trial_key"] for r in measured if r["status"] in ("success", "oom")}
+    completed = {r["trial_key"] for r in measured if r["status"] in COMPLETED_STATUSES}
     not_planned_to_run: set[str] = set()
     if config.get("protocol", {}).get("mode") == "capacity":
         # Capacity mode stops a group at its first OOM by design. Trials that
         # come after that point in the ascending plan are not missing data.
-        oom_groups = {r["group_key"] for r in measured if r["status"] == "oom"}
+        stops = ("oom", "timeout")
+        oom_groups = {r["group_key"] for r in measured if r["status"] in stops}
         for group in plan:
             if group.group_key not in oom_groups:
                 continue
             stop = next(
                 i for i, t in enumerate(group.trials)
-                if any(r["trial_key"] == t.trial_key and r["status"] == "oom" for r in measured)
+                if any(r["trial_key"] == t.trial_key and r["status"] in stops for r in measured)
             )
             not_planned_to_run.update(t.trial_key for t in group.trials[stop + 1:])
     missing = sorted(set(planned) - completed - not_planned_to_run)
