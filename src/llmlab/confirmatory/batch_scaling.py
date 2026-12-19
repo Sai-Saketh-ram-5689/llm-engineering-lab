@@ -88,11 +88,16 @@ THERMAL_REASONS = {"hw_thermal_slowdown", "sw_thermal_slowdown", "hw_slowdown"}
 
 
 # ------------------------------------------------------------------ data
+def run_name(manifest: dict[str, Any]) -> str:
+    """Experiment name of a run. The runner stores it under ``config.name`` (deviation D1)."""
+    return manifest.get("name") or (manifest.get("config") or {}).get("name", "")
+
+
 def find_session_runs(runs_dir: Path = RUNS_DIR) -> list[Path]:
     """Run directories whose manifest name starts with the pre-registered prefix."""
     out = []
     for manifest in sorted(runs_dir.glob("*/manifest.json")):
-        name = json.loads(manifest.read_text(encoding="utf-8")).get("name", "")
+        name = run_name(json.loads(manifest.read_text(encoding="utf-8")))
         if name.startswith(RUN_NAME_PREFIX):
             out.append(manifest.parent)
     return out
@@ -103,7 +108,7 @@ def load_trials(run_dirs: Sequence[Path]) -> list[dict[str, Any]]:
     rows = []
     for run_dir in run_dirs:
         manifest = json.loads((run_dir / "manifest.json").read_text(encoding="utf-8"))
-        session = manifest["name"][len(RUN_NAME_PREFIX):]
+        session = run_name(manifest)[len(RUN_NAME_PREFIX):]
         with (run_dir / "trials.jsonl").open(encoding="utf-8") as handle:
             for line in handle:
                 line = line.strip()

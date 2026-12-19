@@ -91,5 +91,22 @@ class TestStatistics(unittest.TestCase):
         self.assertIn("supported", text)
 
 
+class TestRunDiscovery(unittest.TestCase):
+    def test_name_read_from_config_as_the_runner_writes_it(self):
+        import json
+        import tempfile
+        from pathlib import Path
+
+        from llmlab.confirmatory import batch_scaling as bs
+
+        tmp = Path(tempfile.mkdtemp())
+        for i, name in enumerate(["confirm_batch_scaling_s1", "other_run"]):
+            d = tmp / f"run{i}"
+            d.mkdir()
+            (d / "manifest.json").write_text(json.dumps({"run_id": f"x{i}", "config": {"name": name}}))
+        self.assertEqual([p.name for p in bs.find_session_runs(tmp)], ["run0"])
+        self.assertEqual(bs.run_name({"config": {"name": "confirm_batch_scaling_s2"}}), "confirm_batch_scaling_s2")
+
+
 if __name__ == "__main__":
     unittest.main()

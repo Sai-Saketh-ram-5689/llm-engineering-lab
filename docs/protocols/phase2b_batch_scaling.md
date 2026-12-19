@@ -157,4 +157,11 @@ assumption) or suspected (consistent with the data but not isolated).
 Any change to this protocol, the configs or the analysis code after this commit is
 listed here with its date and reason. The original text stays in git history.
 
-*None yet.*
+**D1 (2026-12-19, after all three sessions were collected; before any registered analysis
+output existed): data-loading bug fix.** The registered analysis code read the experiment name from a
+top-level `name` key in `manifest.json`. The perf runner stores it under `config.name`. Session discovery
+therefore found no runs (`No confirmatory session runs found.`). The fix adds `run_name()`, which reads
+`config.name` and falls back to `name`, and uses it for both discovery and session labels. Only the
+lookup changed: hypotheses, thresholds, exclusions, the bootstrap and the decision rules did not. A
+regression test with the real manifest layout was added. Before this fix, the only use of the 2B data had
+been the exploratory session-duration diagnostic, which does not use this code.
