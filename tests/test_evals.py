@@ -221,24 +221,91 @@ class TestRecordsAndMetrics(unittest.TestCase):
         self.assertEqual(lo, 0.0)
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class TestPilotHelpers(unittest.TestCase):
-    def test_partition_disjoint_and_deterministic(self):
-        from llmlab.evals import pilot
-
-        p = pilot.partition("gsm8k", 1319)
-        self.assertEqual(p, pilot.partition("gsm8k", 1319))
-        self.assertEqual(len(p["validation"]), pilot.VALIDATION_N)
-        self.assertEqual(len(p["confirmatory"]), pilot.CONFIRMATORY_N)
-        self.assertFalse(set(p["validation"]) & set(p["confirmatory"]))
-        self.assertNotEqual(p["validation"], pilot.partition("boolq", 1319)["validation"])
-
     def test_split_thinking(self):
         from llmlab.evals.pilot import split_thinking
 
         self.assertEqual(split_thinking([1, 2, 9, 3, 4], 9), ([1, 2, 9], [3, 4], True))
         self.assertEqual(split_thinking([1, 2, 3], 9), ([1, 2, 3], [], False))
         self.assertEqual(split_thinking([1, 2], None), ([], [1, 2], None))
+
+
+class TestPools(unittest.TestCase):
+    def setUp(self):
+        import tempfile
+
+        self.tmp = Path(tempfile.mkdtemp())
+
+    def _rows(self, n, prefix="q"):
+        return [{"question": f"{prefix} {i}", "passage": f"passage {i % 40}", "answer": True} for i in range(n)]
+
+    def test_allocate_disjoint_deterministic_and_sized(self):
+        from llmlab.evals import pools
+
+        a = pools.allocate("gsm8k", 1319)
+        self.assertEqual(a, pools.allocate("gsm8k", 1319))
+        self.assertEqual({k: len(v) for k, v in a.items()}, pools.POOL_SIZES)
+        flat = [i for v in a.values() for i in v]
+        self.assertEqual(len(flat), len(set(flat)))
+        self.assertNotEqual(a["pilot"], pools.allocate("boolq", 1319)["pilot"])
+
+    def test_too_small_split_fails_closed(self):
+        from llmlab.evals import pools
+
+        with self.assertRaises(pools.PoolError):
+            pools.allocate("tiny", pools.required_total() - 1)
+
+    def test_freeze_verify_and_confirmatory_reserved(self):
+        from llmlab.evals import pools
+
+        rows = self._rows(400)
+        saved = pools.freeze("boolq", rows, "validation", "r" * 40, ["f:abc"], samples_dir=self.tmp)
+        self.assertEqual(pools.freeze("boolq", rows, "validation", "r" * 40, samples_dir=self.tmp), saved)
+        with self.assertRaises(pools.PoolError):
+            pools.freeze("boolq", rows[:-1] + [{"question": "changed", "passage": "x"}], "validation", "r" * 40,
+                         samples_dir=self.tmp)
+        with self.assertRaises(pools.PoolError):
+            pools.indices("boolq", "confirmatory", samples_dir=self.tmp)
+        self.assertEqual(len(pools.indices("boolq", "pilot", samples_dir=self.tmp)), 50)
+        self.assertTrue(pools.verify_all(self.tmp)["ok"])
+
+    def test_overlap_detection(self):
+        from llmlab.evals import pools
+
+        rows = self._rows(400)
+        pools.freeze("boolq", rows, "validation", "r" * 40, samples_dir=self.tmp)
+        passages = pools.eval_pool_passages(self.tmp)
+        shared = next(iter(passages))
+        # An attention item sharing a passage with the evaluation pools must be rejected.
+        pools.write_attention_pool([{"dataset": "boolq", "split": "train", "index": 0, "fingerprint": "zz",
+                                     "passage": shared}], {}, samples_dir=self.tmp)
+        with self.assertRaises(pools.PoolError):
+            pools.verify_all(self.tmp)
+
+    def test_content_overlap_across_pools_detected(self):
+        from llmlab.evals import pools
+
+        entries = [{"pool": "pilot", "dataset": "arc_easy", "split": "test", "index": 1, "fingerprint": "same"},
+                   {"pool": "attention_backend", "dataset": "arc_easy", "split": "validation", "index": 7,
+                    "fingerprint": "same"}]
+        self.assertEqual(len(pools.find_overlaps(entries)), 1)
+        ok = [{"pool": "pilot", "dataset": "arc_easy", "split": "test", "index": 1, "fingerprint": "a"},
+              {"pool": "pilot", "dataset": "arc_challenge", "split": "test", "index": 1, "fingerprint": "b"}]
+        self.assertEqual(pools.find_overlaps(ok), [])
+
+    def test_frozen_pool_files_in_repository_are_disjoint(self):
+        """Runs against the real frozen allocations once they exist (vacuous before)."""
+        from llmlab.evals import pools
+
+        if pools.SAMPLES_DIR.exists() and any(pools.SAMPLES_DIR.glob("*.json")):
+            self.assertTrue(pools.verify_all()["ok"])
+
+    def test_fingerprint_normalizes_whitespace_and_case(self):
+        from llmlab.evals.pools import fingerprint
+
+        self.assertEqual(fingerprint({"question": "What  is X?"}), fingerprint({"question": "what is x?"}))
+        self.assertNotEqual(fingerprint({"question": "a"}), fingerprint({"question": "b"}))
+
+
+if __name__ == "__main__":
+    unittest.main()

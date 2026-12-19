@@ -111,22 +111,44 @@ def summarize(values: list[float]) -> dict[str, float | None]:
 
 
 # ------------------------------------------------------------------ inputs (deterministic)
-def build_inputs(tokenizer, boolq_train: list[dict], arc_val: list[dict], fmt) -> dict[str, Any]:
-    """Documents, ARC-Easy-val and BoolQ-long prompts. ``fmt(messages) -> str`` applies the chat template."""
+def build_inputs(tokenizer, boolq_train: list[dict], arc_val: list[dict], fmt,
+                 excluded_passages: set[str] | None = None,
+                 excluded_fingerprints: set[str] | None = None) -> dict[str, Any]:
+    """Documents, ARC-Easy-val and BoolQ-long prompts. ``fmt(messages) -> str`` applies the chat template.
+
+    BoolQ-train rows whose passage hash is in ``excluded_passages`` (passages of the BoolQ
+    dev/pilot/confirmatory pools) are never used, and neither is any row whose content
+    fingerprint occurs in an evaluation pool (protocol section 8, amendment A1).
+    Returns the inputs plus ``pool_entries``: every dataset row used, for the frozen
+    attention_backend pool.
+    """
+    from llmlab.evals.pools import fingerprint, passage_hash
     from llmlab.evals.registry import adapt_arc, adapt_boolq
 
-    order = list(range(len(boolq_train)))
+    excluded_passages = excluded_passages or set()
+    excluded_fingerprints = excluded_fingerprints or set()
+    allowed = [i for i, r in enumerate(boolq_train) if passage_hash(r["passage"]) not in excluded_passages
+               and fingerprint(r) not in excluded_fingerprints]
+    order = allowed[:]
     random.Random(SEED_DOCS).shuffle(order)
     cursor = 0
     used_passages: set[str] = set()
+    entries: list[dict[str, Any]] = []
+
+    def entry(i: int, role: str) -> None:
+        row = boolq_train[i]
+        entries.append({"dataset": "boolq", "split": "train", "index": i, "fingerprint": fingerprint(row),
+                        "passage": passage_hash(row["passage"]), "role": role})
 
     def document(L: int) -> list[int]:
         nonlocal cursor
         ids: list[int] = []
         while len(ids) < L:
-            row = boolq_train[order[cursor]]
+            i = order[cursor]
+            row = boolq_train[i]
             cursor += 1
             used_passages.add(row["passage"])
+            entry(i, "document")
             ids += tokenizer.encode(row["passage"].strip() + "\n\n", add_special_tokens=False)
         return ids[:L]
 
@@ -134,22 +156,30 @@ def build_inputs(tokenizer, boolq_train: list[dict], arc_val: list[dict], fmt) -
             "greedy": {L: [document(L) for _ in range(GREEDY_DOCS_PER_L)] for L in TF_LENGTHS}}
 
     arc = []
+    n_arc_excluded = 0
     for i, row in enumerate(arc_val):
+        if fingerprint(row) in excluded_fingerprints:
+            n_arc_excluded += 1
+            continue
         item = adapt_arc(row, i, "arc_easy")
         arc.append({"item_id": item.item_id, "prompt": fmt(item.messages), "gold": item.gold, "labels": item.labels})
+        entries.append({"dataset": "arc_easy", "split": "validation", "index": i, "fingerprint": fingerprint(row),
+                        "role": "arc_item"})
 
-    eligible = [i for i, r in enumerate(boolq_train) if r["passage"] not in used_passages]
+    eligible = [i for i in allowed if boolq_train[i]["passage"] not in used_passages]
     rng = random.Random(SEED_BOOLQ_LONG)
     targets = sorted(rng.sample(eligible, BOOLQ_LONG_N))
     pool = [i for i in eligible if i not in set(targets)]
     boolq_long = []
     for t in targets:
+        entry(t, "boolq_long_target")
         item = adapt_boolq(boolq_train[t], t)
         distractor_ids: list[int] = []
         picks = rng.sample(pool, 40)
         for j in picks:
             if boolq_train[j]["passage"] == boolq_train[t]["passage"]:
                 continue
+            entry(j, "boolq_long_distractor")
             distractor_ids += tokenizer.encode(boolq_train[j]["passage"].strip() + "\n\n", add_special_tokens=False)
             if len(distractor_ids) > BOOLQ_LONG_TOKENS:
                 break
@@ -175,7 +205,8 @@ def build_inputs(tokenizer, boolq_train: list[dict], arc_val: list[dict], fmt) -
         boolq_long.append({"item_id": item.item_id, "prompt": prompt, "gold": item.gold,
                            "n_tokens": len(tokenizer.encode(prompt, add_special_tokens=False)),
                            "within_tolerance": best is not None})
-    return {"docs": docs, "arc_easy_val": arc, "boolq_long": boolq_long}
+    return {"docs": docs, "arc_easy_val": arc, "boolq_long": boolq_long, "pool_entries": entries,
+            "n_boolq_train_excluded": len(boolq_train) - len(allowed), "n_arc_val_excluded": n_arc_excluded}
 
 
 # ------------------------------------------------------------------ GPU work
@@ -277,11 +308,22 @@ def collect(run_dir: Path) -> Path:
     from llmlab.memory import cuda_cleanup
     from llmlab.registry import get_model
 
+    from llmlab.evals import pools
+    from llmlab.evals.data import file_sha256s
+    from llmlab.evals.registry import load_dataset_registry
+
     out = run_dir / "numerics"
     out.mkdir(parents=True, exist_ok=True)
     spec = get_model(MODEL_KEY)
     boolq_train = load_split("boolq", "train")
     arc_val = load_split("arc_easy", "validation")
+    registry = load_dataset_registry()
+    for key in ("boolq", "arc_easy"):  # evaluation pools first, so the attention pool can exclude them
+        e = registry[key]
+        pools.freeze(key, load_split(key, e["eval_split"]), e["eval_split"], e["revision"],
+                     file_sha256s(key, e["eval_split"]))
+    excluded = pools.eval_pool_passages()
+    excluded_fp = {e["fingerprint"] for e in pools.all_entries() if e["pool"] != "attention_backend"}
 
     def stage_done(name: str) -> bool:
         return (out / f"stage_{name}.done").exists()
@@ -299,7 +341,19 @@ def collect(run_dir: Path) -> Path:
     if not stage_done("ref32"):
         loaded = load_model(spec, LoadConfig(precision="fp32", attn_implementation="eager"))
         try:
-            inputs = build_inputs(loaded.tokenizer, boolq_train, arc_val, lambda m: format_chat(loaded, m))
+            inputs = build_inputs(loaded.tokenizer, boolq_train, arc_val, lambda m: format_chat(loaded, m), excluded,
+                                  excluded_fp)
+            # Deduplicate entries (a passage may serve as distractor for several targets) and freeze the pool.
+            uniq = {(e["dataset"], e["split"], e["index"]): e for e in inputs["pool_entries"]}
+            pools.write_attention_pool(list(uniq.values()), {
+                "seeds": {"documents": SEED_DOCS, "boolq_long": SEED_BOOLQ_LONG},
+                "revisions": {k: registry[k]["revision"] for k in ("boolq", "arc_easy")},
+                "file_sha256": {"boolq/train": file_sha256s("boolq", "train"),
+                                "arc_easy/validation": file_sha256s("arc_easy", "validation")},
+                "n_boolq_train_excluded_shared_passages": inputs["n_boolq_train_excluded"],
+                "n_arc_val_excluded_duplicates": inputs["n_arc_val_excluded"],
+                "protocol": "docs/protocols/phase2d_attention_backends.md"})
+            pools.verify_all()
             (out / "inputs.json").write_text(json.dumps(inputs), encoding="utf-8")
             ref32 = {f"{L}/{d}": _hidden(loaded.model, ids).cpu()  # FP32 hidden states
                      for L, docs in inputs["docs"]["tf"].items() if int(L) <= REF32_MAX_L

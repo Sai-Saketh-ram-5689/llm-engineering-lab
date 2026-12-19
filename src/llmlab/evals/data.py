@@ -129,6 +129,17 @@ def load_split(key: str, split: str | None = None) -> list[dict[str, Any]]:
     return rows
 
 
+def file_sha256s(key: str, split: str) -> list[str]:
+    """SHA-256 of the fetched files for ``key``/``split`` at the pinned revision (from the manifest)."""
+    entry = load_dataset_registry()[key]
+    if not MANIFEST.exists():
+        return []
+    recorded = [json.loads(x) for x in MANIFEST.read_text(encoding="utf-8").splitlines() if x.strip()]
+    latest = {r["path"]: r["sha256"] for r in recorded
+              if r["key"] == key and r["split"] == split and r["revision"] == entry["revision"]}
+    return [f"{path}:{sha}" for path, sha in sorted(latest.items())]
+
+
 def sample_indices(n_total: int, n: int, seed: int, exclude: set[int] | None = None) -> list[int]:
     """Seeded sample without replacement, sorted, optionally excluding indices."""
     pool = [i for i in range(n_total) if not exclude or i not in exclude]

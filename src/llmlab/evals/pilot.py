@@ -1,10 +1,9 @@
 """Phase 3 pilot evaluation runner.
 
-Pilots use only the **validation pool** of each dataset. The confirmatory pool is
-fixed at the same time, from a seeded permutation of the evaluation split, and is never
-evaluated or inspected by this module. Both index lists are frozen in
-``results/evals/samples/<dataset>.json`` the first time a dataset is used. A later
-call verifies them against that file instead of resampling.
+Runs use the **pilot** pool (or the **dev** pool for debugging) of
+``llmlab.evals.pools``. The reserved confirmatory pool cannot be selected. Pools are
+frozen in ``results/evals/samples/<dataset>.json`` on first use and verified, together
+with all other pools, for overlaps before every run.
 
 Per item it records:
 * the raw output, verbatim;
@@ -35,22 +34,16 @@ from __future__ import annotations
 
 import argparse
 import dataclasses
-import hashlib
 import json
-import random
 import time
-import zlib
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
 from llmlab.paths import RESULTS_DIR
 
-SAMPLES_DIR = RESULTS_DIR / "evals" / "samples"
 PILOT_DIR = RESULTS_DIR / "evals" / "pilot"
-SAMPLE_SEED = 2026121950
-VALIDATION_N = 50      # pilot / development pool per dataset
-CONFIRMATORY_N = 300   # reserved for a later pre-registered comparison; never used here
+SAMPLE_SEED = 2026121950  # per-item sampling seed base for thinking-mode decoding
 
 # Token budgets: (non-thinking, thinking). Documented in docs/evaluation_protocol.md.
 BUDGETS = {
@@ -61,42 +54,7 @@ BUDGETS = {
 }
 
 
-# ------------------------------------------------------------------ samples (pure + frozen)
-def partition(key: str, n_total: int, seed: int = SAMPLE_SEED) -> dict[str, list[int]]:
-    perm = list(range(n_total))
-    random.Random(seed + zlib.crc32(key.encode())).shuffle(perm)
-    val = perm[:VALIDATION_N]
-    conf = perm[VALIDATION_N:VALIDATION_N + CONFIRMATORY_N]
-    return {"validation": val, "confirmatory": sorted(conf)}
-
-
-def rows_digest(rows: list[dict[str, Any]]) -> str:
-    h = hashlib.sha256()
-    for r in rows:
-        h.update(json.dumps(r, sort_keys=True, default=str).encode())
-    return h.hexdigest()
-
-
-def frozen_samples(key: str, rows: list[dict[str, Any]], split: str, revision: str) -> dict[str, Any]:
-    path = SAMPLES_DIR / f"{key}.json"
-    digest = rows_digest(rows)
-    if path.exists():
-        saved = json.loads(path.read_text(encoding="utf-8"))
-        if (saved["revision"], saved["split"], saved["n_total"], saved["rows_sha256"]) != (
-                revision, split, len(rows), digest):
-            raise ValueError(f"{key}: data differ from the frozen sample file {path}")
-        return saved
-    parts = partition(key, len(rows))
-    saved = {"dataset": key, "revision": revision, "split": split, "n_total": len(rows), "rows_sha256": digest,
-             "seed": SAMPLE_SEED, "validation_n": VALIDATION_N, "confirmatory_n": CONFIRMATORY_N,
-             "created_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-             "rule": "validation = first validation_n of a seeded permutation (pilots only); confirmatory = next "
-                     "confirmatory_n (reserved, not evaluated until a protocol is registered)", **parts}
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(saved, indent=1), encoding="utf-8")
-    return saved
-
-
+# ------------------------------------------------------------------ helpers
 def split_thinking(ids: list[int], end_think_id: int | None) -> tuple[list[int], list[int], bool | None]:
     """(thinking ids, answer ids, closed). ``closed`` is None when no thinking block was expected."""
     if end_think_id is None:
@@ -108,19 +66,24 @@ def split_thinking(ids: list[int], end_think_id: int | None) -> tuple[list[int],
 
 
 # ------------------------------------------------------------------ run
-def _load_items(key: str, n: int) -> tuple[list[Any], dict[str, Any]]:
-    from llmlab.evals.data import load_split
+def _load_items(key: str, n: int, pool: str) -> list[Any]:
+    from llmlab.evals import pools
+    from llmlab.evals.data import file_sha256s, load_split
     from llmlab.evals.registry import ADAPTERS, load_dataset_registry
 
     entry = load_dataset_registry()[key]
     rows = load_split(key, entry["eval_split"])
-    samples = frozen_samples(key, rows, entry["eval_split"], entry["revision"])
-    idx = samples["validation"][:n]
-    return [ADAPTERS[key](rows[i], i) for i in idx], samples
+    pools.freeze(key, rows, entry["eval_split"], entry["revision"], file_sha256s(key, entry["eval_split"]))
+    pools.verify_all()
+    idx = pools.indices(key, pool)
+    if n > len(idx):
+        raise ValueError(f"{key}: requested {n} items but the {pool} pool has {len(idx)}")
+    return [ADAPTERS[key](rows[i], i) for i in idx[:n]]
 
 
 def run(model_key: str, datasets: list[str], n: int, thinking: bool | None, out_dir: Path | None = None,
-        quantization: str = "none", attn: str = "sdpa", sdpa_backend: str | None = None) -> Path:
+        quantization: str = "none", attn: str = "sdpa", sdpa_backend: str | None = None,
+        pool: str = "pilot") -> Path:
     import torch
 
     from llmlab.evals.records import make_record
@@ -137,7 +100,9 @@ def run(model_key: str, datasets: list[str], n: int, thinking: bool | None, out_
     mode = "default" if thinking is None else ("thinking" if thinking else "non_thinking")
     cfg = LoadConfig(precision="fp16", quantization=quantization, attn_implementation=attn, sdpa_backend=sdpa_backend)
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-    out = out_dir or PILOT_DIR / f"{stamp}_{model_key}_{mode}_{cfg.label}"
+    if pool not in ("dev", "pilot"):
+        raise ValueError("pool must be dev or pilot")
+    out = out_dir or PILOT_DIR / f"{stamp}_{pool}_{model_key}_{mode}_{cfg.label}"
     out.mkdir(parents=True, exist_ok=True)
     loaded = load_model(spec, cfg)
     tok, model = loaded.tokenizer, loaded.model
@@ -148,7 +113,7 @@ def run(model_key: str, datasets: list[str], n: int, thinking: bool | None, out_
     eos_cfg = model.generation_config.eos_token_id
     eos_ids = set(eos_cfg if isinstance(eos_cfg, list) else [eos_cfg]) | {tok.eos_token_id}
     meta = {"model": model_key, "revision": spec.revision, "mode": mode, "load_config": cfg.label,
-            "chat_template_kwargs": spec.chat_template_kwargs, "budgets": BUDGETS, "n_requested": n,
+            "chat_template_kwargs": spec.chat_template_kwargs, "budgets": BUDGETS, "n_requested": n, "pool": pool,
             "decoding": "sampled (generation_config)" if thinking else "greedy",
             "sampling": {k: gen_cfg.get(k) for k in ("temperature", "top_p", "top_k")} if thinking else None,
             "started_at": stamp, "load_metadata": loaded.metadata}
@@ -156,7 +121,7 @@ def run(model_key: str, datasets: list[str], n: int, thinking: bool | None, out_
     try:
         with TelemetrySampler(interval_s=0.1) as sampler:
             for key in datasets:
-                items, samples = _load_items(key, n)
+                items = _load_items(key, n, pool)
                 path = out / f"{key}.jsonl"
                 done = {json.loads(x)["item_id"] for x in path.read_text(encoding="utf-8").splitlines()} \
                     if path.exists() else set()
@@ -194,7 +159,7 @@ def run(model_key: str, datasets: list[str], n: int, thinking: bool | None, out_
                                       {"mode": mode, "max_new_tokens": budget, **{k: v for k, v in kwargs.items()
                                                                                   if k != "pad_token_id"}})
                     rec.update({
-                        "status": status, "error": error, "sample_pool": "validation",
+                        "status": status, "error": error, "sample_pool": pool,
                         "raw_output_full": tok.decode(new, skip_special_tokens=False),
                         "prompt_tokens": int(enc["input_ids"].shape[1]), "generated_tokens": len(new),
                         "thinking_tokens": len(think_ids), "answer_tokens": len(answer_ids),
@@ -256,12 +221,13 @@ def summarize_run(out: Path) -> dict[str, Any]:
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(description="Phase 3 pilot evaluation (validation pool only)")
+    ap = argparse.ArgumentParser(description="Phase 3 pilot evaluation (pilot or dev pool only)")
     sub = ap.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("run")
     r.add_argument("--model", required=True)
     r.add_argument("--datasets", default="gsm8k,arc_easy,boolq,ifeval")
     r.add_argument("--n", type=int, default=20)
+    r.add_argument("--pool", choices=("pilot", "dev"), default="pilot")
     r.add_argument("--thinking", choices=("on", "off"))
     r.add_argument("--quantization", default="none")
     r.add_argument("--sdpa-backend", choices=("cudnn",), default=None)
@@ -269,11 +235,9 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("run_dir", type=Path)
     args = ap.parse_args(argv)
     if args.cmd == "run":
-        if args.n > VALIDATION_N:
-            ap.error(f"--n must be <= {VALIDATION_N} (the validation pool)")
         thinking = None if args.thinking is None else args.thinking == "on"
         out = run(args.model, args.datasets.split(","), args.n, thinking, quantization=args.quantization,
-                  sdpa_backend=args.sdpa_backend)
+                  sdpa_backend=args.sdpa_backend, pool=args.pool)
         print(json.dumps(summarize_run(out)["datasets"], indent=2, default=str)[:6000])
         return 0
     print(json.dumps(summarize_run(args.run_dir), indent=2, default=str)[:8000])

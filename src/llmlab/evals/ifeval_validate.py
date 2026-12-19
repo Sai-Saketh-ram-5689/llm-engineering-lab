@@ -10,6 +10,12 @@ Case sources:
 * ``--responses FILE.jsonl``: rows in the official input format
   (key, prompt, instruction_id_list, kwargs) plus a ``response`` field, for example
   model outputs from the IFEval pilot.
+* ``--official INPUT.jsonl RESPONSES.jsonl``: the official repository's input data and its
+  example response file ({prompt, response}), joined on the prompt text.
+
+**Pass rule.** Validation passes for a case set when every instruction check is scorable (no
+missing optional dependency) and strict and loose results agree with the reference for 100% of
+instructions and prompts. Any disagreement is a failure. It is reported, never averaged away.
 
 Requires the optional ``ifeval`` dependency group (absl-py, langdetect, nltk with
 punkt, immutabledict). The vendored reference directory is added to ``sys.path``
@@ -123,6 +129,20 @@ def synthetic_cases() -> list[dict[str, Any]]:
             for i, (iid, kw, r) in enumerate(c)]
 
 
+def read_official(input_path: Path, response_path: Path) -> list[dict[str, Any]]:
+    inputs = [json.loads(x) for x in input_path.read_text(encoding="utf-8").splitlines() if x.strip()]
+    responses = {}
+    for x in response_path.read_text(encoding="utf-8").splitlines():
+        if x.strip():
+            r = json.loads(x)
+            responses[r["prompt"]] = r["response"]
+    rows = [{**i, "response": responses[i["prompt"]]} for i in inputs if i["prompt"] in responses]
+    missing = len(inputs) - len(rows)
+    if missing:
+        print(f"warning: {missing} input prompts have no official response and are not compared")
+    return rows
+
+
 def read_rows(path: Path) -> list[dict[str, Any]]:
     rows = []
     with path.open(encoding="utf-8") as fh:
@@ -147,7 +167,10 @@ def compare(rows: Iterable[dict[str, Any]]) -> dict[str, Any]:
     ev = _load_reference()
     per_instruction: dict[str, dict[str, int]] = {}
     disagreements: list[dict[str, Any]] = []
+    prompt_disagreements: list[dict[str, Any]] = []
+    unscorable: list[dict[str, Any]] = []
     prompt_agree = {"strict": 0, "loose": 0}
+    n_scorable_prompts = 0
     n_rows = 0
     for row in rows:
         n_rows += 1
@@ -157,8 +180,20 @@ def compare(rows: Iterable[dict[str, Any]]) -> dict[str, Any]:
         ref = {"strict": ev.test_instruction_following_strict(inp, p2r),
                "loose": ev.test_instruction_following_loose(inp, p2r)}
         ours = ifeval.check_prompt(row["response"], row["instruction_id_list"], row["kwargs"])
-        for mode in ("strict", "loose"):
-            prompt_agree[mode] += int(ours[f"prompt_{mode}"] == ref[mode].follow_all_instructions)
+        if not ours["prompt_scorable"]:
+            unscorable.append({"key": row["key"], "reasons": [
+                {"instruction_id": i["instruction_id"], "reason": i["reason"]}
+                for i in ours["instructions"] if not i["supported"]]})
+        else:
+            n_scorable_prompts += 1
+            for mode in ("strict", "loose"):
+                ref_all = bool(ref[mode].follow_all_instructions)
+                if ours[f"prompt_{mode}"] == ref_all:
+                    prompt_agree[mode] += 1
+                else:
+                    prompt_disagreements.append({"key": row["key"], "mode": mode, "reference": ref_all,
+                                                 "ours": ours[f"prompt_{mode}"],
+                                                 "instruction_id_list": row["instruction_id_list"]})
         for idx, (iid, mine) in enumerate(zip(row["instruction_id_list"], ours["instructions"])):
             stats = per_instruction.setdefault(iid, {"n": 0, "agree_strict": 0, "agree_loose": 0, "unsupported": 0})
             stats["n"] += 1
@@ -174,16 +209,28 @@ def compare(rows: Iterable[dict[str, Any]]) -> dict[str, Any]:
                                           "reference": r, "ours": mine[mode], "kwargs": row["kwargs"][idx],
                                           "response": row["response"][:300]})
     n_instr = sum(s["n"] for s in per_instruction.values())
+    n_scored_instr = n_instr - sum(s["unsupported"] for s in per_instruction.values())
+    covered = sorted(per_instruction)
+    passed = (not unscorable and not disagreements and not prompt_disagreements and n_rows > 0)
     return {
         "n_prompts": n_rows,
+        "n_prompts_scorable": n_scorable_prompts,
         "n_instruction_checks": n_instr,
-        "prompt_level_agreement": {m: prompt_agree[m] / n_rows if n_rows else None for m in prompt_agree},
+        "n_instruction_checks_scored": n_scored_instr,
+        "instruction_types_covered": len(covered),
+        "instruction_types_not_covered": sorted(set(ifeval.CHECKERS) - set(covered)),
+        "prompt_level_agreement": {m: prompt_agree[m] / n_scorable_prompts if n_scorable_prompts else None
+                                   for m in prompt_agree},
         "instruction_level_agreement": {
-            m: (sum(s[f"agree_{m}"] for s in per_instruction.values()) / n_instr) if n_instr else None
+            m: (sum(s[f"agree_{m}"] for s in per_instruction.values()) / n_scored_instr) if n_scored_instr else None
             for m in ("strict", "loose")},
         "n_disagreements": len(disagreements),
+        "n_prompt_disagreements": len(prompt_disagreements),
+        "passed": passed,
         "per_instruction": dict(sorted(per_instruction.items())),
         "disagreements": disagreements,
+        "prompt_disagreements": prompt_disagreements,
+        "unscorable_prompts": unscorable,
         "coverage": ifeval.coverage(),
     }
 
@@ -207,18 +254,26 @@ def main(argv: list[str] | None = None) -> int:
     src = ap.add_mutually_exclusive_group(required=True)
     src.add_argument("--synthetic", action="store_true")
     src.add_argument("--responses", type=Path)
+    src.add_argument("--official", type=Path, nargs=2, metavar=("INPUT", "RESPONSES"))
     ap.add_argument("--out", type=Path, required=True, help="output directory")
     args = ap.parse_args(argv)
-    rows = synthetic_cases() if args.synthetic else read_rows(args.responses)
+    if args.synthetic:
+        rows, name, source = synthetic_cases(), "synthetic", "synthetic edge cases"
+    elif args.official:
+        rows, name = read_official(*args.official), "official_" + args.official[1].stem
+        source = [str(p) for p in args.official]
+    else:
+        rows, name, source = read_rows(args.responses), args.responses.stem, str(args.responses)
     result = compare(rows)
-    result["source"] = "synthetic" if args.synthetic else str(args.responses)
+    result["source"] = source
     result["environment"] = _environment()
     args.out.mkdir(parents=True, exist_ok=True)
-    name = "synthetic" if args.synthetic else args.responses.stem
     (args.out / f"agreement_{name}.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
-    print(json.dumps({k: result[k] for k in ("n_prompts", "n_instruction_checks", "prompt_level_agreement",
-                                              "instruction_level_agreement", "n_disagreements")}, indent=2))
-    return 0 if result["n_disagreements"] == 0 else 1
+    print(json.dumps({k: result[k] for k in ("n_prompts", "n_prompts_scorable", "n_instruction_checks",
+                                              "instruction_types_covered", "prompt_level_agreement",
+                                              "instruction_level_agreement", "n_disagreements",
+                                              "n_prompt_disagreements", "passed")}, indent=2))
+    return 0 if result["passed"] else 1
 
 
 if __name__ == "__main__":

@@ -147,6 +147,28 @@ The paired difference CI uses a percentile bootstrap over items, with 20,000 res
 * If cuDNN is not eligible at some length (the strict context raises an error), that cell is recorded
   as an error. H-D1 to H-D3 are then not evaluable at that length.
 
-## 8. Deviations
+## 8. Amendments, execution order and deviations
 
-None so far. Any deviation will be listed here with its date and reason before the analysis is run.
+**A1 (2026-12-19, before any data were collected): sample-pool isolation.** A project-wide rule
+(`llmlab.evals.pools`) now requires four non-overlapping pools: dev, pilot, confirmatory model evaluation
+and this study's `attention_backend` pool. The section 6 data rules are amended as follows:
+* BoolQ-train rows are not used if their passage also appears in the BoolQ dev, pilot or confirmatory pools
+  (BoolQ validation). This applies to documents, BoolQ-long targets and distractors.
+* Rows whose normalized content fingerprint occurs in any evaluation pool are not used. For ARC-Easy-val, any
+  such duplicates of ARC-Easy test items are dropped from the "all 570 items".
+* The numbers excluded are recorded in `results/evals/samples/attention_backend.json`. That file freezes
+  every row the study uses, with seeds, dataset revisions and file SHA-256.
+
+Hypotheses, metrics, margins and the analysis are unchanged.
+
+**Execution order (as planned, recorded for clarity).** The steps run in this order:
+1. Timing, memory, profiling and attribution (`attention_backends collect`), after the Phase 2B, 2C and 2E
+   sequence has finished.
+2. Numerical comparisons and ARC-Easy and BoolQ downstream accuracy (`attention_numerics collect`), only
+   after both datasets have been fetched at their pinned revisions.
+
+The study needs both parts complete before H-D5 is evaluated. Any further change to this order will be
+recorded here.
+
+**Deviations.** None so far. Any deviation will be listed here with its date and reason before the
+analysis is run.
