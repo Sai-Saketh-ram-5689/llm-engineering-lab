@@ -132,7 +132,10 @@ class TestIfeval(unittest.TestCase):
         cases = [
             ("punctuation:no_comma", "hello world", {}, True),
             ("punctuation:no_comma", "hello, world", {}, False),
-            ("change_case:english_lowercase", "all lower", {}, True),
+            ("length_constraints:nth_paragraph_first_word", "Intro.\n\n\"Second, para\n\nThird",
+             {"num_paragraphs": 3, "nth_paragraph": 2, "first_word": "second"}, True),
+            ("length_constraints:nth_paragraph_first_word", "One\n\nTwo", {"num_paragraphs": 3, "nth_paragraph": 2,
+             "first_word": "two"}, False),
             ("detectable_format:json_format", '```json\n{"a": 1}\n```', {}, True),
             ("detectable_format:json_format", "{a: 1}", {}, False),
             ("detectable_format:title", "<<My Title>>\nbody", {}, True),
@@ -144,6 +147,8 @@ class TestIfeval(unittest.TestCase):
             ("keywords:frequency", "x x x", {"keyword": "x", "frequency": 3, "relation": "at least"}, True),
             ("keywords:letter_frequency", "aaa", {"letter": "a", "let_frequency": 3, "let_relation": "less than"}, False),
             ("length_constraints:number_words", "one two three", {"num_words": 5, "relation": "less than"}, True),
+            # Reference counts \w+ tokens, so "don't" is two words.
+            ("length_constraints:number_words", "don't stop", {"num_words": 3, "relation": "at least"}, True),
             ("length_constraints:number_paragraphs", "p1 *** p2 *** p3", {"num_paragraphs": 3}, True),
             ("detectable_format:number_bullet_lists", "* a\n* b\n- c", {"num_bullets": 3}, True),
             ("detectable_format:number_highlighted_sections", "*one* and *two*", {"num_highlights": 2}, True),
@@ -153,29 +158,42 @@ class TestIfeval(unittest.TestCase):
             ("detectable_content:postscript", "Body\nP.S. bye", {"postscript_marker": "P.S."}, True),
             ("detectable_format:constrained_response", "My answer is yes.", {}, True),
             ("combination:two_responses", "first******second", {}, True),
+            ("combination:two_responses", "******first******second******", {}, True),
+            ("combination:two_responses", "same******same", {}, False),
+            ("combination:two_responses", "a******\n******b", {}, False),
             ("combination:repeat_prompt", "Say hi. Hi!", {"prompt_to_repeat": "Say hi."}, True),
-            ("change_case:capital_word_frequency", "THE BIG dog",
-             {"capital_frequency": 2, "capital_relation": "at least"}, True),
         ]
         for iid, response, kw, expected in cases:
             result = ifeval.check_prompt(response, [iid], [kw])
             self.assertEqual(result["instructions"][0]["strict"], expected, iid)
 
     def test_loose_mode_removes_preamble(self):
-        response = "Sure, here it is:\n" + "all lowercase text"
-        r = ifeval.check_prompt(response, ["change_case:english_lowercase"], [{}])
+        response = "Sure, here it is:\n" + "no commas here"
+        r = ifeval.check_prompt(response, ["punctuation:no_comma"], [{}])
         self.assertFalse(r["prompt_strict"])
         self.assertTrue(r["prompt_loose"])
 
     def test_unsupported_makes_prompt_unscorable(self):
-        r = ifeval.check_prompt("hi", ["punctuation:no_comma", "language:response_language"], [{}, {"language": "te"}])
+        r = ifeval.check_prompt("hi", ["punctuation:no_comma", "unknown:instruction"], [{}, {}])
         self.assertFalse(r["prompt_scorable"])
         self.assertFalse(r["prompt_strict"])
 
     def test_coverage_counts(self):
         c = ifeval.coverage()
         self.assertEqual(c["n_reference_types"], 25)
-        self.assertEqual(c["n_implemented"], 22)
+        self.assertEqual(set(c["requirements"]), {
+            "language:response_language", "length_constraints:number_sentences",
+            "change_case:capital_word_frequency", "change_case:english_capital", "change_case:english_lowercase"})
+
+    def test_optional_dependency_checks_report_status(self):
+        for iid, kw, text in (("change_case:english_lowercase", {}, "all lowercase english text here"),
+                              ("change_case:capital_word_frequency",
+                               {"capital_frequency": 2, "capital_relation": "at least"}, "THE BIG dog")):
+            r = ifeval.check_prompt(text, [iid], [kw])["instructions"][0]
+            if r["supported"]:
+                self.assertTrue(r["strict"], iid)
+            else:
+                self.assertIn("not installed", r["reason"])
 
     def test_none_kwargs_dropped(self):
         r = ifeval.check_prompt("a b", ["punctuation:no_comma"], [{"num_words": None}])
