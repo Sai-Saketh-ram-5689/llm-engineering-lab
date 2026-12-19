@@ -4,7 +4,7 @@
 
 ![Python](https://img.shields.io/badge/Python-3.12-blue)
 ![PyTorch](https://img.shields.io/badge/PyTorch-CUDA-orange)
-![Tests](https://img.shields.io/badge/Unit%20Tests-27%20Passed-brightgreen)
+![Tests](https://img.shields.io/badge/Unit%20Tests-91%20Passed-brightgreen)
 ![GPU](https://img.shields.io/badge/GPU-RTX%203050-76B900)
 
 ## Overview
@@ -21,11 +21,36 @@ All GPU experiments were conducted locally on an NVIDIA RTX 3050 Laptop GPU with
 |---|---|
 | NF4 double quantization | 54.01% reduction in model allocation |
 | GPU clock and throughput | Pearson correlation of 0.916 |
-| KV cache optimization | 4.8% measured aggregate throughput improvement |
+| KV cache optimization | 4.8% higher aggregate throughput (not statistically established; see [audit A5](docs/repository_audit.md#33-statistical-validity)) |
 | Context scaling | Successfully evaluated 4,096 input tokens |
-| Model quality | Strict accuracy improved from 46% to 70% |
+| Model quality | Strict accuracy improved from 46% to 70% (exact McNemar p = 0.023, post hoc) |
 | Automated quality evaluation | 100 measured inference runs |
-| Software testing | 27 passing unit tests |
+| Software testing | 91 passing unit tests (CPU-only CI) + opt-in GPU integration test |
+
+All claims above were recomputed from the raw CSVs during the [repository audit](docs/repository_audit.md). Historical result files are protected by [checksums](results/HISTORICAL_CHECKSUMS.sha256).
+
+## Research Platform (in progress)
+
+The repository is being extended into a reproducible, hardware-aware evaluation platform (`src/llmlab`). Status by phase, with implemented, tested and executed kept separate, is in [docs/implementation_status.md](docs/implementation_status.md). Live progress is in [RESEARCH_PROGRESS.md](RESEARCH_PROGRESS.md).
+
+| Component | What it provides |
+|---|---|
+| Model registry ([configs/models.yaml](configs/models.yaml)) | 19 Hub-verified models with pinned commit SHAs, licenses and architecture fields |
+| Loader | FP32/FP16/BF16, INT8/NF4/NF4-DQ, GPU/CPU/offload, offline loading at the pinned revision |
+| Memory estimator | Weight memory model validated against historical allocations (≤ 1.1% error in 6 of 7 configurations) |
+| Performance runner | TTFT, TPOT, raw ITL, prefill/decode/E2E throughput, peak VRAM, 100 ms NVML telemetry (clocks, power, clock-event reasons), GPU energy per token, cold/warm separation, capacity mode |
+| Tracking | Append-only run directories, immutable manifests (hardware, software, git commit), resume, automatic validation |
+| Statistics | Sample-size-gated percentiles, t and bootstrap CIs, McNemar, paired permutation tests, Holm correction |
+
+```bash
+uv sync
+uv run llmlab env                      # hardware / software / git snapshot
+uv run llmlab models list              # registry, cache state, weight estimates
+uv run llmlab models check qwen3-4b --quantization nf4 --context 4096
+uv run llmlab perf run --config configs/experiments/perf_validation.yaml
+uv run llmlab summarize results/runs/<run_id>
+uv run llmlab history verify           # historical evidence integrity
+```
 
 ## Research Areas
 
@@ -124,6 +149,8 @@ Both models were evaluated using greedy decoding, NF4 quantization and determini
 
 Strict accuracy measures both correctness and answer-format compliance. Correct answers accompanied by unexpected explanations may be rejected by the scoring engine.
 
+> **Interpretation note (added in the audit).** Five of the six Qwen 1.5B AI/ML "failures" are the correct option letter followed by the option text, for example `C. Quantization`. A post-hoc lenient multiple-choice extraction gives Qwen 1.5B 90% on AI/ML and 80% overall. Qwen 0.5B is unchanged at 46%. The AI/ML contrast in this table therefore reflects formatting behaviour more than knowledge. The strict scores above remain the reported results. See [docs/repository_audit.md](docs/repository_audit.md) (finding A6).
+
 ![Accuracy versus memory](reports/figures/08_accuracy_vs_memory.png)
 
 ## Repository Structure
@@ -131,7 +158,11 @@ Strict accuracy measures both correctness and answer-format compliance. Correct 
 ```text
 llm-engineering-lab/
 ├── .github/workflows/
+├── configs/
+│   ├── models.yaml              # pinned, Hub-verified model registry
+│   └── experiments/             # YAML experiment definitions
 ├── src/
+│   ├── llmlab/                  # research framework (registry, loader, telemetry, stats, tracking, CLI)
 │   ├── inference.py
 │   ├── model_inspector.py
 │   ├── benchmark.py
@@ -146,6 +177,8 @@ llm-engineering-lab/
 │   └── run_evaluation.py
 ├── datasets/
 ├── results/
+│   ├── runs/                    # append-only framework runs (manifest, trials.jsonl, telemetry)
+│   └── HISTORICAL_CHECKSUMS.sha256
 ├── reports/
 │   ├── generate_figures.py
 │   └── figures/
@@ -250,6 +283,16 @@ The test suite validates dataset integrity, answer normalization, numerical scor
 - [Context scaling analysis](docs/context_scaling_analysis.md)
 - [Quantization analysis](docs/quantization_analysis.md)
 - [Model comparison analysis](docs/model_comparison_analysis.md)
+- [Quality evaluation analysis](docs/quality_evaluation_analysis.md)
+
+Research platform documentation:
+
+- [Repository audit](docs/repository_audit.md)
+- [Research roadmap](docs/research_roadmap.md)
+- [Experimental protocol](docs/experimental_protocol.md)
+- [Research questions and hypotheses](docs/research_questions.md)
+- [Hardware constraints](docs/hardware_constraints.md)
+- [Implementation status](docs/implementation_status.md)
 
 ## Limitations
 
@@ -258,6 +301,8 @@ The test suite validates dataset integrity, answer normalization, numerical scor
 - The quality evaluation dataset contains only 50 custom questions.
 - Strict scoring may reject semantically correct answers.
 - Validation questions overlap with the full evaluation dataset.
+- `results/randomized_fp16.csv` is byte-identical to the profiled session file, so the original randomized run was overwritten (audit finding A1). Figure 1 therefore compares the sequential baseline with the profiled session.
+- Historical runs did not record AC power state, Windows power mode or model revisions.
 - Python output prediction does not establish general code-generation capability.
 - Results are workload-specific and should not be generalized to all hardware or language models.
 
