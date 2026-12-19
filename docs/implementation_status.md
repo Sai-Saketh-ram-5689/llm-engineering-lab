@@ -14,8 +14,8 @@ Last updated: 2026-12-19.
 |---|---|---|---|---|
 | 0 Audit | n/a | n/a | yes | `docs/repository_audit.md` |
 | 1 Multi-model framework | core | yes | partial | Only GPU paths executed. See below |
-| 2 Inference performance | core | yes | validation + 2 exploratory | Batch scaling and context capacity (sdpa/eager) executed |
-| 3 Reasoning benchmarks | legacy custom set only | legacy | legacy | Standard adapters not started |
+| 2 Inference performance | core + guards + preflight + confirmatory analyses (2B/2C/2E) | yes | validation, 2 exploratory runs, 2D diagnostic | 2B, 2C and 2E pre-registered, **not executed** (waiting for AC power) |
+| 3 Reasoning benchmarks | registry, adapters, extraction, IFEval subset, metrics | unit (synthetic) | **no** | No datasets downloaded; IFEval subset not validated against the reference |
 | 4 Factuality | no | no | no | |
 | 5 Quantization research | legacy (0.5B, 1.5B) + framework support | yes | legacy | No accuracy-side Pareto yet |
 | 6 Long context | legacy scaling + capacity mode | yes | legacy | Needle/LITM not started |
@@ -29,7 +29,7 @@ Last updated: 2026-12-19.
 | 14 Statistics | core (describe, CIs, bootstrap, McNemar, permutation, Holm) | yes | used in audit | Power analysis helpers pending |
 | 15 Tracking | core (manifest, JSONL, telemetry, resume, checksums) | yes | yes | SQLite/Parquet index not needed yet |
 | 16 Dashboard | no | no | no | |
-| 17 Docs/paper | Phase 0 docs | n/a | n/a | No conclusions written |
+| 17 Docs/paper | protocols, findings, threats, reproduction guide | n/a | n/a | No confirmatory conclusions yet |
 
 ## Phase 1 detail
 
@@ -72,12 +72,20 @@ Last updated: 2026-12-19.
 | Randomised group and trial order (seeded) | yes | unit | yes |
 | Gated p50/p90/p95, SD, t-CI, bootstrap CI | yes | unit | yes |
 | Batch-size variable | yes | GPU-IT | yes (exploratory, 1–32) |
-| KV-cache on/off variable | yes | no | **no** |
+| KV-cache on/off variable, blocked (paired) ordering | yes | unit | **no** (2E pre-registered) |
 | Sampling configuration variable | yes | no | **no** |
 | Attention implementation variable (sdpa/eager) | yes | no | yes (capacity run) |
 | Maximum successful context (capacity mode, two definitions) | yes | unit | yes (context). Batch capacity not yet |
 | Automatic result validation | yes | unit | yes |
 | Graceful interruption (status `interrupted`, resumable) | yes | no | **no** |
+| Environment preflight per session and group; manual fields | yes | unit + GPU-IT | yes (GPU-IT, `llmlab preflight`) |
+| Direct spill (Windows PDH shared usage) per trial | yes | unit + GPU-IT | yes (validated with a 4 GiB allocation; GPU-IT) |
+| AC-power requirement, thermal cool-down, trial timeout, memory-preflight skip, low-RAM stop | yes | unit (statuses) | **no** (not yet exercised under failure) |
+| Warm-up of every condition | yes | no | **no** |
+| SDPA backend selection (`sdpa_backend`) | yes | unit (labels, validation) | yes (2D diagnostic, routing verified) |
+| Attention diagnostics (call spy, backend dispatch, kernels, memory theory) | yes | unit (classifier, theory) | **yes** (2D) |
+| Decode profiling (bandwidth, launch cost, kernel time, streamer, cuDNN decode) | yes | compiled only | **no** |
+| Confirmatory analyses 2B / 2C / 2E | yes | unit (synthetic data) | **no** |
 
 ## Known limitations of the current implementation
 

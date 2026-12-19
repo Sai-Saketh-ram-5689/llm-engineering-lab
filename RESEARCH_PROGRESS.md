@@ -1,6 +1,6 @@
 # Research Progress
 
-Tracker for the LLM Engineering Lab research platform. Every result listed here points to raw files. *Exploratory* results are hypothesis-generating only. Nothing below is a confirmatory finding yet.
+Tracker for the LLM Engineering Lab research platform. Every result listed here points to raw files. *Exploratory* results are hypothesis-generating only. Nothing below is a confirmatory finding yet. Consolidated findings: [docs/research_findings.md](docs/research_findings.md). Threats: [docs/threats_to_validity.md](docs/threats_to_validity.md). How to rerun: [docs/reproduction_guide.md](docs/reproduction_guide.md).
 
 Last updated: 2026-12-19
 
@@ -17,27 +17,40 @@ Last updated: 2026-12-19
 | 2026-12-19 | Phase 2 validation run, 12/12 trials, validation passed | `results/runs/20261219T071738Z_perf_validation_1d0a3a/` |
 | 2026-12-19 | Exploratory batch-scaling run, 18/18 trials | `results/runs/20261219T071927Z_explore_batch_scaling_qwen25_05b_926302/` |
 | 2026-12-19 | Exploratory context-capacity run, SDPA vs eager (see below) | `results/runs/20261219T072622Z_capacity_context_qwen25_05b_436485/` |
+| 2026-12-19 | Work committed locally in logical commits (not pushed) | `git log` |
+| 2026-12-19 | Automatic environment preflight per session and per load group (power plan and mode, AC, driver, CUDA, clocks, temperature, power limits, PCIe, RAM, CPU, SDPA flags) with explicit `unavailable` reasons and manual fields | `src/llmlab/preflight.py`, [docs/environment_capture.md](docs/environment_capture.md) |
+| 2026-12-19 | Direct sysmem-spill measurement via Windows PDH counters, sampled in telemetry and recorded per trial | `src/llmlab/winpdh.py` |
+| 2026-12-19 | Runner guards: AC power, thermal cool-down, trial timeout, memory-preflight skip, low-RAM stop, blocked (paired) ordering, warm-ups for every condition | `src/llmlab/experiments/perf.py` |
+| 2026-12-19 | **Phase 2B pre-registered** (protocol, configs and analysis code committed before data) | [docs/protocols/phase2b_batch_scaling.md](docs/protocols/phase2b_batch_scaling.md) |
+| 2026-12-19 | **Phase 2C pre-registered** (criteria and prediction H-C1), plus a fallback-disabled protocol (not executed) | [docs/protocols/phase2c_oversubscription.md](docs/protocols/phase2c_oversubscription.md) |
+| 2026-12-19 | **Phase 2D diagnostic run**: SDPA memory mechanism identified (see F4) | [docs/phase2d_attention_memory.md](docs/phase2d_attention_memory.md) |
+| 2026-12-19 | **Phase 2E pre-registered** (paired KV cache) | [docs/protocols/phase2e_kv_cache.md](docs/protocols/phase2e_kv_cache.md) |
+| 2026-12-19 | Phase 3 evaluation infrastructure (registry with verified revisions and licenses, adapters, strict and normalized extraction, IFEval subset); synthetic tests only, no datasets downloaded | [docs/evaluation_protocol.md](docs/evaluation_protocol.md) |
+| 2026-12-19 | Model download plan (8 models; Hub-verified sizes and licenses) awaiting approval | [docs/model_download_plan.md](docs/model_download_plan.md) |
+| 2026-12-19 | Test suite: 155 tests passing (CPU), 1 opt-in GPU end-to-end test passing | `tests/` |
 
 ## Pending tasks (next in dependency order)
 
-1. Pre-register H2.1 (batch scaling) and run the confirmatory version.
-2. Run `configs/experiments/perf_baseline_qwen25.yaml` (~1–2 h). This is the first Qwen2.5-1.5B FP16/BF16 attempt.
-3. Execute the CPU-only and offload loader paths. Run a framework INT8/NF4-DQ check.
-4. Decide on the Windows sysmem-fallback policy for capacity experiments (see Blockers).
-5. Phase 3: add the HF `datasets` library, verify dataset licenses/protocols, build adapters (GSM8K, ARC, MMLU first).
+1. **On AC power:** Phase 2B sessions s1 → s2 → s3, then the 2B profiling script, then the confirmatory analysis.
+2. Phase 2C run and capacity analysis (H-C1).
+3. Phase 2E runs (0.5B FP16, then 1.5B NF4) and the paired analysis.
+4. Phase 2D follow-ups: repeat the timings on AC; test the padded-batch prediction; isolate the ~300 MiB math-path residual.
+5. Model downloads (batch 1 of the plan) after approval, then Phase 3 validation runs (20 items per dataset).
 6. Resolve OQ-1 (1.5B INT8 non-parameter allocation).
 
 ## Active experiments
 
-None running.
+None running. GPU experiments were paused at 13:45 local time on 2026-12-19 because the laptop was on battery (38% → 28%). Pre-registered protocols require AC power.
 
 ## Blockers and decisions needed
 
 | Item | Needed from the user |
 |---|---|
-| Windows **CUDA sysmem fallback** lets allocations exceed 4 GiB by spilling to system RAM (≈ 40× slower) instead of OOM | Decide whether capacity experiments should run with "Prefer No Sysmem Fallback" (NVIDIA Control Panel → Manage 3D settings → CUDA – Sysmem Fallback Policy, set for `python.exe`). Both regimes are now detected and reported separately. |
-| Model downloads beyond the cached Qwen2.5 pair | Approval per model (sizes from `llmlab models download KEY`) |
-| Gated models (Llama 3.2, Gemma 3) | License acceptance on the Hub + a local HF token (never committed) |
+| **Laptop on battery** | Connect AC power so the pre-registered GPU runs can start. On battery the GPU power limit drops to 30 W, and the runner refuses to start. |
+| Sysmem fallback | **Decided 2026-12-19:** keep it enabled. A fallback-disabled protocol is prepared and needs your explicit approval plus a manual NVIDIA Control Panel change. |
+| Model downloads beyond the cached Qwen2.5 pair | Approve the batches in [docs/model_download_plan.md](docs/model_download_plan.md) |
+| Gated models (Llama 3.2, Gemma 3) | Licence acceptance on the Hub and a local HF token (never committed) |
+| Dataset downloads (Phase 3) | Approval; sizes to be shown first |
 | Code-execution sandbox (Phase 9) | Approval to use Docker Desktop or WSL2 |
 | Human verification of Telugu/Hindi items (Phase 10) | A fluent reviewer |
 
@@ -101,11 +114,12 @@ Observations (exploratory):
 | ID | Hypothesis | Status |
 |---|---|---|
 | H1.1 | Analytical weight-memory model within ±2% | Exploratory support |
-| H2.1 | Batch-1 decode is host-bound (TPOT invariant to batch) | Exploratory support |
+| H2.1 → H-B1..B4 | Batch scaling: throughput ×>16, TPOT ×<1.25, energy ×<0.25 at B = 32 vs 1; kernel time < 50% of the step | **Pre-registered**, not run |
 | H2.2 | TPOT is sensitive to CPU power state | Open |
-| H2.3 | Long-context memory dominated by attention materialisation | Exploratory support (mechanism evidence from OOM sizes) |
-| H2.5 | Windows sysmem fallback replaces OOM with a > 10× slowdown | Observed (platform property) |
-| H2.4 | KV-cache effect < 10% for short prompts | Open |
+| H2.3 | Long-context memory dominated by attention materialisation | **Mechanism diagnosed** (2D): FP32 math SDPA fallback |
+| H-C1 | cuDNN SDPA keeps 8,192 tokens within VRAM; default SDPA spills by ≤ 6,144 | **Pre-registered**, not run |
+| H2.5 | Windows sysmem fallback replaces OOM with a > 10× slowdown | Observed; now measured directly per trial |
+| H2.4 → H-E1/H-E2 | KV-cache effect by prompt and generation length | **Pre-registered**, not run |
 | H3.1 | NF4 loss < gain from 3× parameters | Open |
 | H4.1 | Strict scoring penalises larger models more | Exploratory support (post hoc) |
 
@@ -114,8 +128,9 @@ Observations (exploratory):
 * About 3.3 GiB of VRAM is usable, and RAM is often down to about 2 GiB free (other applications). Disk free is 16.8–19 GiB and fluctuates.
 * No Triton (no `torch.compile`), no FlashAttention-2, no FP8, no native vLLM.
 * The Windows driver spills CUDA memory to system RAM instead of raising OOM (sysmem fallback). Capacity results must say which regime they are in.
-* The laptop's power and thermal state is a confounder. AC state is captured automatically. Windows power mode must be logged manually (current runs: **not recorded**).
+* The laptop's power and thermal state is a confounder. AC state, the power plan and the Windows power-mode GUID are now captured automatically (runs before 2026-12-19 13:00 recorded only AC). On battery, NVML reports an enforced power limit of 30 W (default 60 W).
+* The PyTorch Windows wheel has no FlashAttention. Default SDPA for GQA models falls back to FP32 math (Phase 2D).
 
 ## Next steps
 
-The highest-value next experiment needs no downloads: a **pre-registered confirmatory test of H2.1** extended to Qwen2.5-1.5B NF4, with 20 repetitions and 3 independent load sessions. It turns the clearest exploratory signal into a defensible result, and it decides whether later latency comparisons must control for CPU state (H2.2).
+Connect AC power and run the pre-registered Phase 2B sessions. Then run the 2B profiling, 2C and 2E. Estimated GPU time is about 1.5 h for 2B, about 1 h for 2C and 1–2.5 h for 2E, run one after another.
