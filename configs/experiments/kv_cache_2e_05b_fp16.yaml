@@ -1,0 +1,33 @@
+# PRE-REGISTERED. Phase 2E KV-cache reassessment (paired design).
+# Protocol: docs/protocols/phase2e_kv_cache.md  Analysis: src/llmlab/confirmatory/kv_cache.py
+experiment: inference_performance
+name: kv_cache_2e_05b_fp16
+seed: 2026121931
+models: [qwen2.5-0.5b-instruct]
+load_configs:
+  - {precision: fp16, quantization: none, device: gpu, attn_implementation: sdpa}
+workload:
+  input_tokens: [32, 512]
+  output_tokens: [32, 128]
+  batch_sizes: [1, 4]
+  use_cache: [true, false]
+  decoding: {do_sample: false}
+  force_output_length: true
+protocol:
+  repetitions: 10
+  block_on: [use_cache]      # each cache-on/off pair runs back-to-back, random order within pair
+  warmup_runs: 2
+  warmup_all_conditions: true
+  cold_start_probe: true
+  require_ac_power: true
+  max_gpu_temp_c: 80
+  cooldown_target_c: 70
+  max_cooldown_s: 300
+  trial_timeout_s: 300
+  memory_preflight: skip_exceeding
+  max_consecutive_errors: 3
+telemetry:
+  enabled: true
+  interval_ms: 100
+manual_environment:
+  nvidia_sysmem_fallback_policy: "driver default (fallback enabled); user decision 2026-12-19"
