@@ -60,6 +60,7 @@ DEFAULT_PROTOCOL: dict[str, Any] = {
     "trial_timeout_s": None,
     "memory_preflight": "off",  # or "skip_exceeding"
     "spill_threshold_mib": 64,  # direct spill: shared-usage increase above this
+    "min_available_ram_mib": None,  # stop the group (recorded) below this system RAM
 }
 
 SPILL_DIRECT = "direct_windows_counter"
@@ -183,6 +184,20 @@ def ac_power() -> bool | None:
     except Exception:  # noqa: BLE001
         return None
     return None if battery is None else bool(battery.power_plugged)
+
+
+def _low_ram(protocol: dict[str, Any]) -> float | None:
+    """Available system RAM in MiB when below the protocol floor, else None."""
+    floor = protocol.get("min_available_ram_mib")
+    if not floor:
+        return None
+    try:
+        import psutil
+
+        available = psutil.virtual_memory().available / MIB
+    except Exception:  # noqa: BLE001
+        return None
+    return available if available < floor else None
 
 
 def _cooldown(sampler: TelemetrySampler | None, protocol: dict[str, Any]) -> dict[str, Any]:
@@ -496,6 +511,17 @@ def run(
 
             consecutive_errors = 0
             for trial in remaining:
+                low_ram = _low_ram(protocol)
+                if low_ram is not None:
+                    store.append_trial({
+                        **_base_record("measured", group, spec),
+                        "trial_key": trial.trial_key, "condition": trial.condition,
+                        "repetition": trial.repetition, "status": "skipped_low_ram",
+                        "available_ram_mib": low_ram,
+                    })
+                    counts["skipped_low_ram"] = counts.get("skipped_low_ram", 0) + 1
+                    store.log("warning", "stopping group: system RAM below floor", available_mib=low_ram)
+                    break
                 if protocol["require_ac_power"] and ac_power() is False:
                     store.log("error", "AC power lost; stopping session", trial=trial.trial_key)
                     raise PreflightAbort("AC power lost during session")
