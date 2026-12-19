@@ -1,0 +1,91 @@
+# Benchmark dataset registry. Metadata verified from the Hugging Face Hub API
+# (dataset_info, card metadata only, no data downloaded) on 2026-12-19.
+# kind: benchmark = established external benchmark; generated = created in this lab.
+# Generated datasets must never be mixed into benchmark scores.
+datasets:
+  gsm8k:
+    kind: benchmark
+    repo_id: openai/gsm8k
+    revision: 740312add88f781978c0658806c59bc2815b9866
+    config: main
+    eval_split: test
+    split_sizes: {train: 7473, test: 1319}
+    license: mit
+    gated: false
+    paper: arXiv:2110.14168
+    task_type: numeric
+    protocol: zero-shot chat; the model is asked to reason and end with 'The answer is <number>'; strict = that format; normalized = last number
+  arc_easy:
+    kind: benchmark
+    repo_id: allenai/ai2_arc
+    revision: 210d026faf9955653af8916fad021475a3f00453
+    config: ARC-Easy
+    eval_split: test
+    split_sizes: {train: 2251, validation: 570, test: 2376}
+    license: cc-by-sa-4.0
+    gated: false
+    paper: arXiv:1803.05457
+    task_type: multiple_choice
+    protocol: zero-shot chat; choices relabelled A-E in dataset order (original labels kept); answer with the letter only
+  arc_challenge:
+    kind: benchmark
+    repo_id: allenai/ai2_arc
+    revision: 210d026faf9955653af8916fad021475a3f00453
+    config: ARC-Challenge
+    eval_split: test
+    split_sizes: {train: 1119, validation: 299, test: 1172}
+    license: cc-by-sa-4.0
+    gated: false
+    paper: arXiv:1803.05457
+    task_type: multiple_choice
+    protocol: same as arc_easy
+  boolq:
+    kind: benchmark
+    repo_id: google/boolq
+    revision: 35b264d03638db9f4ce671b711558bf7ff0f80d5
+    config: default
+    eval_split: validation   # the test split is not public
+    split_sizes: {train: 9427, validation: 3270}
+    license: cc-by-sa-3.0
+    gated: false
+    paper: arXiv:1905.10044
+    task_type: yes_no
+    protocol: zero-shot chat with passage and question; answer yes or no only
+  hellaswag:
+    kind: benchmark
+    repo_id: Rowan/hellaswag
+    revision: 218ec52e09a7e7462a5400043bb9a69a41d06b76
+    config: default
+    eval_split: validation   # test labels are not public
+    split_sizes: {train: 39905, validation: 10042, test: 10003}
+    license: null
+    license_note: not stated in the Hub card metadata; verify upstream terms before any redistribution
+    gated: false
+    paper: arXiv:1905.07830
+    task_type: multiple_choice
+    protocol: generative zero-shot chat, 4 endings labelled A-D (differs from the usual log-likelihood scoring; not comparable to leaderboard numbers)
+  mmlu:
+    kind: benchmark
+    repo_id: cais/mmlu
+    revision: c30699e8356da336a370243923dbaf21066bb9fe
+    config: all
+    eval_split: test
+    split_sizes: {dev: 285, validation: 1531, test: 14042}
+    license: mit
+    gated: false
+    paper: arXiv:2009.03300
+    task_type: multiple_choice
+    protocol: zero-shot chat, 4 choices A-D, answer with the letter only (5-shot dev prompting is a separate protocol)
+  ifeval:
+    kind: benchmark
+    repo_id: google/IFEval
+    revision: 966cd89545d6b6acfd7638bc708b98261ca58e84
+    config: default
+    eval_split: train      # IFEval ships a single split
+    split_sizes: null
+    split_sizes_note: not in the Hub card metadata; count after download and record here
+    license: apache-2.0
+    gated: false
+    paper: arXiv:2311.07911
+    task_type: instruction_following
+    protocol: single turn, the prompt as given; partial checker subset (llmlab.evals.ifeval), so prompts with unsupported instructions are reported as unscorable
