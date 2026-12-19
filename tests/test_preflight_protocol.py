@@ -61,6 +61,26 @@ class TestBlockedOrdering(unittest.TestCase):
         self.assertEqual(a, b)
 
 
+class TestExcludeGroups(unittest.TestCase):
+    def test_confirmatory_session_configs(self):
+        import yaml
+
+        from llmlab.confirmatory.batch_scaling import BATCH_SIZES, CONFIGS, REPS_PER_SESSION
+
+        orders = []
+        for s in (1, 2, 3):
+            path = ROOT / "configs" / "experiments" / f"confirm_batch_scaling_s{s}.yaml"
+            config = yaml.safe_load(path.read_text(encoding="utf-8"))
+            plan = build_plan(config)
+            self.assertEqual({(g.model_key, g.load_config.label) for g in plan}, set(CONFIGS))
+            for g in plan:
+                self.assertEqual(len(g.trials), len(BATCH_SIZES) * REPS_PER_SESSION)
+            orders.append([t.trial_key for g in plan for t in g.trials])
+        # Same trials in every session, different order.
+        self.assertEqual(set(orders[0]), set(orders[1]))
+        self.assertNotEqual(orders[0], orders[1])
+
+
 class TestSpill(unittest.TestCase):
     protocol = {**DEFAULT_PROTOCOL, "spill_threshold_mib": 64}
 

@@ -46,6 +46,7 @@ log = logging.getLogger("llmlab.perf")
 DEFAULT_PROTOCOL: dict[str, Any] = {
     "repetitions": 3,
     "warmup_runs": 2,
+    "warmup_all_conditions": False,
     "cold_start_probe": True,
     "randomize_trial_order": True,
     "randomize_group_order": True,
@@ -137,11 +138,14 @@ def build_plan(config: dict[str, Any]) -> list[Group]:
     protocol = protocol_of(config)
     seed = int(config.get("seed", 0))
     grid = _workload_grid(config["workload"])
+    excluded = {(e["model"], e["load_config"]) for e in config.get("exclude_groups", [])}
     groups: list[Group] = []
     for model_key in config["models"]:
         for raw_cfg in config["load_configs"]:
             cfg = LoadConfig(**raw_cfg)
             cfg.validate()
+            if (model_key, cfg.label) in excluded:
+                continue
             group_key = stable_hash({"model": model_key, "load": raw_cfg})
             group = Group(group_key=group_key, model_key=model_key, load_config=cfg)
             for condition in grid:
@@ -479,6 +483,16 @@ def run(
                 _run_one(store, group, spec, loaded, sampler, reference, "cold_probe", seed, counts, protocol)
             for i in range(int(protocol["warmup_runs"])):
                 _run_one(store, group, spec, loaded, sampler, reference, "warmup", seed + i, counts, protocol)
+            if protocol["warmup_all_conditions"]:
+                # One unmeasured run per distinct condition, so allocator growth
+                # and kernel selection for large shapes happen before measuring.
+                distinct: dict[str, Trial] = {}
+                for t in remaining:
+                    distinct.setdefault(stable_hash(t.condition), t)
+                order = list(distinct.values())
+                random.Random(f"{seed}:warm:{group.group_key}").shuffle(order)
+                for t in order:
+                    _run_one(store, group, spec, loaded, sampler, t, "warmup", seed, counts, protocol)
 
             consecutive_errors = 0
             for trial in remaining:
