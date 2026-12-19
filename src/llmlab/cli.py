@@ -126,29 +126,60 @@ def cmd_models_download(args: argparse.Namespace) -> int:
 
     from llmlab.registry import get_model
 
+    from datetime import datetime, timezone
+
+    from huggingface_hub import try_to_load_from_cache
+    from huggingface_hub.constants import HF_HUB_CACHE
+
     spec = get_model(args.key)
-    info = HfApi().model_info(
-        spec.repo_id, revision=spec.revision, files_metadata=True, token=None if spec.gated else False
-    )
-    files = [
-        s for s in info.siblings if any(fnmatch(s.rfilename, p) for p in DOWNLOAD_PATTERNS)
-    ]
+    if spec.gated:
+        print(f"Refusing: {spec.repo_id} is gated; gated models are not downloaded in this lab.")
+        return 3
+    info = HfApi().model_info(spec.repo_id, revision=spec.revision, files_metadata=True, token=False)
+    files = [s for s in info.siblings if any(fnmatch(s.rfilename, p) for p in DOWNLOAD_PATTERNS)]
     size = sum((s.size or 0) for s in files)
-    free = shutil.disk_usage(Path.home()).free
-    print(f"{spec.repo_id}@{spec.revision[:10]}: {len(files)} files, {size / 2**30:.2f} GiB")
-    print(f"Free disk: {free / 2**30:.2f} GiB (after download: {(free - size) / 2**30:.2f} GiB)")
-    if free - size < args.min_free_gib * 2**30:
+    remaining_files = [s for s in files
+                       if not isinstance(try_to_load_from_cache(spec.repo_id, s.rfilename, revision=spec.revision), str)]
+    remaining = sum((s.size or 0) for s in remaining_files)
+    # huggingface_hub writes each blob as <sha>.incomplete and renames it in place, so the steady-state
+    # overhead is ~0. Budget the largest remaining file as transient overhead to stay conservative.
+    overhead = max(((s.size or 0) for s in remaining_files), default=0)
+    cache = Path(HF_HUB_CACHE)
+    cache.mkdir(parents=True, exist_ok=True)
+    free = shutil.disk_usage(cache).free
+    lowest = free - remaining - overhead
+    after = free - remaining
+    plan = {"key": spec.key, "repo_id": spec.repo_id, "revision": spec.revision, "n_files": len(files),
+            "total_gib": size / 2**30, "remaining_gib": remaining / 2**30, "temp_overhead_gib": overhead / 2**30,
+            "free_now_gib": free / 2**30, "free_lowest_during_gib": lowest / 2**30,
+            "free_after_gib": after / 2**30, "min_free_gib": args.min_free_gib, "cache": str(cache)}
+    print(f"{spec.repo_id}@{spec.revision[:10]}: {len(files)} files, {size / 2**30:.3f} GiB "
+          f"({remaining / 2**30:.3f} GiB not yet cached)")
+    print(f"Free disk on the cache drive: {free / 2**30:.2f} GiB; lowest during download "
+          f"{lowest / 2**30:.2f} GiB (incl. {overhead / 2**30:.3f} GiB temporary); after {after / 2**30:.2f} GiB")
+    log = paths.RESULTS_DIR / "models" / "download_log.jsonl"
+    log.parent.mkdir(parents=True, exist_ok=True)
+
+    def record(event: str, **extra: object) -> None:
+        with log.open("a", encoding="utf-8") as fh:
+            fh.write(json.dumps({"t": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                                 "event": event, **plan, **extra}) + "\n")
+
+    if lowest < args.min_free_gib * 2**30:
         print(f"Refusing: would leave less than {args.min_free_gib} GiB free.")
+        record("refused_disk")
         return 3
     if not args.yes:
         print("Dry run. Re-run with --yes to download.")
         return 0
+    record("download_start")
     path = snapshot_download(
         spec.repo_id,
         revision=spec.revision,
         allow_patterns=DOWNLOAD_PATTERNS,
-        token=None if spec.gated else False,
+        token=False,
     )
+    record("download_end", path=path, free_end_gib=shutil.disk_usage(cache).free / 2**30)
     print(f"Downloaded to {path}")
     return 0
 
