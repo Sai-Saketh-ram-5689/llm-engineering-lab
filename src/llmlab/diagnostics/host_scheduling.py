@@ -588,7 +588,10 @@ def main(argv: list[str] | None = None) -> int:
                 ap.error("run 'calibrate' first (the monitor run is analysed together with its calibration)")
             out = cands[-1]
         out = out or OUT_ROOT / stamp
-        result = calibrate(out) if args.cmd == "calibrate" else monitor(out)
+        from llmlab.benchlock import benchmark_lock
+
+        with benchmark_lock(f"host_scheduling {args.cmd}"):
+            result = calibrate(out) if args.cmd == "calibrate" else monitor(out)
         print(json.dumps(result["evaluation"], indent=2) if args.cmd == "calibrate" else str(result))
         return 0
     if args.cmd == "analyse":

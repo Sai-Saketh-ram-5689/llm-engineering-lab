@@ -26,8 +26,11 @@ SECONDARY = ("ttft_ms", "tpot_ms", "peak_allocated_mib", "peak_additional_mib", 
 
 
 def load_measured(run_dirs: list[Path]) -> list[dict[str, Any]]:
+    from llmlab.quarantine import assert_usable
+
     out = []
     for run_dir in run_dirs:
+        assert_usable(run_dir, "confirmatory analysis")
         with (run_dir / "trials.jsonl").open(encoding="utf-8") as handle:
             for line in handle:
                 line = line.strip()

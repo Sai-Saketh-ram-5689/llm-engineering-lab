@@ -94,9 +94,16 @@ def run_dir_for(config_path: str) -> tuple[Path | None, str | None]:
     import yaml
 
     name = yaml.safe_load((ROOT / config_path).read_text(encoding="utf-8"))["name"]
+    from llmlab.quarantine import is_quarantined
+
     found = []
     for manifest in RUNS.glob("*/manifest.json"):
-        if json.loads(manifest.read_text(encoding="utf-8")).get("name") == name:
+        if is_quarantined(manifest.parent):  # contaminated runs are never selected for resumption
+            continue
+        recorded = json.loads(manifest.read_text(encoding="utf-8"))
+        # The run name is stored under config.name (see 2B deviation D1); older code read only the top level,
+        # so no existing run was ever found and every launch created a fresh directory (2E incident, 2026-12-21).
+        if (recorded.get("name") or recorded.get("config", {}).get("name")) == name:
             found.append(manifest.parent)
     if not found:
         return None, None
@@ -136,6 +143,20 @@ def gate(phase: str, start_temp: int, idle_gap: float, last_end: float | None, a
 
 
 def main() -> int:
+    from llmlab.benchlock import BenchmarkLockError, acquire
+
+    try:
+        lock = acquire("sequence")
+    except BenchmarkLockError as error:
+        print(f"ERROR: {error}", file=sys.stderr)
+        return 7
+    try:
+        return _main()
+    finally:
+        lock.release()
+
+
+def _main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--only", default="2B,2B-profile,2C,2E")
     parser.add_argument("--ac-wait-min", type=float, default=20)

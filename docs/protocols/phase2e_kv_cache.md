@@ -86,3 +86,4 @@ estimated at 1–2.5 hours.
   and Holm was set per model instead of across 16 cells. Reason: with 6 pairs the minimum
   attainable p (0.031) could never pass Holm, so the design could not have reached a decision. Both
   changes were made before the protocol was committed, and are recorded here for transparency.
+* 2026-12-21, after data collection began (no analysis seen): the first 0.5B FP16 session (`723a5a`, 57 measured trials) stopped when AC power was lost. Two identical processes were then launched by mistake and overlapped on the GPU; those two runs (`e0e8a1`, `64e827`) are quarantined and excluded from analysis. The interrupted run is resumed in place under section 6. Hypotheses, n and analysis are unchanged. Details: `docs/integrity/2026-12-21_phase2e_concurrent_launch.md`.

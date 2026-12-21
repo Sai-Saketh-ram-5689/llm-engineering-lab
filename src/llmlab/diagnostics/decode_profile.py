@@ -207,6 +207,13 @@ def p5_cudnn_decode(loaded, new_tokens: int = 64, pairs: int = 10) -> dict[str, 
 
 
 def main(argv: list[str] | None = None) -> int:
+    from llmlab.benchlock import benchmark_lock
+
+    with benchmark_lock("decode_profile"):
+        return _main(argv)
+
+
+def _main(argv: list[str] | None = None) -> int:
     import torch
 
     from llmlab.env import environment_snapshot

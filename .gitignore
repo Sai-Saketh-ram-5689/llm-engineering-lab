@@ -60,3 +60,7 @@ Thumbs.db
 # Test coverage
 .coverage
 htmlcov/
+
+# Benchmark process lock (runtime state)
+results/.benchlock/
+logs/

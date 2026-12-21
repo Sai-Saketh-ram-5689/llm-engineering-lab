@@ -830,7 +830,10 @@ def main(argv: list[str] | None = None) -> int:
         if _ac_power() is False and not args.allow_battery:
             print("refusing to start: on battery power (protocol section 5)")
             return 6
-        print(collect(args.resume))
+        from llmlab.benchlock import benchmark_lock
+
+        with benchmark_lock("attention_backends collect"):
+            print(collect(args.resume))
         return 0
     records = load_raw(args.run_dir)
     numerics_path = args.run_dir / "numerics" / "numerics_summary.json"

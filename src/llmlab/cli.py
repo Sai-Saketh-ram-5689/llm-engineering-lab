@@ -347,6 +347,18 @@ def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
     _setup_logging(args.verbose)
+    if args.func is cmd_perf_run and not getattr(args, "dry_run", False):
+        from llmlab.benchlock import BenchmarkLockError, acquire
+
+        try:
+            lock = acquire("perf run")
+        except BenchmarkLockError as error:
+            print(f"ERROR: {error}", file=sys.stderr)
+            return 7
+        try:
+            return int(args.func(args) or 0)
+        finally:
+            lock.release()
     return int(args.func(args) or 0)
 
 

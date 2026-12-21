@@ -107,6 +107,11 @@ class RunStore:
     @classmethod
     def open(cls, run_dir: Path, expected_config: dict[str, Any] | None = None) -> "RunStore":
         """Open an existing run for resuming; verifies the config hash."""
+        from llmlab.quarantine import reason
+
+        why = reason(run_dir)
+        if why is not None:
+            raise RunStoreError(f"{Path(run_dir).name} is quarantined and cannot be resumed: {why}")
         store = cls(run_dir)
         if not store.manifest_path.exists():
             raise RunStoreError(f"{run_dir} has no manifest.json")
