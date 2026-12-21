@@ -19,3 +19,18 @@
 {"t": "2026-12-19T10:11:41Z", "event": "step_start", "phase": "2C", "cmd": "uv run llmlab perf run --config configs/experiments/oversub_context_2c.yaml --manual vendor_performance_mode=HP OMEN Command Center running; profile not inspected --manual background_workload=VS Code, Chrome (idle), Claude Code session; no other GPU compute"}
 {"t": "2026-12-19T10:11:54Z", "event": "step_end", "phase": "2C", "target": "configs/experiments/oversub_context_2c.yaml", "exit_code": 6, "minutes": 0.2, "disk_free_gib": 25.19, "ram_available_gib": 2.76, "gpu_temp_c": 48, "ac_power": false}
 {"t": "2026-12-19T10:11:54Z", "event": "sequence_stopped", "phase": "2C", "exit_code": 6}
+{"t": "2026-12-21T16:31:50Z", "event": "sequence_start", "phases": ["2C", "2E"]}
+{"t": "2026-12-21T16:31:52Z", "event": "gate_passed", "phase": "2C", "start_temp_limit_c": 60, "disk_free_gib": 42.25, "ram_available_gib": 2.85, "gpu_temp_c": 49, "ac_power": true}
+{"t": "2026-12-21T16:31:52Z", "event": "step_start", "phase": "2C", "cmd": "uv run llmlab perf run --config configs/experiments/oversub_context_2c.yaml --manual vendor_performance_mode=HP OMEN Command Center running; profile not inspected --manual background_workload=VS Code, Chrome (idle), Claude Code session; no other GPU compute"}
+{"t": "2026-12-21T17:07:54Z", "event": "step_end", "phase": "2C", "target": "configs/experiments/oversub_context_2c.yaml", "exit_code": 0, "minutes": 36.0, "disk_free_gib": 41.38, "ram_available_gib": 7.11, "gpu_temp_c": 56, "ac_power": true}
+{"t": "2026-12-21T17:07:54Z", "event": "idle_gap_wait", "phase": "2E", "seconds": 300}
+{"t": "2026-12-21T17:12:55Z", "event": "gate_passed", "phase": "2E", "start_temp_limit_c": 60, "disk_free_gib": 41.17, "ram_available_gib": 6.54, "gpu_temp_c": 43, "ac_power": true}
+{"t": "2026-12-21T17:12:55Z", "event": "step_start", "phase": "2E", "cmd": "uv run llmlab perf run --config configs/experiments/kv_cache_2e_05b_fp16.yaml --manual vendor_performance_mode=HP OMEN Command Center running; profile not inspected --manual background_workload=VS Code, Chrome (idle), Claude Code session; no other GPU compute"}
+{"t": "2026-12-21T17:24:44Z", "event": "step_end", "phase": "2E", "target": "configs/experiments/kv_cache_2e_05b_fp16.yaml", "exit_code": 6, "minutes": 11.8, "disk_free_gib": 41.14, "ram_available_gib": 6.06, "gpu_temp_c": 66, "ac_power": false}
+{"t": "2026-12-21T17:24:44Z", "event": "sequence_stopped", "phase": "2E", "exit_code": 6}
+{"t": "2026-12-21T17:46:47Z", "event": "sequence_start", "phases": ["2E"]}
+{"t": "2026-12-21T17:46:48Z", "event": "gate_passed", "phase": "2E", "start_temp_limit_c": 60, "disk_free_gib": 41.08, "ram_available_gib": 3.62, "gpu_temp_c": 45, "ac_power": true}
+{"t": "2026-12-21T17:46:48Z", "event": "step_start", "phase": "2E", "cmd": "uv run llmlab perf run --config configs/experiments/kv_cache_2e_05b_fp16.yaml --manual vendor_performance_mode=HP OMEN Command Center running; profile not inspected --manual background_workload=VS Code, Chrome (idle), Claude Code session; no other GPU compute"}
+{"t": "2026-12-21T17:47:25Z", "event": "sequence_start", "phases": ["2E"]}
+{"t": "2026-12-21T17:47:25Z", "event": "gate_passed", "phase": "2E", "start_temp_limit_c": 60, "disk_free_gib": 41.08, "ram_available_gib": 2.66, "gpu_temp_c": 60, "ac_power": true}
+{"t": "2026-12-21T17:47:25Z", "event": "step_start", "phase": "2E", "cmd": "uv run llmlab perf run --config configs/experiments/kv_cache_2e_05b_fp16.yaml --manual vendor_performance_mode=HP OMEN Command Center running; profile not inspected --manual background_workload=VS Code, Chrome (idle), Claude Code session; no other GPU compute"}
