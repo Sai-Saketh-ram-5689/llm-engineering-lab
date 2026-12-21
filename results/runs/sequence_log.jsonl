@@ -1,0 +1,21 @@
+{"t": "2026-12-19T08:43:46Z", "event": "sequence_start", "phases": ["2B", "2B-profile", "2C", "2E"]}
+{"t": "2026-12-19T08:43:48Z", "event": "gate_passed", "phase": "2B", "start_temp_limit_c": 60, "disk_free_gib": 25.36, "ram_available_gib": 2.58, "gpu_temp_c": 47, "ac_power": true}
+{"t": "2026-12-19T08:43:48Z", "event": "step_start", "phase": "2B", "cmd": "uv run llmlab perf run --config configs/experiments/confirm_batch_scaling_s1.yaml --manual vendor_performance_mode=HP OMEN Command Center running; profile not inspected --manual background_workload=VS Code, Chrome (idle), Claude Code session; no other GPU compute"}
+{"t": "2026-12-19T08:56:47Z", "event": "step_end", "phase": "2B", "target": "configs/experiments/confirm_batch_scaling_s1.yaml", "exit_code": 0, "minutes": 13.0, "disk_free_gib": 24.95, "ram_available_gib": 3.32, "gpu_temp_c": 70, "ac_power": true}
+{"t": "2026-12-19T08:56:47Z", "event": "idle_gap_wait", "phase": "2B", "seconds": 600}
+{"t": "2026-12-19T09:06:48Z", "event": "gate_passed", "phase": "2B", "start_temp_limit_c": 60, "disk_free_gib": 25.35, "ram_available_gib": 3.18, "gpu_temp_c": 43, "ac_power": true}
+{"t": "2026-12-19T09:06:48Z", "event": "step_start", "phase": "2B", "cmd": "uv run llmlab perf run --config configs/experiments/confirm_batch_scaling_s2.yaml --manual vendor_performance_mode=HP OMEN Command Center running; profile not inspected --manual background_workload=VS Code, Chrome (idle), Claude Code session; no other GPU compute"}
+{"t": "2026-12-19T09:24:32Z", "event": "step_end", "phase": "2B", "target": "configs/experiments/confirm_batch_scaling_s2.yaml", "exit_code": 0, "minutes": 17.7, "disk_free_gib": 23.62, "ram_available_gib": 3.2, "gpu_temp_c": 60, "ac_power": true}
+{"t": "2026-12-19T09:24:32Z", "event": "idle_gap_wait", "phase": "2B", "seconds": 600}
+{"t": "2026-12-19T09:34:34Z", "event": "gate_passed", "phase": "2B", "start_temp_limit_c": 60, "disk_free_gib": 24.59, "ram_available_gib": 3.43, "gpu_temp_c": 48, "ac_power": true}
+{"t": "2026-12-19T09:34:34Z", "event": "step_start", "phase": "2B", "cmd": "uv run llmlab perf run --config configs/experiments/confirm_batch_scaling_s3.yaml --manual vendor_performance_mode=HP OMEN Command Center running; profile not inspected --manual background_workload=VS Code, Chrome (idle), Claude Code session; no other GPU compute"}
+{"t": "2026-12-19T09:51:06Z", "event": "step_end", "phase": "2B", "target": "configs/experiments/confirm_batch_scaling_s3.yaml", "exit_code": 0, "minutes": 16.5, "disk_free_gib": 24.64, "ram_available_gib": 3.56, "gpu_temp_c": 67, "ac_power": true}
+{"t": "2026-12-19T09:51:06Z", "event": "idle_gap_wait", "phase": "2B-profile", "seconds": 300}
+{"t": "2026-12-19T09:56:08Z", "event": "gate_passed", "phase": "2B-profile", "start_temp_limit_c": 60, "disk_free_gib": 24.93, "ram_available_gib": 2.94, "gpu_temp_c": 41, "ac_power": true}
+{"t": "2026-12-19T09:56:08Z", "event": "step_start", "phase": "2B-profile", "cmd": "uv run python -m llmlab.diagnostics.decode_profile --out C:\\Users\\gvsak\\ai-engineering-portfolio\\llm-engineering-lab\\results\\diagnostics\\phase2b_profile_20261219T095608Z"}
+{"t": "2026-12-19T10:06:40Z", "event": "step_end", "phase": "2B-profile", "target": "phase2b_profile", "exit_code": 0, "minutes": 10.5, "disk_free_gib": 25.13, "ram_available_gib": 4.28, "gpu_temp_c": 49, "ac_power": true}
+{"t": "2026-12-19T10:06:40Z", "event": "idle_gap_wait", "phase": "2C", "seconds": 300}
+{"t": "2026-12-19T10:11:41Z", "event": "gate_passed", "phase": "2C", "start_temp_limit_c": 60, "disk_free_gib": 25.19, "ram_available_gib": 2.58, "gpu_temp_c": 46, "ac_power": true}
+{"t": "2026-12-19T10:11:41Z", "event": "step_start", "phase": "2C", "cmd": "uv run llmlab perf run --config configs/experiments/oversub_context_2c.yaml --manual vendor_performance_mode=HP OMEN Command Center running; profile not inspected --manual background_workload=VS Code, Chrome (idle), Claude Code session; no other GPU compute"}
+{"t": "2026-12-19T10:11:54Z", "event": "step_end", "phase": "2C", "target": "configs/experiments/oversub_context_2c.yaml", "exit_code": 6, "minutes": 0.2, "disk_free_gib": 25.19, "ram_available_gib": 2.76, "gpu_temp_c": 48, "ac_power": false}
+{"t": "2026-12-19T10:11:54Z", "event": "sequence_stopped", "phase": "2C", "exit_code": 6}
