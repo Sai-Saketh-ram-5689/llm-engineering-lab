@@ -75,12 +75,18 @@ def group_capacity(records: list[dict[str, Any]]) -> dict[str, Any]:
             and p["median_tpot_ms"] <= TPOT_FACTOR * base_tpot
         )
 
+    # Registered definition (phase2c §4): L is practical only if it AND every smaller L meet all criteria.
+    # Every length is evaluated (``meets_criteria``); ``practical`` is the prefix rule. Evaluating all lengths
+    # keeps the schema complete: an earlier version stopped at the first failure, so longer lengths had no
+    # ``practical`` field and the report raised KeyError (2026-12-22).
     max_practical = None
+    prefix_ok = True
     for p in per_len:
-        p["practical"] = practical(p)
-        if not p["practical"]:
-            break
-        max_practical = p["L"]
+        p["meets_criteria"] = practical(p)
+        prefix_ok = prefix_ok and p["meets_criteria"]
+        p["practical"] = prefix_ok
+        if prefix_ok:
+            max_practical = p["L"]
     successes = [p["L"] for p in per_len if p["n_success"] > 0]
     direct = [p["L"] for p in per_len if p["direct_spill_any"]]
     inferred = [p["L"] for p in per_len if p["inferred_spill_any"]]

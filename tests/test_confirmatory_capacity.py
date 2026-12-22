@@ -7,7 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from llmlab.confirmatory.capacity import check_prediction, group_capacity  # noqa: E402
+from llmlab.confirmatory.capacity import analyse_run, check_prediction, group_capacity, report_markdown  # noqa: E402
 
 LENGTHS = [256, 512, 1024, 2048, 3072, 4096, 5120, 6144, 8192]
 
@@ -62,6 +62,42 @@ class TestCapacity(unittest.TestCase):
         self.assertTrue(all(p["holds"] for p in result), result)
         result = check_prediction({"m|gpu-fp16-none-sdpa-cudnn": spilled})
         self.assertFalse(any(p["holds"] for p in result))
+
+
+class TestPracticalSchema(unittest.TestCase):
+    """Regression: lengths after the first non-practical length must still carry a computed `practical` field."""
+
+    def _cap_with_failure_at_4096(self):
+        records = [rec(L) for L in LENGTHS[:5] for _ in range(3)]
+        records += [rec(4096, spill=True, ttft=60_000) for _ in range(3)]
+        records += [rec(5120, spill=True, ttft=60_000) for _ in range(3)]
+        records += [rec(6144, status="oom") for _ in range(3)]
+        records += [rec(8192) for _ in range(3)]  # a later length that meets the criteria on its own
+        return group_capacity(records)
+
+    def test_every_length_has_boolean_practical_and_meets_criteria(self):
+        cap = self._cap_with_failure_at_4096()
+        for p in cap["per_length"]:
+            self.assertIsInstance(p["practical"], bool, p["L"])
+            self.assertIsInstance(p["meets_criteria"], bool, p["L"])
+
+    def test_prefix_rule_and_registered_maximum_unchanged(self):
+        cap = self._cap_with_failure_at_4096()
+        by_l = {p["L"]: p for p in cap["per_length"]}
+        self.assertTrue(by_l[3072]["practical"])
+        self.assertFalse(by_l[4096]["practical"])
+        self.assertFalse(by_l[8192]["practical"])  # meets the criteria alone, but a smaller L fails
+        self.assertTrue(by_l[8192]["meets_criteria"])
+        self.assertFalse(by_l[6144]["meets_criteria"])  # OOM, 0/3 successes: not defaulted to anything
+        self.assertEqual(cap["max_practical_context"], 3072)
+
+    def test_report_renders_with_failures_oom_and_incomplete_lengths(self):
+        cap = self._cap_with_failure_at_4096()
+        incomplete = [rec(L) for L in LENGTHS[:3] for _ in range(2)]  # only 2 of 3 repetitions
+        result = {"run": "t", "groups": {"a|b": cap, "c|d": group_capacity(incomplete)}, "H-C1": [], "H-C1_holds": False}
+        text = report_markdown(result)
+        self.assertIn("| a|b | 8192 |", text)
+        self.assertIn("False", text)
 
 
 if __name__ == "__main__":
