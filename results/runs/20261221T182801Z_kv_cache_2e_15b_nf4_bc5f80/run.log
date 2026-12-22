@@ -1,0 +1,1 @@
+{"at": "2026-12-21T18:28:05.978+00:00", "level": "info", "message": "memory estimate", "group": "bf1774782a71b2aa", "estimate": {"weights_mib": 1148.0, "kv_cache_mib": 70.0, "activation_allowance_mib": 256.0, "total_mib": 1474.0, "available_mib": 3305.7000007629395, "verdict": "fits", "notes": ""}}

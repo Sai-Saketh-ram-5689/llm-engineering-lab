@@ -1,0 +1,247 @@
+{
+  "n_sessions": 2,
+  "gap_rule_s": 600.0,
+  "note": "Exploratory and unregistered. The registered analysis is unchanged and reported separately.",
+  "sessions": {
+    "0": {
+      "start": "2026-12-21T22:43:11.126000+05:30",
+      "records": 79,
+      "measured": 57
+    },
+    "1": {
+      "start": "2026-12-21T23:36:49.802000+05:30",
+      "records": 125,
+      "measured": 103
+    }
+  },
+  "pairs": {
+    "complete_pairs": 80,
+    "within_one_session": 79,
+    "split_across_interruption": 1,
+    "split_list": [
+      {
+        "cell": [
+          "qwen2.5-0.5b-instruct",
+          "gpu-fp16-none-sdpa",
+          512,
+          128,
+          1
+        ],
+        "repetition": 7,
+        "cache_on_session": 1,
+        "cache_off_session": 0
+      }
+    ]
+  },
+  "matched_cells": {
+    "n_cells_total": 16,
+    "n_cells_in_both_sessions": 16
+  },
+  "post_vs_pre_within_cell": {
+    "e2e_ms": {
+      "post_over_pre_geomean": 0.8565639258198153,
+      "ci95_bootstrap_over_cells": [
+        0.7959324380034706,
+        0.9200463785336297
+      ],
+      "n_cells": 16
+    },
+    "ttft_ms": {
+      "post_over_pre_geomean": 1.0926451167640034,
+      "ci95_bootstrap_over_cells": [
+        0.9279259007955613,
+        1.3532839021314305
+      ],
+      "n_cells": 16
+    },
+    "tpot_ms": {
+      "post_over_pre_geomean": 0.8449866981556623,
+      "ci95_bootstrap_over_cells": [
+        0.7792876355407732,
+        0.9139522938745739
+      ],
+      "n_cells": 16
+    },
+    "gpu_energy_per_output_token_j": {
+      "post_over_pre_geomean": 1.0120583990120011,
+      "ci95_bootstrap_over_cells": [
+        0.9601240784484509,
+        1.0654526440387362
+      ],
+      "n_cells": 16
+    },
+    "gpu_power_mean_w": {
+      "post_over_pre_geomean": 1.108107881548598,
+      "ci95_bootstrap_over_cells": [
+        1.035885030152427,
+        1.1915971849770153
+      ],
+      "n_cells": 16
+    },
+    "gpu_graphics_clock_mean_mhz": {
+      "post_over_pre_geomean": 1.140224106079871,
+      "ci95_bootstrap_over_cells": [
+        1.0704063328778113,
+        1.221593538100861
+      ],
+      "n_cells": 16
+    }
+  },
+  "descriptive_by_session": {
+    "0": {
+      "e2e_ms": {
+        "median": 8069.279899998946,
+        "iqr": [
+          2732.091699999728,
+          9835.065500001292
+        ]
+      },
+      "ttft_ms": {
+        "median": 80.61220000126923,
+        "iqr": [
+          64.37089999963064,
+          142.5560999996378
+        ]
+      },
+      "tpot_ms": {
+        "median": 68.71434516130736,
+        "iqr": [
+          63.85451968503551,
+          85.53060322581939
+        ]
+      },
+      "gpu_energy_per_output_token_j": {
+        "median": 1.130875,
+        "iqr": [
+          0.7595,
+          2.4775625
+        ]
+      },
+      "gpu_power_mean_w": {
+        "median": 40.00631818181818,
+        "iqr": [
+          22.150308641975307,
+          59.00894805194805
+        ]
+      },
+      "gpu_graphics_clock_mean_mhz": {
+        "median": 1746.9328859060402,
+        "iqr": [
+          1143.066037735849,
+          1803.2048192771085
+        ]
+      },
+      "gpu_temp_mean_c": {
+        "median": 70.21698113207547,
+        "iqr": [
+          67.6842105263158,
+          73.3030303030303
+        ]
+      },
+      "pre_trial_gpu_temp_c": {
+        "median": 70.0,
+        "iqr": [
+          67.0,
+          75.0
+        ]
+      },
+      "n": 57,
+      "throttle_masks": {
+        "0": 1,
+        "1": 20,
+        "36": 1,
+        "4": 12,
+        "5": 23
+      }
+    },
+    "1": {
+      "e2e_ms": {
+        "median": 4211.557900000116,
+        "iqr": [
+          1869.9139000000287,
+          7869.076899998618
+        ]
+      },
+      "ttft_ms": {
+        "median": 81.25049999944167,
+        "iqr": [
+          63.720449998982076,
+          287.89894999954413
+        ]
+      },
+      "tpot_ms": {
+        "median": 56.53182903229355,
+        "iqr": [
+          49.354941935469526,
+          89.7880903225556
+        ]
+      },
+      "gpu_energy_per_output_token_j": {
+        "median": 1.0891875,
+        "iqr": [
+          0.69101171875,
+          3.9144765625
+        ]
+      },
+      "gpu_power_mean_w": {
+        "median": 40.716055555555556,
+        "iqr": [
+          25.20908675464321,
+          60.55049816176471
+        ]
+      },
+      "gpu_graphics_clock_mean_mhz": {
+        "median": 1769.6774193548388,
+        "iqr": [
+          1417.9448484848485,
+          1848.6290322580644
+        ]
+      },
+      "gpu_temp_mean_c": {
+        "median": 73.75,
+        "iqr": [
+          70.26410256410256,
+          75.81458333333333
+        ]
+      },
+      "pre_trial_gpu_temp_c": {
+        "median": 73.0,
+        "iqr": [
+          69.0,
+          75.0
+        ]
+      },
+      "n": 103,
+      "throttle_masks": {
+        "0": 6,
+        "1": 40,
+        "4": 28,
+        "5": 29
+      }
+    }
+  },
+  "cold_restart": {
+    "first_trials_after_restart_vs_same_cell_later": {
+      "n": 6,
+      "ratio": 0.9324600326363739,
+      "ci95": [
+        0.7968219417267255,
+        1.0949549826650196
+      ],
+      "first_k": 6
+    },
+    "cold_probes_(session,e2e_ms,ttft_ms)": [
+      [
+        0,
+        2783.0044999991514,
+        981.1903999998322
+      ],
+      [
+        1,
+        5482.5189000002865,
+        616.8061999997008
+      ]
+    ]
+  },
+  "run": "20261221T171306Z_kv_cache_2e_05b_fp16_723a5a"
+}
