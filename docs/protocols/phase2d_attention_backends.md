@@ -191,3 +191,6 @@ recorded here.
 
 **Deviations.** None so far. Any deviation will be listed here with its date and reason before the
 analysis is run.
+
+**A3 (2026-12-22, after the first full timing collection; analysis not yet run): process supervision.** The first full run (`20261221T191750Z`) wrote all observations and `session_end: complete`, then the process died with a native access violation at exit. Collection is now launched through `llmlab.confirmatory.guarded_collect`, which judges completion from `raw.jsonl`, records exit codes, and resumes a mid-study native crash with `--resume` (at most one resume, only after progress). No condition, order, sample size, hypothesis or analysis rule changed. The run `20261221T191750Z` is accepted as the registered timing collection. See `docs/integrity/2026-12-22_phase2d_exit_crash.md`.
+

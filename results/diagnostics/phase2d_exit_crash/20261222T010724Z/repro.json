@@ -1,0 +1,191 @@
+{
+ "versions": {
+  "python": "3.12.12",
+  "torch": "2.11.0+cu128",
+  "torch_cuda": "12.8",
+  "cudnn": 91900,
+  "device": "NVIDIA GeForce RTX 3050 Laptop GPU"
+ },
+ "results": [
+  {
+   "variant": "capture_without_torch_info",
+   "rep": 0,
+   "exit_code": 3221225477,
+   "hex": "0xc0000005",
+   "seconds": 22.5,
+   "printed_done": false,
+   "stderr_tail": [
+    "C:\\Users\\gvsak\\ai-engineering-portfolio\\llm-engineering-lab\\.venv\\Lib\\site-packages\\torch\\profiler\\profiler.py:224: UserWarning: Warning: Profiler clears events at the end of each cycle.Only events from the current cycle will be reported.To keep events across cycles, set acc_events=True.",
+    "  _warn_once("
+   ]
+  },
+  {
+   "variant": "capture_without_torch_info",
+   "rep": 1,
+   "exit_code": 3221225477,
+   "hex": "0xc0000005",
+   "seconds": 24.9,
+   "printed_done": false,
+   "stderr_tail": [
+    "C:\\Users\\gvsak\\ai-engineering-portfolio\\llm-engineering-lab\\.venv\\Lib\\site-packages\\torch\\profiler\\profiler.py:224: UserWarning: Warning: Profiler clears events at the end of each cycle.Only events from the current cycle will be reported.To keep events across cycles, set acc_events=True.",
+    "  _warn_once("
+   ]
+  },
+  {
+   "variant": "capture_without_torch_info",
+   "rep": 2,
+   "exit_code": 3221225477,
+   "hex": "0xc0000005",
+   "seconds": 31.5,
+   "printed_done": false,
+   "stderr_tail": [
+    "C:\\Users\\gvsak\\ai-engineering-portfolio\\llm-engineering-lab\\.venv\\Lib\\site-packages\\torch\\profiler\\profiler.py:224: UserWarning: Warning: Profiler clears events at the end of each cycle.Only events from the current cycle will be reported.To keep events across cycles, set acc_events=True.",
+    "  _warn_once("
+   ]
+  },
+  {
+   "variant": "capture_without_windows_gpu_memory",
+   "rep": 0,
+   "exit_code": 3221225477,
+   "hex": "0xc0000005",
+   "seconds": 35.8,
+   "printed_done": false,
+   "stderr_tail": [
+    "C:\\Users\\gvsak\\ai-engineering-portfolio\\llm-engineering-lab\\.venv\\Lib\\site-packages\\torch\\profiler\\profiler.py:224: UserWarning: Warning: Profiler clears events at the end of each cycle.Only events from the current cycle will be reported.To keep events across cycles, set acc_events=True.",
+    "  _warn_once("
+   ]
+  },
+  {
+   "variant": "capture_without_windows_gpu_memory",
+   "rep": 1,
+   "exit_code": 3221225477,
+   "hex": "0xc0000005",
+   "seconds": 32.6,
+   "printed_done": false,
+   "stderr_tail": [
+    "C:\\Users\\gvsak\\ai-engineering-portfolio\\llm-engineering-lab\\.venv\\Lib\\site-packages\\torch\\profiler\\profiler.py:224: UserWarning: Warning: Profiler clears events at the end of each cycle.Only events from the current cycle will be reported.To keep events across cycles, set acc_events=True.",
+    "  _warn_once("
+   ]
+  },
+  {
+   "variant": "capture_without_windows_gpu_memory",
+   "rep": 2,
+   "exit_code": 3221225477,
+   "hex": "0xc0000005",
+   "seconds": 25.6,
+   "printed_done": false,
+   "stderr_tail": [
+    "C:\\Users\\gvsak\\ai-engineering-portfolio\\llm-engineering-lab\\.venv\\Lib\\site-packages\\torch\\profiler\\profiler.py:224: UserWarning: Warning: Profiler clears events at the end of each cycle.Only events from the current cycle will be reported.To keep events across cycles, set acc_events=True.",
+    "  _warn_once("
+   ]
+  },
+  {
+   "variant": "capture_without_nvml",
+   "rep": 0,
+   "exit_code": 0,
+   "hex": "0x0",
+   "seconds": 21.7,
+   "printed_done": false,
+   "stderr_tail": [
+    "C:\\Users\\gvsak\\ai-engineering-portfolio\\llm-engineering-lab\\.venv\\Lib\\site-packages\\torch\\profiler\\profiler.py:224: UserWarning: Warning: Profiler clears events at the end of each cycle.Only events from the current cycle will be reported.To keep events across cycles, set acc_events=True.",
+    "  _warn_once("
+   ]
+  },
+  {
+   "variant": "capture_without_nvml",
+   "rep": 1,
+   "exit_code": 0,
+   "hex": "0x0",
+   "seconds": 21.6,
+   "printed_done": false,
+   "stderr_tail": [
+    "C:\\Users\\gvsak\\ai-engineering-portfolio\\llm-engineering-lab\\.venv\\Lib\\site-packages\\torch\\profiler\\profiler.py:224: UserWarning: Warning: Profiler clears events at the end of each cycle.Only events from the current cycle will be reported.To keep events across cycles, set acc_events=True.",
+    "  _warn_once("
+   ]
+  },
+  {
+   "variant": "capture_without_nvml",
+   "rep": 2,
+   "exit_code": 0,
+   "hex": "0x0",
+   "seconds": 21.7,
+   "printed_done": false,
+   "stderr_tail": [
+    "C:\\Users\\gvsak\\ai-engineering-portfolio\\llm-engineering-lab\\.venv\\Lib\\site-packages\\torch\\profiler\\profiler.py:224: UserWarning: Warning: Profiler clears events at the end of each cycle.Only events from the current cycle will be reported.To keep events across cycles, set acc_events=True.",
+    "  _warn_once("
+   ]
+  },
+  {
+   "variant": "capture_without_windows_power",
+   "rep": 0,
+   "exit_code": 3221225477,
+   "hex": "0xc0000005",
+   "seconds": 22.3,
+   "printed_done": false,
+   "stderr_tail": [
+    "C:\\Users\\gvsak\\ai-engineering-portfolio\\llm-engineering-lab\\.venv\\Lib\\site-packages\\torch\\profiler\\profiler.py:224: UserWarning: Warning: Profiler clears events at the end of each cycle.Only events from the current cycle will be reported.To keep events across cycles, set acc_events=True.",
+    "  _warn_once("
+   ]
+  },
+  {
+   "variant": "capture_without_windows_power",
+   "rep": 1,
+   "exit_code": 3221225477,
+   "hex": "0xc0000005",
+   "seconds": 22.2,
+   "printed_done": false,
+   "stderr_tail": [
+    "C:\\Users\\gvsak\\ai-engineering-portfolio\\llm-engineering-lab\\.venv\\Lib\\site-packages\\torch\\profiler\\profiler.py:224: UserWarning: Warning: Profiler clears events at the end of each cycle.Only events from the current cycle will be reported.To keep events across cycles, set acc_events=True.",
+    "  _warn_once("
+   ]
+  },
+  {
+   "variant": "capture_without_windows_power",
+   "rep": 2,
+   "exit_code": 3221225477,
+   "hex": "0xc0000005",
+   "seconds": 21.3,
+   "printed_done": false,
+   "stderr_tail": [
+    "C:\\Users\\gvsak\\ai-engineering-portfolio\\llm-engineering-lab\\.venv\\Lib\\site-packages\\torch\\profiler\\profiler.py:224: UserWarning: Warning: Profiler clears events at the end of each cycle.Only events from the current cycle will be reported.To keep events across cycles, set acc_events=True.",
+    "  _warn_once("
+   ]
+  },
+  {
+   "variant": "capture_without_host",
+   "rep": 0,
+   "exit_code": 3221225477,
+   "hex": "0xc0000005",
+   "seconds": 18.4,
+   "printed_done": false,
+   "stderr_tail": [
+    "C:\\Users\\gvsak\\ai-engineering-portfolio\\llm-engineering-lab\\.venv\\Lib\\site-packages\\torch\\profiler\\profiler.py:224: UserWarning: Warning: Profiler clears events at the end of each cycle.Only events from the current cycle will be reported.To keep events across cycles, set acc_events=True.",
+    "  _warn_once("
+   ]
+  },
+  {
+   "variant": "capture_without_host",
+   "rep": 1,
+   "exit_code": 3221225477,
+   "hex": "0xc0000005",
+   "seconds": 18.3,
+   "printed_done": false,
+   "stderr_tail": [
+    "C:\\Users\\gvsak\\ai-engineering-portfolio\\llm-engineering-lab\\.venv\\Lib\\site-packages\\torch\\profiler\\profiler.py:224: UserWarning: Warning: Profiler clears events at the end of each cycle.Only events from the current cycle will be reported.To keep events across cycles, set acc_events=True.",
+    "  _warn_once("
+   ]
+  },
+  {
+   "variant": "capture_without_host",
+   "rep": 2,
+   "exit_code": 3221225477,
+   "hex": "0xc0000005",
+   "seconds": 18.3,
+   "printed_done": false,
+   "stderr_tail": [
+    "C:\\Users\\gvsak\\ai-engineering-portfolio\\llm-engineering-lab\\.venv\\Lib\\site-packages\\torch\\profiler\\profiler.py:224: UserWarning: Warning: Profiler clears events at the end of each cycle.Only events from the current cycle will be reported.To keep events across cycles, set acc_events=True.",
+    "  _warn_once("
+   ]
+  }
+ ]
+}
