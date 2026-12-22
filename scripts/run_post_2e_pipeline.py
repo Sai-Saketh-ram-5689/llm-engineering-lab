@@ -1,24 +1,26 @@
-"""Detached, resumable pipeline for the work that follows the Phase 2E timing sequence.
+"""Detached, resumable pipeline for the work after the Phase 2E timing sequence (v2, 2026-12-22).
 
-Stages (run in order; a stage already logged as done is skipped on relaunch):
+Stages, in order. Each is verified by its OUTPUTS (see ``llmlab.pipeline_engine``): a verified stage is skipped on relaunch, a stage
+whose process exits 0 but whose outputs are missing is a failure, and every fatal stop writes ``pipeline_stopped``.
 
-  wait_2E    wait until the 2E sequence has ended (benchmark lock free, sequence_log says sequence_end)
-  supp_2E    supplementary session-interruption analysis (exploratory, separate from the registered analysis)
-  an_2C      registered Phase 2C analysis (capacity)
-  an_2E      registered Phase 2E analysis (paired KV cache)
-  collect_2DF  Phase 2D-F attention-backend timing study (GPU; takes the benchmark lock)
-  analyse_2DF  Phase 2D-F analysis
-  cal_2H, mon_2H, an_2H   Phase 2H host-scheduling diagnostic (GPU; the agent must stay idle during mon_2H)
-  dl_*       Batch 1 model downloads, one at a time, free-space floor 10 GiB (no timing is running then)
+  wait_2E        requires completed 2E and 2C runs (otherwise stops: finish them first)
+  supp_2E*       supplementary session-interruption analysis (exploratory; non-fatal)
+  an_2C, an_2E   registered analyses (non-fatal)
+  collect_2DF    2D-F timing study through ``guarded_collect`` (GPU; fatal)       analyse_2DF  (non-fatal)
+  cal_2H, mon_2H, an_2H   Phase 2H diagnostic (GPU; the agent must stay idle during mon_2H)
+  dl_*           Batch 1 downloads, one at a time, 10 GiB free-space floor (no timing runs then)
 
-GPU stages stop the pipeline on failure (observations are never deleted). Analysis stages log failures and continue.
-Progress: results/runs/pipeline_log.jsonl. Usage:  uv run python scripts/run_post_2e_pipeline.py
+Progress: results/runs/pipeline_log.jsonl (append-only). Full output of every stage: logs/pipeline_stages/<launch>_<stage>.log.
+Only one pipeline can run (named lock ``pipeline``); GPU stages take the benchmark lock themselves.
+
+Usage:  uv run python scripts/run_post_2e_pipeline.py [--only collect_2DF,analyse_2DF,...]
+Exit codes: 0 complete or complete with warnings, 9 complete with unresolved failures, 3 stopped, 7 another pipeline is running.
 """
 
 from __future__ import annotations
 
+import argparse
 import json
-import subprocess
 import sys
 import time
 from datetime import datetime, timezone
@@ -26,114 +28,143 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(ROOT / "src"))
 RUNS = ROOT / "results" / "runs"
 LOG = RUNS / "pipeline_log.jsonl"
-SEQ_LOG = RUNS / "sequence_log.jsonl"
+STAGE_LOGS = ROOT / "logs" / "pipeline_stages"
 SUPP_OUT = ROOT / "results" / "confirmatory" / "phase2e_kv_cache" / "supplementary" / "session_interruption"
+D2F = ROOT / "results" / "confirmatory" / "phase2d_backends"
+H2 = ROOT / "results" / "diagnostics" / "phase2h_host_scheduling"
 CFG = "configs/experiments/"
-
-
-def log(event: str, **kw) -> None:
-    rec = {"t": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "event": event, **kw}
-    with LOG.open("a", encoding="utf-8") as h:
-        h.write(json.dumps(rec) + "\n")
-
-
-def done_stages() -> set[str]:
-    if not LOG.exists():
-        return set()
-    return {json.loads(l)["stage"] for l in LOG.read_text(encoding="utf-8").splitlines() if '"stage_done"' in l}
-
-
-def last_seq_event() -> str | None:
-    lines = SEQ_LOG.read_text(encoding="utf-8").splitlines() if SEQ_LOG.exists() else []
-    return json.loads(lines[-1])["event"] if lines else None
+BATCH1 = ("qwen3-0.6b", "smollm2-360m-instruct", "qwen3-1.7b")
 
 
 def py(*args: str) -> list[str]:
     return ["uv", "run", "python", *args]
 
 
-def run(cmd: list[str]) -> tuple[int, str]:
-    p = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
-    return p.returncode, (p.stdout or "") + (p.stderr or "")
+def jload(path: Path):
+    return json.loads(path.read_text(encoding="utf-8"))
 
 
-def main() -> int:
+def exists_json(path: Path, check=lambda d: True) -> tuple[bool, str]:
+    try:
+        if check(jload(path)):
+            return True, str(path)
+        return False, f"{path} fails its content check"
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        return False, f"{path}: {type(error).__name__}"
+
+
+def main(argv: list[str] | None = None) -> int:
     import run_confirmatory_sequence as seq
     from llmlab.benchlock import BenchmarkLockError, acquire
+    from llmlab.confirmatory.guarded_collect import classify_run
+    from llmlab.pipeline_engine import Engine, Stage, subprocess_runner
 
-    done = done_stages()
-    log("pipeline_start", already_done=sorted(done))
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--only", default="")
+    args = ap.parse_args(argv)
 
-    def stage(name: str, fatal: bool, build, gpu: bool = False) -> bool:
-        if name in done:
-            return True
-        if gpu and not seq.gate(name, 60, 300, None, 20):
-            log("pipeline_stopped", stage=name, reason="gate failed (AC, temperature or disk); see sequence_log")
-            return False
-        cmd = build()
-        log("stage_start", stage=name, cmd=" ".join(cmd)[:300])
-        t0 = time.time()
-        code, out = run(cmd)
-        log("stage_end" if code == 0 else "stage_failed", stage=name, exit_code=code, minutes=round((time.time() - t0) / 60, 1),
-            tail=out.strip().splitlines()[-3:] if out.strip() else [])
-        if code == 0:
-            log("stage_done", stage=name, last_line=out.strip().splitlines()[-1][:300] if out.strip() else "")
-            done.add(name)
-            return True
-        return not fatal
+    try:
+        plock = acquire("pipeline", name="pipeline")
+    except BenchmarkLockError as error:
+        LOG.parent.mkdir(parents=True, exist_ok=True)
+        with LOG.open("a", encoding="utf-8") as h:
+            h.write(json.dumps({"t": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "event": "pipeline_launch_blocked",
+                                "reason": str(error)[:300]}) + "\n")
+        print(f"ERROR: {error}", file=sys.stderr)
+        return 7
+    try:
+        d05, s05 = seq.run_dir_for(CFG + "kv_cache_2e_05b_fp16.yaml")
+        d15, s15 = seq.run_dir_for(CFG + "kv_cache_2e_15b_nf4.yaml")
+        d2c, s2c = seq.run_dir_for(CFG + "oversub_context_2c.yaml")
 
-    # ---- wait for the 2E sequence (any owner of the benchmark lock) to finish
-    if "wait_2E" not in done:
-        while True:
-            try:
-                acquire("pipeline-probe", allow_inherited=False).release()
-                break
-            except BenchmarkLockError:
-                time.sleep(60)
-        ev = last_seq_event()
-        if ev != "sequence_end":
-            log("pipeline_stopped", stage="wait_2E", reason=f"sequence did not end cleanly (last event: {ev}); resume 2E first")
-            return 3
-        log("stage_done", stage="wait_2E")
-        done.add("wait_2E")
+        def wait_verify():
+            for label, d, s in (("2E 0.5B", d05, s05), ("2E 1.5B", d15, s15), ("2C", d2c, s2c)):
+                if s not in ("completed", "completed_with_missing"):
+                    return False, f"{label} run is not completed (status {s})"
+            return True, "2E and 2C runs completed"
 
-    d05, _ = seq.run_dir_for(CFG + "kv_cache_2e_05b_fp16.yaml")
-    d15, _ = seq.run_dir_for(CFG + "kv_cache_2e_15b_nf4.yaml")
-    d2c, _ = seq.run_dir_for(CFG + "oversub_context_2c.yaml")
+        def d2f_complete():
+            runs = [d for d in sorted(D2F.glob("*")) if d.is_dir() and classify_run(d)["status"] == "complete"]
+            return runs[-1] if runs else None
 
-    stage("supp_2E", False, lambda: py("-m", "llmlab.confirmatory.kv_cache_session_supp", str(d05), str(SUPP_OUT / "05b_fp16")))
-    stage("supp_2E_15b", False, lambda: py("-m", "llmlab.confirmatory.kv_cache_session_supp", str(d15), str(SUPP_OUT / "15b_nf4")))
-    stage("an_2C", False, lambda: py("-m", "llmlab.confirmatory.capacity", str(d2c)))
-    stage("an_2E", False, lambda: py("-m", "llmlab.confirmatory.kv_cache", str(d05), str(d15)))
+        def collect_verify():
+            d = d2f_complete()
+            return (True, str(d)) if d else (False, "no complete 2D-F timing run found")
 
-    stamp = {}
+        def analyse2f_verify():
+            d = d2f_complete()
+            if d is None:
+                return False, "no complete 2D-F run"
+            ok1, w1 = exists_json(d / "derived" / "attention_backends.json")
+            return (ok1 and (d / "derived" / "report.md").exists()), w1
 
-    def collect_cmd() -> list[str]:
-        return py("-m", "llmlab.confirmatory.attention_backends", "collect")
+        def h2_dirs(name):
+            return sorted(p.parent for p in H2.glob(f"*/{name}")) if H2.exists() else []
 
-    if not stage("collect_2DF", True, collect_cmd, gpu=True):
-        return 4
-    # the collect command prints the output directory as its last line
-    collected = [l for l in LOG.read_text(encoding="utf-8").splitlines() if '"stage": "collect_2DF"' in l and '"stage_done"' in l]
-    out_dir = json.loads(collected[-1])["last_line"] if collected else ""
-    stage("analyse_2DF", False, lambda: py("-m", "llmlab.confirmatory.attention_backends", "analyse", out_dir))
+        def mon_complete():
+            for d in h2_dirs("monitor.jsonl"):
+                text = (d / "monitor.jsonl").read_text(encoding="utf-8")
+                if '"session_end"' in text:
+                    return d
+            return None
 
-    h = "llmlab.diagnostics.host_scheduling"
-    if not stage("cal_2H", True, lambda: py("-m", h, "calibrate"), gpu=True):
-        return 5
-    if not stage("mon_2H", True, lambda: py("-m", h, "monitor"), gpu=True):
-        return 6
-    mon_dirs = sorted(p.parent for p in (ROOT / "results" / "diagnostics").glob("*/monitor.jsonl") if "host_sched" in str(p))
-    if mon_dirs:
-        stage("an_2H", False, lambda: py("-m", h, "analyse", str(mon_dirs[-1])))
+        def dl_verify(key):
+            def check():
+                try:
+                    from llmlab.registry import get_model, local_snapshot
 
-    for key in ("qwen3-0.6b", "smollm2-360m-instruct", "qwen3-1.7b"):
-        if not stage(f"dl_{key}", True, lambda k=key: ["uv", "run", "llmlab", "models", "download", k, "--yes", "--min-free-gib", "10"]):
-            return 7
-    log("pipeline_end")
-    return 0
+                    p = local_snapshot(get_model(key))
+                    return (p is not None), f"{key}: {p}"
+                except Exception as error:  # noqa: BLE001
+                    return False, f"{key}: {type(error).__name__}: {error}"[:200]
+            return check
+
+        last_gpu_end = [None]
+
+        def gate(name: str) -> bool:
+            ok = seq.gate(name, 60, 300, last_gpu_end[0], 20)
+            last_gpu_end[0] = time.time()
+            return ok
+
+        kvmod = "llmlab.confirmatory.kv_cache_session_supp"
+        stages = [
+            Stage("wait_2E", lambda: py("-c", "import time; time.sleep(60)"), wait_verify, fatal=True),
+            Stage("supp_2E", lambda: py("-m", kvmod, str(d05), str(SUPP_OUT / "05b_fp16")),
+                  lambda: exists_json(SUPP_OUT / "05b_fp16" / "session_interruption.json"), needs=("wait_2E",)),
+            Stage("supp_2E_15b", lambda: py("-m", kvmod, str(d15), str(SUPP_OUT / "15b_nf4")),
+                  lambda: exists_json(SUPP_OUT / "15b_nf4" / "session_interruption.json"), needs=("wait_2E",)),
+            Stage("an_2C", lambda: py("-m", "llmlab.confirmatory.capacity", str(d2c)),
+                  lambda: exists_json(d2c / "derived" / "capacity_2c.json",
+                                      lambda c: all(isinstance(p.get("practical"), bool) for g in c["groups"].values() for p in g["per_length"])),
+                  needs=("wait_2E",)),
+            Stage("an_2E", lambda: py("-m", "llmlab.confirmatory.kv_cache", str(d05), str(d15)),
+                  lambda: exists_json(d05 / "derived" / "kv_cache_2e.json", lambda c: bool(c.get("cells") or c)), needs=("wait_2E",)),
+            Stage("collect_2DF", lambda: py("-m", "llmlab.confirmatory.guarded_collect"), collect_verify, fatal=True, gpu=True,
+                  needs=("wait_2E",)),
+            Stage("analyse_2DF", lambda: py("-m", "llmlab.confirmatory.attention_backends", "analyse", str(d2f_complete())),
+                  analyse2f_verify, needs=("collect_2DF",)),
+            Stage("cal_2H", lambda: py("-m", "llmlab.diagnostics.host_scheduling", "calibrate"),
+                  lambda: (bool(h2_dirs("calibration.json")), "calibration present"), fatal=True, gpu=True, needs=("collect_2DF",)),
+            Stage("mon_2H", lambda: py("-m", "llmlab.diagnostics.host_scheduling", "monitor"),
+                  lambda: ((mon_complete() is not None), str(mon_complete())), fatal=True, gpu=True, needs=("cal_2H",)),
+            Stage("an_2H", lambda: py("-m", "llmlab.diagnostics.host_scheduling", "analyse", str(mon_complete())),
+                  lambda: ((mon_complete() is not None and (mon_complete() / "analysis.json").exists()), "analysis.json"), needs=("mon_2H",)),
+        ]
+        for key in BATCH1:
+            stages.append(Stage(f"dl_{key}", lambda k=key: ["uv", "run", "llmlab", "models", "download", k, "--yes", "--min-free-gib", "10"],
+                                dl_verify(key), fatal=True))
+        if args.only:
+            wanted = set(args.only.split(","))
+            stages = [s for s in stages if s.name in wanted or s.name == "wait_2E"]
+        engine = Engine(LOG, STAGE_LOGS, subprocess_runner(ROOT), gate=gate)
+        result = engine.run(stages)
+        print(json.dumps({k: v for k, v in result.items() if k != "verified"}))
+        return {"complete": 0, "complete_with_warnings": 0, "complete_with_unresolved_failures": 9}.get(result["status"], 3)
+    finally:
+        plock.release()
 
 
 if __name__ == "__main__":

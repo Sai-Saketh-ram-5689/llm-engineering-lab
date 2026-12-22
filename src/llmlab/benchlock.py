@@ -72,9 +72,13 @@ def _unlock(fd: int) -> None:
         pass
 
 
-def read_owner(directory: Path | None = None) -> dict | None:
+def _files(name: str) -> tuple[str, str]:
+    return ("benchmark.lock", "owner.json") if name == "benchmark" else (f"{name}.lock", f"{name}.owner.json")
+
+
+def read_owner(directory: Path | None = None, name: str = "benchmark") -> dict | None:
     try:
-        return json.loads(((directory or _lock_dir()) / "owner.json").read_text(encoding="utf-8"))
+        return json.loads(((directory or _lock_dir()) / _files(name)[1]).read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return None
 
@@ -97,50 +101,55 @@ def _describe(owner: dict | None) -> str:
 class BenchLock:
     """Handle returned by :func:`acquire`; call :meth:`release` (or use the context manager)."""
 
-    def __init__(self, fd: int | None, directory: Path, token: str | None, inherited: bool):
-        self.fd, self.directory, self.token, self.inherited = fd, directory, token, inherited
+    def __init__(self, fd: int | None, directory: Path, token: str | None, inherited: bool, name: str = "benchmark"):
+        self.fd, self.directory, self.token, self.inherited, self.name = fd, directory, token, inherited, name
 
     def release(self) -> None:
         if self.inherited or self.fd is None:
             return
-        owner = read_owner(self.directory)
+        owner = read_owner(self.directory, self.name)
         if owner and owner.get("pid") == os.getpid():
             try:
-                (self.directory / "owner.json").unlink()
+                (self.directory / _files(self.name)[1]).unlink()
             except OSError:
                 pass
         _unlock(self.fd)
         os.close(self.fd)
         self.fd = None
-        if os.environ.get(TOKEN_ENV) == self.token:
+        if self.name == "benchmark" and os.environ.get(TOKEN_ENV) == self.token:
             os.environ.pop(TOKEN_ENV, None)
 
 
-def acquire(role: str, *, allow_inherited: bool = True) -> BenchLock:
-    """Take the benchmark lock, or raise :class:`BenchmarkLockError` with the active owner's details."""
+def acquire(role: str, *, allow_inherited: bool = True, name: str = "benchmark") -> BenchLock:
+    """Take a named exclusive lock (default: the benchmark lock), or raise :class:`BenchmarkLockError`.
+
+    Other names (for example ``pipeline``) use their own files and are never inherited by children.
+    """
     directory = _lock_dir()
     directory.mkdir(parents=True, exist_ok=True)
-    token = os.environ.get(TOKEN_ENV)
+    lock_file, owner_file = _files(name)
+    token = os.environ.get(TOKEN_ENV) if name == "benchmark" else None
     if allow_inherited and token:
-        owner = read_owner(directory)
+        owner = read_owner(directory, name)
         if (owner and owner.get("token") == token and psutil.pid_exists(int(owner["pid"]))
                 and _is_ancestor(int(owner["pid"]))):
-            return BenchLock(None, directory, token, inherited=True)
-    fd = os.open(str(directory / "benchmark.lock"), os.O_RDWR | os.O_CREAT)
+            return BenchLock(None, directory, token, inherited=True, name=name)
+    fd = os.open(str(directory / lock_file), os.O_RDWR | os.O_CREAT)
     if not _try_lock(fd):
         os.close(fd)
         raise BenchmarkLockError(
-            "Another benchmark is already active; refusing to start a second one. "
-            + _describe(read_owner(directory))
+            f"Another {'benchmark' if name == 'benchmark' else name} is already active; refusing to start a second one. "
+            + _describe(read_owner(directory, name))
         )
     token = secrets.token_hex(8)
     info = {"pid": os.getpid(), "role": role, "token": token, "command": " ".join(sys.argv)[:300],
             "started": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
-    tmp = directory / f"owner.{os.getpid()}.tmp"
+    tmp = directory / f"{owner_file}.{os.getpid()}.tmp"
     tmp.write_text(json.dumps(info), encoding="utf-8")
-    os.replace(tmp, directory / "owner.json")
-    os.environ[TOKEN_ENV] = token
-    return BenchLock(fd, directory, token, inherited=False)
+    os.replace(tmp, directory / owner_file)
+    if name == "benchmark":
+        os.environ[TOKEN_ENV] = token
+    return BenchLock(fd, directory, token, inherited=False, name=name)
 
 
 @contextmanager
