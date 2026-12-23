@@ -1,0 +1,46 @@
+{
+  "stages_complete": false,
+  "H-D5": {
+    "status": "numerics incomplete"
+  },
+  "secondary_downstream": {},
+  "teacher_forced": {},
+  "greedy": {
+    "sdpa_default L=512": {
+      "n_prompts": 0,
+      "identical": 0,
+      "first_divergence": [],
+      "tokens_compared_per_prompt": 128
+    },
+    "sdpa_default L=2048": {
+      "n_prompts": 0,
+      "identical": 0,
+      "first_divergence": [],
+      "tokens_compared_per_prompt": 128
+    },
+    "sdpa_default L=4096": {
+      "n_prompts": 0,
+      "identical": 0,
+      "first_divergence": [],
+      "tokens_compared_per_prompt": 128
+    },
+    "sdpa_cudnn L=512": {
+      "n_prompts": 0,
+      "identical": 0,
+      "first_divergence": [],
+      "tokens_compared_per_prompt": 128
+    },
+    "sdpa_cudnn L=2048": {
+      "n_prompts": 0,
+      "identical": 0,
+      "first_divergence": [],
+      "tokens_compared_per_prompt": 128
+    },
+    "sdpa_cudnn L=4096": {
+      "n_prompts": 0,
+      "identical": 0,
+      "first_divergence": [],
+      "tokens_compared_per_prompt": 128
+    }
+  }
+}

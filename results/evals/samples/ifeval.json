@@ -1,0 +1,1876 @@
+{
+ "dataset": "ifeval",
+ "split": "train",
+ "revision": "966cd89545d6b6acfd7638bc708b98261ca58e84",
+ "n_total": 541,
+ "rows_sha256": "c26389b891ea7e3fea8334158b93da808745b47208d73f4cb944ecb9419d7d16",
+ "file_sha256": [
+  "ifeval_input_data.jsonl:6a85310ca8ce15eff755aa08a3a4ff931c7e273e7515ebb3c492ea85fd8288f2"
+ ],
+ "seed": 2026121950,
+ "seed_rule": "SEED + crc32(dataset key)",
+ "pool_sizes": {
+  "dev": 20,
+  "pilot": 50,
+  "confirmatory": 300
+ },
+ "created_at": "2026-12-23T20:24:22+00:00",
+ "pools": {
+  "dev": [
+   {
+    "index": 41,
+    "item_id": "ifeval:1220",
+    "fingerprint": "cc8c86ae42bca0f4b45f"
+   },
+   {
+    "index": 9,
+    "item_id": "ifeval:1069",
+    "fingerprint": "7129549046e49ca8d8d5"
+   },
+   {
+    "index": 494,
+    "item_id": "ifeval:3565",
+    "fingerprint": "9f03c605076bb0c67c08"
+   },
+   {
+    "index": 482,
+    "item_id": "ifeval:3502",
+    "fingerprint": "9d6e135d4636e70ffe06"
+   },
+   {
+    "index": 182,
+    "item_id": "ifeval:1980",
+    "fingerprint": "cea50d0f873acd414648"
+   },
+   {
+    "index": 269,
+    "item_id": "ifeval:2404",
+    "fingerprint": "017c8c0355bbcc144428"
+   },
+   {
+    "index": 147,
+    "item_id": "ifeval:179",
+    "fingerprint": "f4c6481074fc8e782093"
+   },
+   {
+    "index": 202,
+    "item_id": "ifeval:2100",
+    "fingerprint": "bb21a9be20344bfe7f74"
+   },
+   {
+    "index": 74,
+    "item_id": "ifeval:1379",
+    "fingerprint": "21c5ede6dcc582d11512"
+   },
+   {
+    "index": 256,
+    "item_id": "ifeval:2372",
+    "fingerprint": "057c067d795d2bf0a14b"
+   },
+   {
+    "index": 517,
+    "item_id": "ifeval:3691",
+    "fingerprint": "748efed5813d4a353f8c"
+   },
+   {
+    "index": 125,
+    "item_id": "ifeval:1656",
+    "fingerprint": "265ca22eaeab5e34009d"
+   },
+   {
+    "index": 37,
+    "item_id": "ifeval:1216",
+    "fingerprint": "23b95d70bad59ea461a8"
+   },
+   {
+    "index": 372,
+    "item_id": "ifeval:292",
+    "fingerprint": "5aa21070f95ca07e1b92"
+   },
+   {
+    "index": 73,
+    "item_id": "ifeval:1377",
+    "fingerprint": "a3072768d8cabef9a417"
+   },
+   {
+    "index": 365,
+    "item_id": "ifeval:2889",
+    "fingerprint": "51ef0e1ac2b6d02efafe"
+   },
+   {
+    "index": 249,
+    "item_id": "ifeval:2337",
+    "fingerprint": "6bfff2ec00a891cd1f08"
+   },
+   {
+    "index": 285,
+    "item_id": "ifeval:2475",
+    "fingerprint": "28c50501154f836c92be"
+   },
+   {
+    "index": 396,
+    "item_id": "ifeval:3073",
+    "fingerprint": "1ea3c91f6b5f1e166891"
+   },
+   {
+    "index": 296,
+    "item_id": "ifeval:2549",
+    "fingerprint": "2bbb8991c089a8de3b06"
+   }
+  ],
+  "pilot": [
+   {
+    "index": 26,
+    "item_id": "ifeval:1137",
+    "fingerprint": "07a6d1d2232a4933ae84"
+   },
+   {
+    "index": 412,
+    "item_id": "ifeval:3186",
+    "fingerprint": "dfefdffb57d787e57b41"
+   },
+   {
+    "index": 449,
+    "item_id": "ifeval:3350",
+    "fingerprint": "6015849520ecc4f4f23d"
+   },
+   {
+    "index": 129,
+    "item_id": "ifeval:167",
+    "fingerprint": "639e5cb9c0944a1c94ad"
+   },
+   {
+    "index": 392,
+    "item_id": "ifeval:3057",
+    "fingerprint": "60287b0fb8d84ded8e3d"
+   },
+   {
+    "index": 257,
+    "item_id": "ifeval:2374",
+    "fingerprint": "583a425a112a1310650a"
+   },
+   {
+    "index": 382,
+    "item_id": "ifeval:2977",
+    "fingerprint": "9ecdadf6b712a60cf385"
+   },
+   {
+    "index": 304,
+    "item_id": "ifeval:2590",
+    "fingerprint": "a99812bee7d4a7cfc8fa"
+   },
+   {
+    "index": 113,
+    "item_id": "ifeval:1619",
+    "fingerprint": "e9c77ab6cbaca1bf60bb"
+   },
+   {
+    "index": 148,
+    "item_id": "ifeval:1793",
+    "fingerprint": "228ddb3639709e753d9c"
+   },
+   {
+    "index": 168,
+    "item_id": "ifeval:1902",
+    "fingerprint": "c26cf7e84bc95b249f4a"
+   },
+   {
+    "index": 227,
+    "item_id": "ifeval:2246",
+    "fingerprint": "0a490f60ee41c318106a"
+   },
+   {
+    "index": 1,
+    "item_id": "ifeval:1001",
+    "fingerprint": "74c69e51e2abb9049554"
+   },
+   {
+    "index": 118,
+    "item_id": "ifeval:1634",
+    "fingerprint": "29fbcc7a2faa2c6e9161"
+   },
+   {
+    "index": 258,
+    "item_id": "ifeval:2380",
+    "fingerprint": "cac26dd692265f14a2c6"
+   },
+   {
+    "index": 411,
+    "item_id": "ifeval:3166",
+    "fingerprint": "fe8f153d5b86e3e7011a"
+   },
+   {
+    "index": 425,
+    "item_id": "ifeval:3241",
+    "fingerprint": "fe368b26652cbda0d4ba"
+   },
+   {
+    "index": 276,
+    "item_id": "ifeval:2441",
+    "fingerprint": "36e6faaa5918c5aefd4b"
+   },
+   {
+    "index": 128,
+    "item_id": "ifeval:1667",
+    "fingerprint": "fdacb0052265dae92883"
+   },
+   {
+    "index": 397,
+    "item_id": "ifeval:3079",
+    "fingerprint": "351d278b5ba45fc4eeef"
+   },
+   {
+    "index": 262,
+    "item_id": "ifeval:2391",
+    "fingerprint": "02204a5b34b6474f442f"
+   },
+   {
+    "index": 116,
+    "item_id": "ifeval:1629",
+    "fingerprint": "a397da9743b768063535"
+   },
+   {
+    "index": 426,
+    "item_id": "ifeval:3243",
+    "fingerprint": "4ecb7c3b37058a7b7d60"
+   },
+   {
+    "index": 307,
+    "item_id": "ifeval:260",
+    "fingerprint": "57c2928fc2984bf8aac6"
+   },
+   {
+    "index": 427,
+    "item_id": "ifeval:3245",
+    "fingerprint": "a5f297028937829f7ea0"
+   },
+   {
+    "index": 164,
+    "item_id": "ifeval:1886",
+    "fingerprint": "41bfd1d45383b7352217"
+   },
+   {
+    "index": 241,
+    "item_id": "ifeval:2304",
+    "fingerprint": "fb1e52e8e0cf982b98cb"
+   },
+   {
+    "index": 485,
+    "item_id": "ifeval:3513",
+    "fingerprint": "db5b2419c322b10c3145"
+   },
+   {
+    "index": 515,
+    "item_id": "ifeval:3682",
+    "fingerprint": "3143aea77f151a401273"
+   },
+   {
+    "index": 254,
+    "item_id": "ifeval:2359",
+    "fingerprint": "b911931b170375dd7af3"
+   },
+   {
+    "index": 383,
+    "item_id": "ifeval:2985",
+    "fingerprint": "7c498cd47d0074753c39"
+   },
+   {
+    "index": 347,
+    "item_id": "ifeval:2811",
+    "fingerprint": "91bf36a3ee5cc001c592"
+   },
+   {
+    "index": 298,
+    "item_id": "ifeval:2567",
+    "fingerprint": "fbe0a09384526db13096"
+   },
+   {
+    "index": 252,
+    "item_id": "ifeval:2355",
+    "fingerprint": "4a6c08eab83d91811e0c"
+   },
+   {
+    "index": 207,
+    "item_id": "ifeval:2142",
+    "fingerprint": "07d12a86b7c2e8f32498"
+   },
+   {
+    "index": 497,
+    "item_id": "ifeval:357",
+    "fingerprint": "cebad3a2ab7d9411e6eb"
+   },
+   {
+    "index": 205,
+    "item_id": "ifeval:2136",
+    "fingerprint": "5a7654fefa043f0370cf"
+   },
+   {
+    "index": 310,
+    "item_id": "ifeval:2616",
+    "fingerprint": "52cb97e0b96c9dc29787"
+   },
+   {
+    "index": 337,
+    "item_id": "ifeval:2779",
+    "fingerprint": "9db2941facb8998d1a22"
+   },
+   {
+    "index": 83,
+    "item_id": "ifeval:1436",
+    "fingerprint": "931c783f64f1057901fe"
+   },
+   {
+    "index": 518,
+    "item_id": "ifeval:3697",
+    "fingerprint": "272812bb6cd640a00d69"
+   },
+   {
+    "index": 458,
+    "item_id": "ifeval:3386",
+    "fingerprint": "3333f9d45db1ccc07113"
+   },
+   {
+    "index": 119,
+    "item_id": "ifeval:164",
+    "fingerprint": "9ce76c5e6efa9f3e4132"
+   },
+   {
+    "index": 452,
+    "item_id": "ifeval:3367",
+    "fingerprint": "5cb0c61e4fb1797ad476"
+   },
+   {
+    "index": 61,
+    "item_id": "ifeval:1307",
+    "fingerprint": "9cf4fa4de84bea836b62"
+   },
+   {
+    "index": 18,
+    "item_id": "ifeval:1108",
+    "fingerprint": "60dd9eb69c824ef375f2"
+   },
+   {
+    "index": 435,
+    "item_id": "ifeval:3294",
+    "fingerprint": "85099f47f31a11aeaf46"
+   },
+   {
+    "index": 423,
+    "item_id": "ifeval:3223",
+    "fingerprint": "157856e30df31ee1deb9"
+   },
+   {
+    "index": 167,
+    "item_id": "ifeval:19",
+    "fingerprint": "806721750ca127291f67"
+   },
+   {
+    "index": 23,
+    "item_id": "ifeval:1130",
+    "fingerprint": "c7337a35cae9d484f9c0"
+   }
+  ],
+  "confirmatory": [
+   {
+    "index": 456,
+    "item_id": "ifeval:3376",
+    "fingerprint": "4094d21d36367b2fac3d"
+   },
+   {
+    "index": 308,
+    "item_id": "ifeval:2602",
+    "fingerprint": "21979099badb067c2b36"
+   },
+   {
+    "index": 371,
+    "item_id": "ifeval:2918",
+    "fingerprint": "28e441f27e8febabcbb6"
+   },
+   {
+    "index": 260,
+    "item_id": "ifeval:2383",
+    "fingerprint": "51a06425c7c29d798ca1"
+   },
+   {
+    "index": 407,
+    "item_id": "ifeval:3130",
+    "fingerprint": "b2347855c0b8f6eb6d74"
+   },
+   {
+    "index": 244,
+    "item_id": "ifeval:2311",
+    "fingerprint": "b481eaec29ead3359e65"
+   },
+   {
+    "index": 60,
+    "item_id": "ifeval:1305",
+    "fingerprint": "61a116990f7c9b2ce9b8"
+   },
+   {
+    "index": 199,
+    "item_id": "ifeval:2084",
+    "fingerprint": "b7b72dd8557f58dfb939"
+   },
+   {
+    "index": 115,
+    "item_id": "ifeval:1627",
+    "fingerprint": "29db1c8d60acb5566389"
+   },
+   {
+    "index": 92,
+    "item_id": "ifeval:1512",
+    "fingerprint": "0650e63582a739e51675"
+   },
+   {
+    "index": 444,
+    "item_id": "ifeval:3327",
+    "fingerprint": "de77b6aa6fa3521fd3cc"
+   },
+   {
+    "index": 284,
+    "item_id": "ifeval:2471",
+    "fingerprint": "d04db9a1e69cea27e7b6"
+   },
+   {
+    "index": 229,
+    "item_id": "ifeval:2250",
+    "fingerprint": "6b5ba7db5ee84d2c8c24"
+   },
+   {
+    "index": 220,
+    "item_id": "ifeval:2216",
+    "fingerprint": "cc2f7fa3cb811714cc0a"
+   },
+   {
+    "index": 243,
+    "item_id": "ifeval:2309",
+    "fingerprint": "e7fdf3e57f582ab82786"
+   },
+   {
+    "index": 430,
+    "item_id": "ifeval:3272",
+    "fingerprint": "7267f6e4e97f115ceb25"
+   },
+   {
+    "index": 67,
+    "item_id": "ifeval:1348",
+    "fingerprint": "4c63745f4db23f545ed7"
+   },
+   {
+    "index": 413,
+    "item_id": "ifeval:3188",
+    "fingerprint": "7a92aca3f118d0f7b863"
+   },
+   {
+    "index": 327,
+    "item_id": "ifeval:2724",
+    "fingerprint": "454eedef5bb9d72e4c83"
+   },
+   {
+    "index": 317,
+    "item_id": "ifeval:2662",
+    "fingerprint": "5e0a094e93e6e67fc10a"
+   },
+   {
+    "index": 140,
+    "item_id": "ifeval:1739",
+    "fingerprint": "f7f9f821fa56e611f0e4"
+   },
+   {
+    "index": 366,
+    "item_id": "ifeval:2904",
+    "fingerprint": "7d014c966fa51549adbd"
+   },
+   {
+    "index": 266,
+    "item_id": "ifeval:2398",
+    "fingerprint": "230acd9911fc35a54d6d"
+   },
+   {
+    "index": 77,
+    "item_id": "ifeval:1392",
+    "fingerprint": "c2f6169b45083be4fd25"
+   },
+   {
+    "index": 114,
+    "item_id": "ifeval:1620",
+    "fingerprint": "70abbb1b986faa18c851"
+   },
+   {
+    "index": 66,
+    "item_id": "ifeval:1342",
+    "fingerprint": "9bab692766b6dcee02a8"
+   },
+   {
+    "index": 314,
+    "item_id": "ifeval:2637",
+    "fingerprint": "206277609ca78316a8db"
+   },
+   {
+    "index": 101,
+    "item_id": "ifeval:1551",
+    "fingerprint": "0442af5b120140c2b8ed"
+   },
+   {
+    "index": 19,
+    "item_id": "ifeval:1122",
+    "fingerprint": "888bde9535d9fecc428a"
+   },
+   {
+    "index": 323,
+    "item_id": "ifeval:2691",
+    "fingerprint": "fa25217f4ccdbc1ac476"
+   },
+   {
+    "index": 438,
+    "item_id": "ifeval:3311",
+    "fingerprint": "0f4e9797b79dd92af197"
+   },
+   {
+    "index": 156,
+    "item_id": "ifeval:1837",
+    "fingerprint": "7d32e648390e8b2daea4"
+   },
+   {
+    "index": 75,
+    "item_id": "ifeval:1381",
+    "fingerprint": "4eed4f7936041c5fe48a"
+   },
+   {
+    "index": 171,
+    "item_id": "ifeval:1922",
+    "fingerprint": "aec76257424a1bdfa12b"
+   },
+   {
+    "index": 231,
+    "item_id": "ifeval:2265",
+    "fingerprint": "de290ee01bbbb4c51075"
+   },
+   {
+    "index": 145,
+    "item_id": "ifeval:1779",
+    "fingerprint": "d76924b94878ae451b2b"
+   },
+   {
+    "index": 281,
+    "item_id": "ifeval:2465",
+    "fingerprint": "134a6577954089faa079"
+   },
+   {
+    "index": 146,
+    "item_id": "ifeval:1781",
+    "fingerprint": "c03a73e21f14cbede90b"
+   },
+   {
+    "index": 255,
+    "item_id": "ifeval:2362",
+    "fingerprint": "5e96198e4c3bd84a752b"
+   },
+   {
+    "index": 319,
+    "item_id": "ifeval:2674",
+    "fingerprint": "23b7ef8bacc4845353e9"
+   },
+   {
+    "index": 71,
+    "item_id": "ifeval:1372",
+    "fingerprint": "2f5466cd754fa85b5c88"
+   },
+   {
+    "index": 395,
+    "item_id": "ifeval:3071",
+    "fingerprint": "9861b848dbddda7e65b7"
+   },
+   {
+    "index": 528,
+    "item_id": "ifeval:374",
+    "fingerprint": "caa3db3445be9c991c91"
+   },
+   {
+    "index": 221,
+    "item_id": "ifeval:2225",
+    "fingerprint": "04ab549ccc48cc32b4a1"
+   },
+   {
+    "index": 191,
+    "item_id": "ifeval:2034",
+    "fingerprint": "7c8ff14d02373886c6f8"
+   },
+   {
+    "index": 496,
+    "item_id": "ifeval:3569",
+    "fingerprint": "234cc45ab0f581828e9a"
+   },
+   {
+    "index": 330,
+    "item_id": "ifeval:2739",
+    "fingerprint": "57fe305f15a7c01bb032"
+   },
+   {
+    "index": 356,
+    "item_id": "ifeval:2853",
+    "fingerprint": "72e246677c00fdf95502"
+   },
+   {
+    "index": 537,
+    "item_id": "ifeval:3754",
+    "fingerprint": "cee7f926435f7288f34a"
+   },
+   {
+    "index": 333,
+    "item_id": "ifeval:2752",
+    "fingerprint": "876af2df3644ff6c1639"
+   },
+   {
+    "index": 78,
+    "item_id": "ifeval:1393",
+    "fingerprint": "b8080bf41713c27f2800"
+   },
+   {
+    "index": 280,
+    "item_id": "ifeval:2464",
+    "fingerprint": "90eac755dbc546a9575b"
+   },
+   {
+    "index": 329,
+    "item_id": "ifeval:2736",
+    "fingerprint": "f500005e114d245e8221"
+   },
+   {
+    "index": 402,
+    "item_id": "ifeval:3098",
+    "fingerprint": "28c058846ef5982f4c80"
+   },
+   {
+    "index": 381,
+    "item_id": "ifeval:2969",
+    "fingerprint": "2e7c5e2f2adae7afad47"
+   },
+   {
+    "index": 344,
+    "item_id": "ifeval:2801",
+    "fingerprint": "ec23d38ca5d3a62d5ac3"
+   },
+   {
+    "index": 399,
+    "item_id": "ifeval:3084",
+    "fingerprint": "a14b856eba91a344d8e2"
+   },
+   {
+    "index": 240,
+    "item_id": "ifeval:2303",
+    "fingerprint": "e2c0469dacaf87747d4a"
+   },
+   {
+    "index": 47,
+    "item_id": "ifeval:1248",
+    "fingerprint": "603ae46aea612acc336e"
+   },
+   {
+    "index": 259,
+    "item_id": "ifeval:2381",
+    "fingerprint": "dfafb55da7a86fd878d6"
+   },
+   {
+    "index": 370,
+    "item_id": "ifeval:2912",
+    "fingerprint": "3fc76b08143df3387369"
+   },
+   {
+    "index": 213,
+    "item_id": "ifeval:2180",
+    "fingerprint": "d80a2096df945234ed7a"
+   },
+   {
+    "index": 516,
+    "item_id": "ifeval:3690",
+    "fingerprint": "905e3c5ab4d3714c73e0"
+   },
+   {
+    "index": 30,
+    "item_id": "ifeval:1153",
+    "fingerprint": "3ead6071c7355e273392"
+   },
+   {
+    "index": 17,
+    "item_id": "ifeval:1107",
+    "fingerprint": "9fd06d044f2da5cf37db"
+   },
+   {
+    "index": 10,
+    "item_id": "ifeval:1072",
+    "fingerprint": "f2ea1e10f6ebe6e756d0"
+   },
+   {
+    "index": 469,
+    "item_id": "ifeval:343",
+    "fingerprint": "53a7a3be1e191c2a58c1"
+   },
+   {
+    "index": 290,
+    "item_id": "ifeval:251",
+    "fingerprint": "37b369c2c677832ee3d6"
+   },
+   {
+    "index": 185,
+    "item_id": "ifeval:201",
+    "fingerprint": "aedecc48e71af2477e84"
+   },
+   {
+    "index": 44,
+    "item_id": "ifeval:1237",
+    "fingerprint": "7acc0005b4c348ac4291"
+   },
+   {
+    "index": 209,
+    "item_id": "ifeval:2162",
+    "fingerprint": "7b99cfe4d98a0e63ca22"
+   },
+   {
+    "index": 174,
+    "item_id": "ifeval:1934",
+    "fingerprint": "f25abed5d94e3437a053"
+   },
+   {
+    "index": 305,
+    "item_id": "ifeval:2591",
+    "fingerprint": "1824abba441aca3b1557"
+   },
+   {
+    "index": 89,
+    "item_id": "ifeval:1481",
+    "fingerprint": "2d3271b4446bed3f4b69"
+   },
+   {
+    "index": 468,
+    "item_id": "ifeval:3429",
+    "fingerprint": "1a5ef01606e1f658db4e"
+   },
+   {
+    "index": 481,
+    "item_id": "ifeval:3494",
+    "fingerprint": "a68843f3b897bb09e941"
+   },
+   {
+    "index": 297,
+    "item_id": "ifeval:2563",
+    "fingerprint": "adc0346b1d6e6fa015a5"
+   },
+   {
+    "index": 336,
+    "item_id": "ifeval:2768",
+    "fingerprint": "2ae600ef61ab914cd617"
+   },
+   {
+    "index": 36,
+    "item_id": "ifeval:1203",
+    "fingerprint": "e2903096dc6a322e89db"
+   },
+   {
+    "index": 300,
+    "item_id": "ifeval:2577",
+    "fingerprint": "6201c3ad52f67ed22cc6"
+   },
+   {
+    "index": 421,
+    "item_id": "ifeval:322",
+    "fingerprint": "d9e3738bb78fd8ee5fb4"
+   },
+   {
+    "index": 420,
+    "item_id": "ifeval:321",
+    "fingerprint": "d117890f2b64781c1fed"
+   },
+   {
+    "index": 11,
+    "item_id": "ifeval:1075",
+    "fingerprint": "68296160735d475c1d54"
+   },
+   {
+    "index": 42,
+    "item_id": "ifeval:1233",
+    "fingerprint": "0c3a75c9757ffd2a72fe"
+   },
+   {
+    "index": 268,
+    "item_id": "ifeval:240",
+    "fingerprint": "79f9dae49aab5a4e4ca2"
+   },
+   {
+    "index": 480,
+    "item_id": "ifeval:349",
+    "fingerprint": "d32cfb867a45ea1337f7"
+   },
+   {
+    "index": 160,
+    "item_id": "ifeval:1858",
+    "fingerprint": "bae1b1bda1fa2df36dd5"
+   },
+   {
+    "index": 0,
+    "item_id": "ifeval:1000",
+    "fingerprint": "d875475fb492551c0e46"
+   },
+   {
+    "index": 332,
+    "item_id": "ifeval:2751",
+    "fingerprint": "f47cf97204bdb53d38d4"
+   },
+   {
+    "index": 183,
+    "item_id": "ifeval:1996",
+    "fingerprint": "d57a828190311b1a5ee2"
+   },
+   {
+    "index": 405,
+    "item_id": "ifeval:3114",
+    "fingerprint": "5649a3a3a4922c4f79b0"
+   },
+   {
+    "index": 460,
+    "item_id": "ifeval:3401",
+    "fingerprint": "9fd8afef0ad482d42bb3"
+   },
+   {
+    "index": 193,
+    "item_id": "ifeval:2041",
+    "fingerprint": "8cc43127515a3df0c8fa"
+   },
+   {
+    "index": 59,
+    "item_id": "ifeval:1300",
+    "fingerprint": "c58d388f86976c0bd2a8"
+   },
+   {
+    "index": 155,
+    "item_id": "ifeval:1834",
+    "fingerprint": "fe8e58aaa2ee9e594942"
+   },
+   {
+    "index": 170,
+    "item_id": "ifeval:1908",
+    "fingerprint": "8e9996cd3b4fdde5c528"
+   },
+   {
+    "index": 154,
+    "item_id": "ifeval:1825",
+    "fingerprint": "4b8b23b03da041c27050"
+   },
+   {
+    "index": 386,
+    "item_id": "ifeval:3001",
+    "fingerprint": "2b389a9c32ebb712aed3"
+   },
+   {
+    "index": 291,
+    "item_id": "ifeval:2515",
+    "fingerprint": "89fd028c60f5b3abd7a0"
+   },
+   {
+    "index": 143,
+    "item_id": "ifeval:1773",
+    "fingerprint": "425765a50c8d3b616b87"
+   },
+   {
+    "index": 288,
+    "item_id": "ifeval:2497",
+    "fingerprint": "b3a94b34b2ba656e7d06"
+   },
+   {
+    "index": 415,
+    "item_id": "ifeval:3195",
+    "fingerprint": "7a4782d39fb4bbfff663"
+   },
+   {
+    "index": 192,
+    "item_id": "ifeval:2035",
+    "fingerprint": "3a79c59b67eb7b6cb022"
+   },
+   {
+    "index": 324,
+    "item_id": "ifeval:2704",
+    "fingerprint": "41686115798190a1ac22"
+   },
+   {
+    "index": 110,
+    "item_id": "ifeval:16",
+    "fingerprint": "0f7f5f7547f07b06d806"
+   },
+   {
+    "index": 232,
+    "item_id": "ifeval:2266",
+    "fingerprint": "31452ba6aafccbab4994"
+   },
+   {
+    "index": 295,
+    "item_id": "ifeval:2534",
+    "fingerprint": "18f3dee0709cd520fef0"
+   },
+   {
+    "index": 331,
+    "item_id": "ifeval:2749",
+    "fingerprint": "49ca6ad181489c1d9bbb"
+   },
+   {
+    "index": 530,
+    "item_id": "ifeval:3744",
+    "fingerprint": "b962d3042f922f200e0b"
+   },
+   {
+    "index": 364,
+    "item_id": "ifeval:2887",
+    "fingerprint": "72b7a117f33296ceb908"
+   },
+   {
+    "index": 465,
+    "item_id": "ifeval:3424",
+    "fingerprint": "1015af79898aa5695175"
+   },
+   {
+    "index": 133,
+    "item_id": "ifeval:1686",
+    "fingerprint": "298040cdeb148be2acf6"
+   },
+   {
+    "index": 321,
+    "item_id": "ifeval:2683",
+    "fingerprint": "a337936f49a94b6748ca"
+   },
+   {
+    "index": 236,
+    "item_id": "ifeval:2275",
+    "fingerprint": "425c589dbc998fed2fed"
+   },
+   {
+    "index": 79,
+    "item_id": "ifeval:1402",
+    "fingerprint": "aea06b233f736f683fd9"
+   },
+   {
+    "index": 466,
+    "item_id": "ifeval:3425",
+    "fingerprint": "ca699cf791b9d891397d"
+   },
+   {
+    "index": 390,
+    "item_id": "ifeval:3041",
+    "fingerprint": "c3a0c7827754231765d1"
+   },
+   {
+    "index": 138,
+    "item_id": "ifeval:1733",
+    "fingerprint": "173a7ed5ef9c49b5000a"
+   },
+   {
+    "index": 235,
+    "item_id": "ifeval:2273",
+    "fingerprint": "fd1abe8f9bff5c18fa18"
+   },
+   {
+    "index": 463,
+    "item_id": "ifeval:3414",
+    "fingerprint": "3b70b1553a9f5d2d9dbf"
+   },
+   {
+    "index": 404,
+    "item_id": "ifeval:3112",
+    "fingerprint": "b71826eabada5445a14f"
+   },
+   {
+    "index": 153,
+    "item_id": "ifeval:1823",
+    "fingerprint": "1b8490c648ec1dc04f19"
+   },
+   {
+    "index": 56,
+    "item_id": "ifeval:1286",
+    "fingerprint": "1783cbb4ae6d91690b87"
+   },
+   {
+    "index": 99,
+    "item_id": "ifeval:1546",
+    "fingerprint": "4243a96b063bbed8f1dd"
+   },
+   {
+    "index": 46,
+    "item_id": "ifeval:1246",
+    "fingerprint": "6aed430ffcb87c5765a8"
+   },
+   {
+    "index": 526,
+    "item_id": "ifeval:3732",
+    "fingerprint": "b58389344439d20c80d1"
+   },
+   {
+    "index": 313,
+    "item_id": "ifeval:2628",
+    "fingerprint": "7ff78cad92f6d1b9c8a1"
+   },
+   {
+    "index": 228,
+    "item_id": "ifeval:2247",
+    "fingerprint": "d2b7389c5e974353b23e"
+   },
+   {
+    "index": 486,
+    "item_id": "ifeval:3518",
+    "fingerprint": "5760d8b2eab84d922a42"
+   },
+   {
+    "index": 299,
+    "item_id": "ifeval:2571",
+    "fingerprint": "8f31593b883627a13725"
+   },
+   {
+    "index": 505,
+    "item_id": "ifeval:3623",
+    "fingerprint": "9debec51ca3d39e5d69c"
+   },
+   {
+    "index": 502,
+    "item_id": "ifeval:3615",
+    "fingerprint": "8c7bac0465d78ca557a1"
+   },
+   {
+    "index": 217,
+    "item_id": "ifeval:2207",
+    "fingerprint": "76f217ede76090aec45c"
+   },
+   {
+    "index": 487,
+    "item_id": "ifeval:3534",
+    "fingerprint": "0e73f97d506a66d1453c"
+   },
+   {
+    "index": 492,
+    "item_id": "ifeval:3557",
+    "fingerprint": "98ff6d65d46b74d08b12"
+   },
+   {
+    "index": 334,
+    "item_id": "ifeval:2759",
+    "fingerprint": "fd39c623245eb3565707"
+   },
+   {
+    "index": 439,
+    "item_id": "ifeval:3315",
+    "fingerprint": "4bb14e1a5f2cf12b183e"
+   },
+   {
+    "index": 343,
+    "item_id": "ifeval:2798",
+    "fingerprint": "063d86b701631b788e3c"
+   },
+   {
+    "index": 137,
+    "item_id": "ifeval:1730",
+    "fingerprint": "a9fe829e65af84bec66c"
+   },
+   {
+    "index": 208,
+    "item_id": "ifeval:2143",
+    "fingerprint": "fafded25beca011f775e"
+   },
+   {
+    "index": 186,
+    "item_id": "ifeval:2010",
+    "fingerprint": "f95efdb3ceb91723616e"
+   },
+   {
+    "index": 127,
+    "item_id": "ifeval:1659",
+    "fingerprint": "e4fef860ec13099248c9"
+   },
+   {
+    "index": 488,
+    "item_id": "ifeval:3536",
+    "fingerprint": "28042f7ef7ffa07b36f6"
+   },
+   {
+    "index": 441,
+    "item_id": "ifeval:3323",
+    "fingerprint": "dce116ac94d00a8eb973"
+   },
+   {
+    "index": 122,
+    "item_id": "ifeval:1645",
+    "fingerprint": "decc78f452f130700407"
+   },
+   {
+    "index": 93,
+    "item_id": "ifeval:1516",
+    "fingerprint": "21b94e4167007c37eb09"
+   },
+   {
+    "index": 225,
+    "item_id": "ifeval:2243",
+    "fingerprint": "8d00794675d5b7767878"
+   },
+   {
+    "index": 429,
+    "item_id": "ifeval:3263",
+    "fingerprint": "a310a370bc7e482c4602"
+   },
+   {
+    "index": 111,
+    "item_id": "ifeval:1601",
+    "fingerprint": "0254e8074d888e33467c"
+   },
+   {
+    "index": 342,
+    "item_id": "ifeval:2790",
+    "fingerprint": "90b6bce185e2ed676e36"
+   },
+   {
+    "index": 318,
+    "item_id": "ifeval:2667",
+    "fingerprint": "0738166d5766023a5171"
+   },
+   {
+    "index": 194,
+    "item_id": "ifeval:2063",
+    "fingerprint": "7ad1078cf79ee87ec1f3"
+   },
+   {
+    "index": 504,
+    "item_id": "ifeval:3619",
+    "fingerprint": "8be857dcf807299036b9"
+   },
+   {
+    "index": 91,
+    "item_id": "ifeval:1508",
+    "fingerprint": "e8a09d54dc488c6dde7e"
+   },
+   {
+    "index": 339,
+    "item_id": "ifeval:2785",
+    "fingerprint": "0784efa74ebfdc1e6eae"
+   },
+   {
+    "index": 2,
+    "item_id": "ifeval:1005",
+    "fingerprint": "f06366c5aadabb57b488"
+   },
+   {
+    "index": 474,
+    "item_id": "ifeval:3453",
+    "fingerprint": "34350ad3ca0ef379a547"
+   },
+   {
+    "index": 69,
+    "item_id": "ifeval:1361",
+    "fingerprint": "a437584eed3e36583d01"
+   },
+   {
+    "index": 117,
+    "item_id": "ifeval:163",
+    "fingerprint": "894a99a70280e785fe87"
+   },
+   {
+    "index": 410,
+    "item_id": "ifeval:3156",
+    "fingerprint": "98f35c97f4e0e246453f"
+   },
+   {
+    "index": 508,
+    "item_id": "ifeval:3631",
+    "fingerprint": "cd308ac1006b0f34110d"
+   },
+   {
+    "index": 139,
+    "item_id": "ifeval:1738",
+    "fingerprint": "f6abecf72858bc1f31f1"
+   },
+   {
+    "index": 81,
+    "item_id": "ifeval:142",
+    "fingerprint": "dba6e6bc602a73ba9d2a"
+   },
+   {
+    "index": 204,
+    "item_id": "ifeval:2118",
+    "fingerprint": "348c86e41ad9d695ef41"
+   },
+   {
+    "index": 282,
+    "item_id": "ifeval:2467",
+    "fingerprint": "099b8bc61dc0dce2a728"
+   },
+   {
+    "index": 84,
+    "item_id": "ifeval:1446",
+    "fingerprint": "72fcc1e565f53cebf779"
+   },
+   {
+    "index": 506,
+    "item_id": "ifeval:3624",
+    "fingerprint": "9576bc5db62db208a1d3"
+   },
+   {
+    "index": 22,
+    "item_id": "ifeval:1129",
+    "fingerprint": "2d7514d2930114fb7073"
+   },
+   {
+    "index": 510,
+    "item_id": "ifeval:3644",
+    "fingerprint": "887603211427cf9f7f8c"
+   },
+   {
+    "index": 312,
+    "item_id": "ifeval:2622",
+    "fingerprint": "b532b20e28032f3b2ffd"
+   },
+   {
+    "index": 184,
+    "item_id": "ifeval:1999",
+    "fingerprint": "4e59b83f1befa55f84e9"
+   },
+   {
+    "index": 135,
+    "item_id": "ifeval:1705",
+    "fingerprint": "baf90169e939b2b7855d"
+   },
+   {
+    "index": 198,
+    "item_id": "ifeval:2078",
+    "fingerprint": "5d79d18a6263e0542d24"
+   },
+   {
+    "index": 278,
+    "item_id": "ifeval:2449",
+    "fingerprint": "c2c93752ed64ec2f060e"
+   },
+   {
+    "index": 248,
+    "item_id": "ifeval:2328",
+    "fingerprint": "8cac423b51eac5f26778"
+   },
+   {
+    "index": 68,
+    "item_id": "ifeval:136",
+    "fingerprint": "f0785a08623fa1c642d5"
+   },
+   {
+    "index": 100,
+    "item_id": "ifeval:1548",
+    "fingerprint": "fc14016e4aa68610c42e"
+   },
+   {
+    "index": 35,
+    "item_id": "ifeval:1187",
+    "fingerprint": "a246159f6923e5f93f60"
+   },
+   {
+    "index": 416,
+    "item_id": "ifeval:3198",
+    "fingerprint": "90b40b21765554745bff"
+   },
+   {
+    "index": 180,
+    "item_id": "ifeval:1964",
+    "fingerprint": "f99a5e54d2fc0de49d4f"
+   },
+   {
+    "index": 224,
+    "item_id": "ifeval:2239",
+    "fingerprint": "b42c22340472471d2fa5"
+   },
+   {
+    "index": 62,
+    "item_id": "ifeval:1314",
+    "fingerprint": "bb998623a19d697b7692"
+   },
+   {
+    "index": 6,
+    "item_id": "ifeval:1021",
+    "fingerprint": "5661e7eac98773eabca8"
+   },
+   {
+    "index": 335,
+    "item_id": "ifeval:2765",
+    "fingerprint": "20c1fb3bb85390e6d87d"
+   },
+   {
+    "index": 90,
+    "item_id": "ifeval:1498",
+    "fingerprint": "9aeaf428517e4c1a5f9f"
+   },
+   {
+    "index": 51,
+    "item_id": "ifeval:1262",
+    "fingerprint": "2e30981575d8613d4b67"
+   },
+   {
+    "index": 286,
+    "item_id": "ifeval:2482",
+    "fingerprint": "5096178d8be277eec3e4"
+   },
+   {
+    "index": 459,
+    "item_id": "ifeval:340",
+    "fingerprint": "1597b9f4240c9ae268fb"
+   },
+   {
+    "index": 424,
+    "item_id": "ifeval:3224",
+    "fingerprint": "6967bf3fb3324f940ad5"
+   },
+   {
+    "index": 534,
+    "item_id": "ifeval:3751",
+    "fingerprint": "c751667b0767004b67b1"
+   },
+   {
+    "index": 250,
+    "item_id": "ifeval:2341",
+    "fingerprint": "297e9f6476779bc66deb"
+   },
+   {
+    "index": 379,
+    "item_id": "ifeval:2957",
+    "fingerprint": "464b11d3c7e036d3c4db"
+   },
+   {
+    "index": 369,
+    "item_id": "ifeval:2909",
+    "fingerprint": "12cde45a9178407b772b"
+   },
+   {
+    "index": 112,
+    "item_id": "ifeval:1609",
+    "fingerprint": "72884000b8f9294f3a3b"
+   },
+   {
+    "index": 105,
+    "item_id": "ifeval:1580",
+    "fingerprint": "6001fba071dd68acb8ed"
+   },
+   {
+    "index": 173,
+    "item_id": "ifeval:1928",
+    "fingerprint": "8cf23836a98e8b85aa88"
+   },
+   {
+    "index": 251,
+    "item_id": "ifeval:2350",
+    "fingerprint": "2a455eeb46304eccaa52"
+   },
+   {
+    "index": 247,
+    "item_id": "ifeval:2324",
+    "fingerprint": "6ccafc271439acc7e961"
+   },
+   {
+    "index": 222,
+    "item_id": "ifeval:2229",
+    "fingerprint": "13cc8212ad22eb7fff0a"
+   },
+   {
+    "index": 437,
+    "item_id": "ifeval:331",
+    "fingerprint": "c62bcb93fc9ef93654f7"
+   },
+   {
+    "index": 237,
+    "item_id": "ifeval:2284",
+    "fingerprint": "88d8d5a253c6659521b4"
+   },
+   {
+    "index": 431,
+    "item_id": "ifeval:3276",
+    "fingerprint": "5c863f9dbf2488849f5b"
+   },
+   {
+    "index": 206,
+    "item_id": "ifeval:2139",
+    "fingerprint": "ed327862ea4992d433da"
+   },
+   {
+    "index": 409,
+    "item_id": "ifeval:3150",
+    "fingerprint": "1feaaae3bcad84cacb97"
+   },
+   {
+    "index": 495,
+    "item_id": "ifeval:3567",
+    "fingerprint": "f5a4838b14b707efcb33"
+   },
+   {
+    "index": 157,
+    "item_id": "ifeval:1843",
+    "fingerprint": "6081d1e4cc4efb0a8c4a"
+   },
+   {
+    "index": 212,
+    "item_id": "ifeval:218",
+    "fingerprint": "83018c9cde527a21f97f"
+   },
+   {
+    "index": 12,
+    "item_id": "ifeval:1082",
+    "fingerprint": "6813ed35266efaf0a3b1"
+   },
+   {
+    "index": 123,
+    "item_id": "ifeval:1646",
+    "fingerprint": "067cd297700c045e6532"
+   },
+   {
+    "index": 8,
+    "item_id": "ifeval:1051",
+    "fingerprint": "607c9763bee39e5989d3"
+   },
+   {
+    "index": 279,
+    "item_id": "ifeval:2457",
+    "fingerprint": "ac0c18a53d139c061cb2"
+   },
+   {
+    "index": 401,
+    "item_id": "ifeval:3091",
+    "fingerprint": "9479d0e7b41bfeecb6e1"
+   },
+   {
+    "index": 462,
+    "item_id": "ifeval:3409",
+    "fingerprint": "cd1999a090ce0b0d8576"
+   },
+   {
+    "index": 507,
+    "item_id": "ifeval:3629",
+    "fingerprint": "401b08c281f6776f9933"
+   },
+   {
+    "index": 163,
+    "item_id": "ifeval:1883",
+    "fingerprint": "497c1ec35938264cdefc"
+   },
+   {
+    "index": 38,
+    "item_id": "ifeval:1217",
+    "fingerprint": "ac8bd2e057098ed83f3b"
+   },
+   {
+    "index": 406,
+    "item_id": "ifeval:3126",
+    "fingerprint": "6ab8c351e9fd54a6cac4"
+   },
+   {
+    "index": 470,
+    "item_id": "ifeval:3434",
+    "fingerprint": "166e5415c0611a835eb2"
+   },
+   {
+    "index": 57,
+    "item_id": "ifeval:1287",
+    "fingerprint": "649e94a9aac03d9ad1bc"
+   },
+   {
+    "index": 538,
+    "item_id": "ifeval:3755",
+    "fingerprint": "6536e321386cf8369ec7"
+   },
+   {
+    "index": 95,
+    "item_id": "ifeval:152",
+    "fingerprint": "0c73acc1e992f47601a1"
+   },
+   {
+    "index": 72,
+    "item_id": "ifeval:1375",
+    "fingerprint": "6c2eaa817be1eef213b3"
+   },
+   {
+    "index": 106,
+    "item_id": "ifeval:1582",
+    "fingerprint": "403ab5dd2507f0a2629b"
+   },
+   {
+    "index": 388,
+    "item_id": "ifeval:3025",
+    "fingerprint": "6aadae3d43a14ef98cde"
+   },
+   {
+    "index": 500,
+    "item_id": "ifeval:3606",
+    "fingerprint": "126a93af0e8e84b3259f"
+   },
+   {
+    "index": 446,
+    "item_id": "ifeval:3335",
+    "fingerprint": "7a97f19dc5d3434d12fd"
+   },
+   {
+    "index": 519,
+    "item_id": "ifeval:3703",
+    "fingerprint": "605b7f99280337577483"
+   },
+   {
+    "index": 448,
+    "item_id": "ifeval:3345",
+    "fingerprint": "9fccecc4d8812f979c61"
+   },
+   {
+    "index": 385,
+    "item_id": "ifeval:30",
+    "fingerprint": "c67959271ce27a6c08d7"
+   },
+   {
+    "index": 450,
+    "item_id": "ifeval:3351",
+    "fingerprint": "9ff6bb82d32cdbe6557a"
+   },
+   {
+    "index": 54,
+    "item_id": "ifeval:127",
+    "fingerprint": "dc8ba3033bd17d10a312"
+   },
+   {
+    "index": 434,
+    "item_id": "ifeval:3287",
+    "fingerprint": "f980d5c4735e68005dd2"
+   },
+   {
+    "index": 311,
+    "item_id": "ifeval:2617",
+    "fingerprint": "de35166dd5950987a026"
+   },
+   {
+    "index": 373,
+    "item_id": "ifeval:2921",
+    "fingerprint": "e1b009560404706b1116"
+   },
+   {
+    "index": 55,
+    "item_id": "ifeval:1281",
+    "fingerprint": "ef6957428e9c429cc758"
+   },
+   {
+    "index": 454,
+    "item_id": "ifeval:337",
+    "fingerprint": "fc2106002561cebbdf42"
+   },
+   {
+    "index": 253,
+    "item_id": "ifeval:2357",
+    "fingerprint": "8efa7c446bc320f17f45"
+   },
+   {
+    "index": 263,
+    "item_id": "ifeval:2392",
+    "fingerprint": "ea0603795bd4353e8e9f"
+   },
+   {
+    "index": 273,
+    "item_id": "ifeval:2432",
+    "fingerprint": "17b87738e06b2c31fd44"
+   },
+   {
+    "index": 346,
+    "item_id": "ifeval:281",
+    "fingerprint": "516fbc0985db9d79c593"
+   },
+   {
+    "index": 461,
+    "item_id": "ifeval:3407",
+    "fingerprint": "70bd56a832929aa7c723"
+   },
+   {
+    "index": 368,
+    "item_id": "ifeval:2908",
+    "fingerprint": "50f6dc22cbcd32625e9d"
+   },
+   {
+    "index": 21,
+    "item_id": "ifeval:1128",
+    "fingerprint": "ab9a7036f8df0f5461d7"
+   },
+   {
+    "index": 303,
+    "item_id": "ifeval:2589",
+    "fingerprint": "61139a0309ca0d806fc6"
+   },
+   {
+    "index": 124,
+    "item_id": "ifeval:1653",
+    "fingerprint": "e89c24e6cf64a610b40b"
+   },
+   {
+    "index": 246,
+    "item_id": "ifeval:2323",
+    "fingerprint": "b375516ad27acf73f98c"
+   },
+   {
+    "index": 82,
+    "item_id": "ifeval:143",
+    "fingerprint": "e04b005bf305a2446ce9"
+   },
+   {
+    "index": 13,
+    "item_id": "ifeval:1087",
+    "fingerprint": "a18b95bed0a7a326bc60"
+   },
+   {
+    "index": 443,
+    "item_id": "ifeval:3326",
+    "fingerprint": "e985a44e7a409a6b4e58"
+   },
+   {
+    "index": 65,
+    "item_id": "ifeval:1332",
+    "fingerprint": "4b2374e387475139a776"
+   },
+   {
+    "index": 211,
+    "item_id": "ifeval:2169",
+    "fingerprint": "33cd38aa34b5070615da"
+   },
+   {
+    "index": 161,
+    "item_id": "ifeval:1879",
+    "fingerprint": "b5f6bdbb00a959a6e9bd"
+   },
+   {
+    "index": 524,
+    "item_id": "ifeval:3719",
+    "fingerprint": "5434e299c58b2bd4d375"
+   },
+   {
+    "index": 267,
+    "item_id": "ifeval:24",
+    "fingerprint": "2733b38d1984c501f87a"
+   },
+   {
+    "index": 7,
+    "item_id": "ifeval:1040",
+    "fingerprint": "792ef58dc487dcfc8e79"
+   },
+   {
+    "index": 493,
+    "item_id": "ifeval:3563",
+    "fingerprint": "bccffd0aa24554b9d295"
+   },
+   {
+    "index": 455,
+    "item_id": "ifeval:3371",
+    "fingerprint": "8c957675818bacadc548"
+   },
+   {
+    "index": 187,
+    "item_id": "ifeval:2015",
+    "fingerprint": "637f786331eed40bc1f8"
+   },
+   {
+    "index": 16,
+    "item_id": "ifeval:1098",
+    "fingerprint": "4bf2fe3702045cc8e139"
+   },
+   {
+    "index": 239,
+    "item_id": "ifeval:2299",
+    "fingerprint": "4e3cea17a47561470530"
+   },
+   {
+    "index": 306,
+    "item_id": "ifeval:2596",
+    "fingerprint": "34d5304a1db6e8c5b555"
+   },
+   {
+    "index": 442,
+    "item_id": "ifeval:3324",
+    "fingerprint": "64ae68ec32c98d4e0327"
+   },
+   {
+    "index": 188,
+    "item_id": "ifeval:202",
+    "fingerprint": "0ef6591b6ef3a788f707"
+   },
+   {
+    "index": 472,
+    "item_id": "ifeval:3442",
+    "fingerprint": "054397fccea183251170"
+   },
+   {
+    "index": 52,
+    "item_id": "ifeval:1265",
+    "fingerprint": "864b2df891a6cc421611"
+   },
+   {
+    "index": 348,
+    "item_id": "ifeval:2817",
+    "fingerprint": "add7aad6fa4070c3ae20"
+   },
+   {
+    "index": 152,
+    "item_id": "ifeval:1813",
+    "fingerprint": "1896dabf81d7e32d5f6a"
+   },
+   {
+    "index": 464,
+    "item_id": "ifeval:3415",
+    "fingerprint": "29bf3052fc94ef53afa4"
+   },
+   {
+    "index": 378,
+    "item_id": "ifeval:295",
+    "fingerprint": "93fa2ad1a6e178286274"
+   },
+   {
+    "index": 375,
+    "item_id": "ifeval:2929",
+    "fingerprint": "6956349d78553a69e0e4"
+   },
+   {
+    "index": 181,
+    "item_id": "ifeval:1967",
+    "fingerprint": "5215049dc5d8a59e9656"
+   },
+   {
+    "index": 107,
+    "item_id": "ifeval:1591",
+    "fingerprint": "33fe9cf7baf70e8c04a1"
+   },
+   {
+    "index": 320,
+    "item_id": "ifeval:2677",
+    "fingerprint": "60ac7552aa5d88ed4b05"
+   },
+   {
+    "index": 483,
+    "item_id": "ifeval:3505",
+    "fingerprint": "addde73ed217eb98d0cc"
+   },
+   {
+    "index": 527,
+    "item_id": "ifeval:3739",
+    "fingerprint": "ac3cf75991e45615c260"
+   },
+   {
+    "index": 326,
+    "item_id": "ifeval:2716",
+    "fingerprint": "51aec30ff49c0e05ce7c"
+   },
+   {
+    "index": 400,
+    "item_id": "ifeval:3089",
+    "fingerprint": "33bac5dfa16c444e7a1b"
+   },
+   {
+    "index": 467,
+    "item_id": "ifeval:3428",
+    "fingerprint": "eb323b41716abeec8593"
+   },
+   {
+    "index": 43,
+    "item_id": "ifeval:1236",
+    "fingerprint": "c6082715306d9d0dd2e2"
+   },
+   {
+    "index": 172,
+    "item_id": "ifeval:1927",
+    "fingerprint": "df56b5cc15b2283fe41b"
+   },
+   {
+    "index": 4,
+    "item_id": "ifeval:1019",
+    "fingerprint": "144f857de9e19ac75024"
+   },
+   {
+    "index": 166,
+    "item_id": "ifeval:1897",
+    "fingerprint": "8b889827809421cb8da2"
+   },
+   {
+    "index": 215,
+    "item_id": "ifeval:2192",
+    "fingerprint": "d7c66e075ca68c4bde7d"
+   },
+   {
+    "index": 39,
+    "item_id": "ifeval:1219",
+    "fingerprint": "462dd87bf40bfcf7652f"
+   },
+   {
+    "index": 367,
+    "item_id": "ifeval:2905",
+    "fingerprint": "355a8c3c4cf2f1e22a9e"
+   },
+   {
+    "index": 158,
+    "item_id": "ifeval:1845",
+    "fingerprint": "510c9fe672024afd3f18"
+   },
+   {
+    "index": 539,
+    "item_id": "ifeval:3756",
+    "fingerprint": "2bd1f91f371bc953ea47"
+   },
+   {
+    "index": 103,
+    "item_id": "ifeval:1566",
+    "fingerprint": "83a68bee13f66af724e7"
+   },
+   {
+    "index": 76,
+    "item_id": "ifeval:1389",
+    "fingerprint": "cb6fdba1332e25762b28"
+   },
+   {
+    "index": 428,
+    "item_id": "ifeval:3256",
+    "fingerprint": "fea8b7a07b8de14c42c6"
+   },
+   {
+    "index": 29,
+    "item_id": "ifeval:1148",
+    "fingerprint": "1c531efd34b13f363930"
+   },
+   {
+    "index": 403,
+    "item_id": "ifeval:3109",
+    "fingerprint": "87722b4bafe92aaa87d0"
+   },
+   {
+    "index": 533,
+    "item_id": "ifeval:3750",
+    "fingerprint": "6d7423d59816e84befc8"
+   },
+   {
+    "index": 316,
+    "item_id": "ifeval:2653",
+    "fingerprint": "9b71079813c19e528b27"
+   },
+   {
+    "index": 34,
+    "item_id": "ifeval:1180",
+    "fingerprint": "37a19cc59d38509e59d6"
+   },
+   {
+    "index": 159,
+    "item_id": "ifeval:1857",
+    "fingerprint": "ba039e2c35338e1abf79"
+   },
+   {
+    "index": 478,
+    "item_id": "ifeval:3479",
+    "fingerprint": "1677da94814d2be0e2df"
+   },
+   {
+    "index": 94,
+    "item_id": "ifeval:1518",
+    "fingerprint": "6aa5b89c8bd8a4c74790"
+   },
+   {
+    "index": 309,
+    "item_id": "ifeval:2605",
+    "fingerprint": "be0ac59f48c8947e4970"
+   },
+   {
+    "index": 523,
+    "item_id": "ifeval:3718",
+    "fingerprint": "a7d0bea5247f03b5eaeb"
+   }
+  ]
+ }
+}

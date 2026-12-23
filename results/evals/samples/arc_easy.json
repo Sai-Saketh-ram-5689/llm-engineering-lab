@@ -1,0 +1,1876 @@
+{
+ "dataset": "arc_easy",
+ "split": "test",
+ "revision": "210d026faf9955653af8916fad021475a3f00453",
+ "n_total": 2376,
+ "rows_sha256": "aa02cfe33f57059a675c72e81addac0d374c8942cee48b850de44c21114451eb",
+ "file_sha256": [
+  "ARC-Easy/test-00000-of-00001.parquet:4160597d618ae851c7eb04e281574f3f654776216ac6b6641588d64527b47177"
+ ],
+ "seed": 2026121950,
+ "seed_rule": "SEED + crc32(dataset key)",
+ "pool_sizes": {
+  "dev": 20,
+  "pilot": 50,
+  "confirmatory": 300
+ },
+ "created_at": "2026-12-23T20:24:22+00:00",
+ "pools": {
+  "dev": [
+   {
+    "index": 1190,
+    "item_id": "arc_easy:Mercury_SC_417579",
+    "fingerprint": "382148f659566a5cc3f6"
+   },
+   {
+    "index": 1774,
+    "item_id": "arc_easy:NCEOGA_2013_5_39",
+    "fingerprint": "d467291f374a7eb421f6"
+   },
+   {
+    "index": 2035,
+    "item_id": "arc_easy:TIMSS_2007_8_pg125",
+    "fingerprint": "0f3627fd9d05be5026ec"
+   },
+   {
+    "index": 1616,
+    "item_id": "arc_easy:MCAS_2003_5_8",
+    "fingerprint": "2bf6eaee5997e1e21e11"
+   },
+   {
+    "index": 1886,
+    "item_id": "arc_easy:Mercury_7018393",
+    "fingerprint": "4fb64d2e05c707601158"
+   },
+   {
+    "index": 1712,
+    "item_id": "arc_easy:MCAS_1999_4_21",
+    "fingerprint": "51e2597f1916e7b90826"
+   },
+   {
+    "index": 1117,
+    "item_id": "arc_easy:Mercury_SC_401000",
+    "fingerprint": "a6f11df98284c62b091c"
+   },
+   {
+    "index": 1430,
+    "item_id": "arc_easy:Mercury_SC_408509",
+    "fingerprint": "5cb5d0ca4a8958847a6b"
+   },
+   {
+    "index": 8,
+    "item_id": "arc_easy:MCAS_2001_5_19",
+    "fingerprint": "c65a36c6a8c3ae756198"
+   },
+   {
+    "index": 151,
+    "item_id": "arc_easy:NYSEDREGENTS_2013_8_12",
+    "fingerprint": "949b6826930701deb434"
+   },
+   {
+    "index": 1828,
+    "item_id": "arc_easy:ACTAAP_2007_7_35",
+    "fingerprint": "0f187980266d6ea73caf"
+   },
+   {
+    "index": 313,
+    "item_id": "arc_easy:Mercury_SC_401214",
+    "fingerprint": "644b33c1c1dbd9c77592"
+   },
+   {
+    "index": 1975,
+    "item_id": "arc_easy:NAEP_2009_8_S10+2",
+    "fingerprint": "d1f767a6f18a404c8f8c"
+   },
+   {
+    "index": 629,
+    "item_id": "arc_easy:Mercury_SC_415005",
+    "fingerprint": "b8f29aec2a60155af098"
+   },
+   {
+    "index": 654,
+    "item_id": "arc_easy:Mercury_SC_415489",
+    "fingerprint": "353008bd4a1e4221187e"
+   },
+   {
+    "index": 1726,
+    "item_id": "arc_easy:Mercury_405875",
+    "fingerprint": "7a8d1b7c529e126e55a8"
+   },
+   {
+    "index": 1229,
+    "item_id": "arc_easy:Mercury_404898",
+    "fingerprint": "406c3f632c672d220a4f"
+   },
+   {
+    "index": 2009,
+    "item_id": "arc_easy:MCAS_2007_5_4785",
+    "fingerprint": "7b3c1ad253831955dcbf"
+   },
+   {
+    "index": 1458,
+    "item_id": "arc_easy:ACTAAP_2007_7_13",
+    "fingerprint": "81701acae35c5c5e6c83"
+   },
+   {
+    "index": 1897,
+    "item_id": "arc_easy:NYSEDREGENTS_2012_8_32",
+    "fingerprint": "eab89f7b0ecb12b27daf"
+   }
+  ],
+  "pilot": [
+   {
+    "index": 1277,
+    "item_id": "arc_easy:LEAP_2006_8_10411",
+    "fingerprint": "a0bf05871908dcc666d6"
+   },
+   {
+    "index": 1004,
+    "item_id": "arc_easy:MEAP_2005_8_1",
+    "fingerprint": "2712547ebd7b03c05bb9"
+   },
+   {
+    "index": 60,
+    "item_id": "arc_easy:Mercury_SC_402980",
+    "fingerprint": "c66e5d895ca81966b373"
+   },
+   {
+    "index": 1240,
+    "item_id": "arc_easy:Mercury_7063980",
+    "fingerprint": "280d7dea232f93666459"
+   },
+   {
+    "index": 2257,
+    "item_id": "arc_easy:Mercury_417470",
+    "fingerprint": "73e1cc8b6ff7b8430064"
+   },
+   {
+    "index": 2109,
+    "item_id": "arc_easy:Mercury_7033635",
+    "fingerprint": "50f88bd49c30204ae5d5"
+   },
+   {
+    "index": 553,
+    "item_id": "arc_easy:Mercury_7026758",
+    "fingerprint": "83969c82b01dc77ee55b"
+   },
+   {
+    "index": 970,
+    "item_id": "arc_easy:MCAS_1999_8_23",
+    "fingerprint": "916c6fe1031359922902"
+   },
+   {
+    "index": 1961,
+    "item_id": "arc_easy:ACTAAP_2007_7_14",
+    "fingerprint": "73636ffb6509e6155b00"
+   },
+   {
+    "index": 1369,
+    "item_id": "arc_easy:ACTAAP_2013_7_10",
+    "fingerprint": "f7c57c56368292351b3e"
+   },
+   {
+    "index": 829,
+    "item_id": "arc_easy:Mercury_7013895",
+    "fingerprint": "833d55392662d2893fb4"
+   },
+   {
+    "index": 489,
+    "item_id": "arc_easy:Mercury_7242900",
+    "fingerprint": "65009263c7df2a32b8aa"
+   },
+   {
+    "index": 156,
+    "item_id": "arc_easy:Mercury_7188370",
+    "fingerprint": "5ddc9623dca3f0b4d487"
+   },
+   {
+    "index": 244,
+    "item_id": "arc_easy:AIMS_2009_4_25",
+    "fingerprint": "ceb302770211a4e3ec5d"
+   },
+   {
+    "index": 1344,
+    "item_id": "arc_easy:MCAS_2001_5_14",
+    "fingerprint": "4504923e02fe8ef71575"
+   },
+   {
+    "index": 878,
+    "item_id": "arc_easy:MCAS_2015_8_20",
+    "fingerprint": "19881537867ee6c2b172"
+   },
+   {
+    "index": 44,
+    "item_id": "arc_easy:VASoL_2007_5_38",
+    "fingerprint": "95a756a84ff55820e75f"
+   },
+   {
+    "index": 103,
+    "item_id": "arc_easy:MCAS_1999_4_4",
+    "fingerprint": "2ead064f966c78ccd1ad"
+   },
+   {
+    "index": 1742,
+    "item_id": "arc_easy:Mercury_SC_414356",
+    "fingerprint": "a7124485b547d3399389"
+   },
+   {
+    "index": 472,
+    "item_id": "arc_easy:Mercury_7014560",
+    "fingerprint": "d78e53e8bd1410f8eaa3"
+   },
+   {
+    "index": 1956,
+    "item_id": "arc_easy:VASoL_2011_5_1",
+    "fingerprint": "d616aa225128965fce8b"
+   },
+   {
+    "index": 818,
+    "item_id": "arc_easy:Mercury_SC_401316",
+    "fingerprint": "28b294346d9d64e3963f"
+   },
+   {
+    "index": 1654,
+    "item_id": "arc_easy:TIMSS_2003_8_pg33",
+    "fingerprint": "dce5cd6d5119ac4a5118"
+   },
+   {
+    "index": 1205,
+    "item_id": "arc_easy:ACTAAP_2013_7_8",
+    "fingerprint": "dc7ba4fc62c9cda89276"
+   },
+   {
+    "index": 205,
+    "item_id": "arc_easy:OHAT_2007_5_12",
+    "fingerprint": "5c27f9d1ffc3431d46bc"
+   },
+   {
+    "index": 595,
+    "item_id": "arc_easy:Mercury_7250285",
+    "fingerprint": "58bf0f67f9936a694df5"
+   },
+   {
+    "index": 2160,
+    "item_id": "arc_easy:MCAS_2000_8_34",
+    "fingerprint": "203e804c2266fc53a582"
+   },
+   {
+    "index": 1731,
+    "item_id": "arc_easy:Mercury_SC_401673",
+    "fingerprint": "7049bba8485658cdc736"
+   },
+   {
+    "index": 1924,
+    "item_id": "arc_easy:Mercury_401646",
+    "fingerprint": "3fc1cfcbd638a6884b1c"
+   },
+   {
+    "index": 1687,
+    "item_id": "arc_easy:Mercury_SC_408939",
+    "fingerprint": "61188c930e1c139a6937"
+   },
+   {
+    "index": 563,
+    "item_id": "arc_easy:Mercury_405769",
+    "fingerprint": "1cbee96e78c566e736fe"
+   },
+   {
+    "index": 1175,
+    "item_id": "arc_easy:Mercury_7239365",
+    "fingerprint": "4a09162bbd158f60f9e8"
+   },
+   {
+    "index": 1107,
+    "item_id": "arc_easy:Mercury_182945",
+    "fingerprint": "60404c9adfd5cb765194"
+   },
+   {
+    "index": 1747,
+    "item_id": "arc_easy:VASoL_2009_5_23",
+    "fingerprint": "dfa8910f5fd78a02ece8"
+   },
+   {
+    "index": 1889,
+    "item_id": "arc_easy:NYSEDREGENTS_2015_8_35",
+    "fingerprint": "8aff0584240f4c934e60"
+   },
+   {
+    "index": 1876,
+    "item_id": "arc_easy:MEA_2013_5_9",
+    "fingerprint": "48552b365bb87f1d35c5"
+   },
+   {
+    "index": 535,
+    "item_id": "arc_easy:Mercury_7219695",
+    "fingerprint": "288fa859e36886083c75"
+   },
+   {
+    "index": 1353,
+    "item_id": "arc_easy:LEAP_2003_8_10393",
+    "fingerprint": "735d436e3d4ca7701c01"
+   },
+   {
+    "index": 42,
+    "item_id": "arc_easy:Mercury_7057593",
+    "fingerprint": "af2e30fb3ffd704142a2"
+   },
+   {
+    "index": 1535,
+    "item_id": "arc_easy:Mercury_SC_400118",
+    "fingerprint": "53c97c8699eb84c7e89d"
+   },
+   {
+    "index": 1268,
+    "item_id": "arc_easy:Mercury_7029313",
+    "fingerprint": "24bd23b31663c2e4540f"
+   },
+   {
+    "index": 1399,
+    "item_id": "arc_easy:MCAS_2014_8_19",
+    "fingerprint": "80d825bda600986ba5ba"
+   },
+   {
+    "index": 830,
+    "item_id": "arc_easy:MCAS_2011_8_17682",
+    "fingerprint": "a78eb120c439196aa021"
+   },
+   {
+    "index": 1617,
+    "item_id": "arc_easy:Mercury_7239453",
+    "fingerprint": "dd79ae60d47001c0e458"
+   },
+   {
+    "index": 1709,
+    "item_id": "arc_easy:Mercury_SC_415395",
+    "fingerprint": "d3b12542e7576981a88f"
+   },
+   {
+    "index": 142,
+    "item_id": "arc_easy:Mercury_7217088",
+    "fingerprint": "7cdd416a8a61d34bdb8f"
+   },
+   {
+    "index": 1389,
+    "item_id": "arc_easy:Mercury_SC_416653",
+    "fingerprint": "c32247d3e71618c6c01f"
+   },
+   {
+    "index": 2258,
+    "item_id": "arc_easy:Mercury_7200060",
+    "fingerprint": "27257044819004d7bc6c"
+   },
+   {
+    "index": 1388,
+    "item_id": "arc_easy:Mercury_7216773",
+    "fingerprint": "b9964c575538911565a7"
+   },
+   {
+    "index": 1870,
+    "item_id": "arc_easy:MCAS_8_2014_21",
+    "fingerprint": "b73e5106768d0e7f7906"
+   }
+  ],
+  "confirmatory": [
+   {
+    "index": 858,
+    "item_id": "arc_easy:Mercury_7018428",
+    "fingerprint": "6e67710d4bd831391ebb"
+   },
+   {
+    "index": 1384,
+    "item_id": "arc_easy:NYSEDREGENTS_2008_8_2",
+    "fingerprint": "d9d0259f2c204ec5ac11"
+   },
+   {
+    "index": 2001,
+    "item_id": "arc_easy:Mercury_405953",
+    "fingerprint": "6d1727e0a459c0d84728"
+   },
+   {
+    "index": 2073,
+    "item_id": "arc_easy:Mercury_415270",
+    "fingerprint": "84eef76977de3bd964c1"
+   },
+   {
+    "index": 1754,
+    "item_id": "arc_easy:MDSA_2008_8_25",
+    "fingerprint": "4bd3fdc0c1d5e1650f31"
+   },
+   {
+    "index": 409,
+    "item_id": "arc_easy:Mercury_7137043",
+    "fingerprint": "f17ad7c8f3229f969eba"
+   },
+   {
+    "index": 569,
+    "item_id": "arc_easy:Mercury_SC_400217",
+    "fingerprint": "c3798e7b238293bbb8fb"
+   },
+   {
+    "index": 90,
+    "item_id": "arc_easy:Mercury_7008453",
+    "fingerprint": "f89dbd7f1fcd2aa012d6"
+   },
+   {
+    "index": 71,
+    "item_id": "arc_easy:VASoL_2008_3_5",
+    "fingerprint": "f9b1ebb4cf2c9c1df2e7"
+   },
+   {
+    "index": 1472,
+    "item_id": "arc_easy:Mercury_SC_400923",
+    "fingerprint": "3c7c6cd62e3cb606e540"
+   },
+   {
+    "index": 572,
+    "item_id": "arc_easy:Mercury_7018463",
+    "fingerprint": "5a406de591aca0b4983c"
+   },
+   {
+    "index": 1794,
+    "item_id": "arc_easy:Mercury_SC_401780",
+    "fingerprint": "8fe4a40b64820f5379ac"
+   },
+   {
+    "index": 195,
+    "item_id": "arc_easy:Mercury_7044520",
+    "fingerprint": "9adff785be26870edf90"
+   },
+   {
+    "index": 1784,
+    "item_id": "arc_easy:MCAS_8_2015_13",
+    "fingerprint": "555961d09cc6c180f3bf"
+   },
+   {
+    "index": 2126,
+    "item_id": "arc_easy:Mercury_7227903",
+    "fingerprint": "8ce523fb347246726a51"
+   },
+   {
+    "index": 954,
+    "item_id": "arc_easy:Mercury_7267488",
+    "fingerprint": "2e6eb3efff72e1ad6d94"
+   },
+   {
+    "index": 2134,
+    "item_id": "arc_easy:Mercury_SC_401300",
+    "fingerprint": "6bde7b46ad3564b332a8"
+   },
+   {
+    "index": 1632,
+    "item_id": "arc_easy:NYSEDREGENTS_2010_4_29",
+    "fingerprint": "31019e842b4b8f8d2318"
+   },
+   {
+    "index": 1518,
+    "item_id": "arc_easy:MCAS_2000_8_12",
+    "fingerprint": "c39e595bf58e94399f39"
+   },
+   {
+    "index": 1177,
+    "item_id": "arc_easy:Mercury_7081288",
+    "fingerprint": "80cc2734f497f53d2221"
+   },
+   {
+    "index": 1097,
+    "item_id": "arc_easy:Mercury_410593",
+    "fingerprint": "615e3f0dfac840f1056a"
+   },
+   {
+    "index": 762,
+    "item_id": "arc_easy:MCAS_1999_8_17",
+    "fingerprint": "67f9e7ba1e895bc6a6eb"
+   },
+   {
+    "index": 865,
+    "item_id": "arc_easy:Mercury_7218908",
+    "fingerprint": "a0273866cff675a8524c"
+   },
+   {
+    "index": 422,
+    "item_id": "arc_easy:Mercury_177485",
+    "fingerprint": "9f3d9e642c211b04fa65"
+   },
+   {
+    "index": 1526,
+    "item_id": "arc_easy:Mercury_SC_415583",
+    "fingerprint": "22fc236202fb10f0b1a5"
+   },
+   {
+    "index": 123,
+    "item_id": "arc_easy:Mercury_7068688",
+    "fingerprint": "688fb0f3455a9d858fb9"
+   },
+   {
+    "index": 410,
+    "item_id": "arc_easy:Mercury_7216633",
+    "fingerprint": "1249bc3ddd6bf053163a"
+   },
+   {
+    "index": 1256,
+    "item_id": "arc_easy:MDSA_2008_8_38",
+    "fingerprint": "c469b54b80214ef7f6de"
+   },
+   {
+    "index": 126,
+    "item_id": "arc_easy:NCEOGA_2013_8_6",
+    "fingerprint": "ad3c1d58e5389184d731"
+   },
+   {
+    "index": 331,
+    "item_id": "arc_easy:MCAS_2010_8_12019",
+    "fingerprint": "5eb370566b5756eb4333"
+   },
+   {
+    "index": 40,
+    "item_id": "arc_easy:Mercury_7032865",
+    "fingerprint": "b4597ae8178512458f86"
+   },
+   {
+    "index": 382,
+    "item_id": "arc_easy:Mercury_7246960",
+    "fingerprint": "86504df6b9c98a7831a0"
+   },
+   {
+    "index": 78,
+    "item_id": "arc_easy:Mercury_7071418",
+    "fingerprint": "63a1b6c0f2f6cf24a86e"
+   },
+   {
+    "index": 2246,
+    "item_id": "arc_easy:ACTAAP_2011_5_6",
+    "fingerprint": "e8408ed177c4169e2b28"
+   },
+   {
+    "index": 105,
+    "item_id": "arc_easy:Mercury_SC_416124",
+    "fingerprint": "d31fef91334a2458f925"
+   },
+   {
+    "index": 2348,
+    "item_id": "arc_easy:Mercury_SC_404974",
+    "fingerprint": "cd8b139faa6a9d796a72"
+   },
+   {
+    "index": 1855,
+    "item_id": "arc_easy:Mercury_404101",
+    "fingerprint": "b107702c23da98d530c0"
+   },
+   {
+    "index": 138,
+    "item_id": "arc_easy:Mercury_SC_408357",
+    "fingerprint": "0ab69500ba2102b5abdd"
+   },
+   {
+    "index": 805,
+    "item_id": "arc_easy:Mercury_180198",
+    "fingerprint": "b5cef9f695ce6198e01f"
+   },
+   {
+    "index": 1745,
+    "item_id": "arc_easy:Mercury_7092243",
+    "fingerprint": "f34331100b60778e356e"
+   },
+   {
+    "index": 1491,
+    "item_id": "arc_easy:ACTAAP_2008_7_16",
+    "fingerprint": "85d8414b5cef53086908"
+   },
+   {
+    "index": 686,
+    "item_id": "arc_easy:NYSEDREGENTS_2010_8_15",
+    "fingerprint": "f6f9355f350425b41787"
+   },
+   {
+    "index": 852,
+    "item_id": "arc_easy:Mercury_SC_406688",
+    "fingerprint": "413683ec0510abf5b7c2"
+   },
+   {
+    "index": 1037,
+    "item_id": "arc_easy:Mercury_SC_415350",
+    "fingerprint": "06246a6d515402c1d986"
+   },
+   {
+    "index": 2373,
+    "item_id": "arc_easy:TIMSS_2003_8_pg101",
+    "fingerprint": "18920f721c563aee661d"
+   },
+   {
+    "index": 832,
+    "item_id": "arc_easy:Mercury_7029785",
+    "fingerprint": "14952c9b694fbccc3801"
+   },
+   {
+    "index": 1149,
+    "item_id": "arc_easy:MCAS_2010_8_12003",
+    "fingerprint": "672279f225aad36d8367"
+   },
+   {
+    "index": 974,
+    "item_id": "arc_easy:MCAS_2003_8_10",
+    "fingerprint": "7f81c28e41d14e4fb873"
+   },
+   {
+    "index": 275,
+    "item_id": "arc_easy:Mercury_7234395",
+    "fingerprint": "13efbf7f3c56a08f7a17"
+   },
+   {
+    "index": 2255,
+    "item_id": "arc_easy:Mercury_7270533",
+    "fingerprint": "6c19e57eb91c88d5998f"
+   },
+   {
+    "index": 1559,
+    "item_id": "arc_easy:CSZ_2004_5_CSZ10100",
+    "fingerprint": "c55cd51074d8c184b733"
+   },
+   {
+    "index": 355,
+    "item_id": "arc_easy:Mercury_407132",
+    "fingerprint": "8f8b60aa396c5d1735e8"
+   },
+   {
+    "index": 827,
+    "item_id": "arc_easy:Mercury_SC_408344",
+    "fingerprint": "bcd3494c30cafb16c7d5"
+   },
+   {
+    "index": 1703,
+    "item_id": "arc_easy:Mercury_7222145",
+    "fingerprint": "6bb8e39fd2f77c6f5c4f"
+   },
+   {
+    "index": 196,
+    "item_id": "arc_easy:Mercury_SC_400518",
+    "fingerprint": "dc9a29f48ea8b784c080"
+   },
+   {
+    "index": 1612,
+    "item_id": "arc_easy:Mercury_SC_LBS10064",
+    "fingerprint": "87d65c21695b98b66034"
+   },
+   {
+    "index": 475,
+    "item_id": "arc_easy:MCAS_2011_5_17671",
+    "fingerprint": "6911b441c5424aa3f394"
+   },
+   {
+    "index": 1610,
+    "item_id": "arc_easy:Mercury_SC_405232",
+    "fingerprint": "71424bd3da24f7c8f809"
+   },
+   {
+    "index": 1049,
+    "item_id": "arc_easy:Mercury_404107",
+    "fingerprint": "c812fd30422684700f3d"
+   },
+   {
+    "index": 286,
+    "item_id": "arc_easy:Mercury_SC_406684",
+    "fingerprint": "eb4a21cb7a8fe1bf0ae4"
+   },
+   {
+    "index": 2304,
+    "item_id": "arc_easy:NYSEDREGENTS_2010_8_17",
+    "fingerprint": "82030a00d4373ed830fc"
+   },
+   {
+    "index": 949,
+    "item_id": "arc_easy:Mercury_7211260",
+    "fingerprint": "83d3644344027e01cd24"
+   },
+   {
+    "index": 2248,
+    "item_id": "arc_easy:Mercury_SC_401288",
+    "fingerprint": "159671586b204a08986a"
+   },
+   {
+    "index": 408,
+    "item_id": "arc_easy:Mercury_416550",
+    "fingerprint": "ae4cb7d3e69967ea6a8d"
+   },
+   {
+    "index": 1349,
+    "item_id": "arc_easy:ACTAAP_2015_7_4",
+    "fingerprint": "d4af248954fe317780ec"
+   },
+   {
+    "index": 653,
+    "item_id": "arc_easy:Mercury_SC_408425",
+    "fingerprint": "50cb7e577e2e68d105d0"
+   },
+   {
+    "index": 1772,
+    "item_id": "arc_easy:Mercury_403681",
+    "fingerprint": "b005b50fb494bfb0abde"
+   },
+   {
+    "index": 358,
+    "item_id": "arc_easy:Mercury_SC_401827",
+    "fingerprint": "2c9e01ceb20c3663caca"
+   },
+   {
+    "index": 790,
+    "item_id": "arc_easy:Mercury_7075215",
+    "fingerprint": "ada05833c6640d11f94c"
+   },
+   {
+    "index": 2222,
+    "item_id": "arc_easy:NYSEDREGENTS_2010_4_3",
+    "fingerprint": "cde99ff19bf96f22a8ba"
+   },
+   {
+    "index": 1845,
+    "item_id": "arc_easy:Mercury_189980",
+    "fingerprint": "34de8a170e81b8865908"
+   },
+   {
+    "index": 2316,
+    "item_id": "arc_easy:NYSEDREGENTS_2015_4_27",
+    "fingerprint": "b922baa7ed2757594e7a"
+   },
+   {
+    "index": 1763,
+    "item_id": "arc_easy:Mercury_7248290",
+    "fingerprint": "b00b386aafbdcb73b8e7"
+   },
+   {
+    "index": 799,
+    "item_id": "arc_easy:Mercury_7071803",
+    "fingerprint": "e1cada28b502416f17bb"
+   },
+   {
+    "index": 1652,
+    "item_id": "arc_easy:VASoL_2010_3_11",
+    "fingerprint": "5967f840957d2d16f7fe"
+   },
+   {
+    "index": 2270,
+    "item_id": "arc_easy:Mercury_7223265",
+    "fingerprint": "5173abd0679f6c47f24d"
+   },
+   {
+    "index": 862,
+    "item_id": "arc_easy:Mercury_400060",
+    "fingerprint": "f1180a08f655abc0bc92"
+   },
+   {
+    "index": 957,
+    "item_id": "arc_easy:Mercury_7162803",
+    "fingerprint": "356bc060cbebde95ae62"
+   },
+   {
+    "index": 538,
+    "item_id": "arc_easy:Mercury_SC_400048",
+    "fingerprint": "0b05b935cee5a8adec92"
+   },
+   {
+    "index": 1554,
+    "item_id": "arc_easy:Mercury_7119875",
+    "fingerprint": "c55a78f8de95e7087862"
+   },
+   {
+    "index": 1099,
+    "item_id": "arc_easy:Mercury_SC_405881",
+    "fingerprint": "90038c141c56288c1457"
+   },
+   {
+    "index": 959,
+    "item_id": "arc_easy:MCAS_2012_8_23653",
+    "fingerprint": "7dda9d7b23a1b8407df5"
+   },
+   {
+    "index": 628,
+    "item_id": "arc_easy:Mercury_7017920",
+    "fingerprint": "07bbb774a77da9c3bcd4"
+   },
+   {
+    "index": 1372,
+    "item_id": "arc_easy:Mercury_7250268",
+    "fingerprint": "549eb8e15e1ce8b62247"
+   },
+   {
+    "index": 1714,
+    "item_id": "arc_easy:Mercury_SC_407690",
+    "fingerprint": "25f9af40cd2518fca4c6"
+   },
+   {
+    "index": 808,
+    "item_id": "arc_easy:AKDE&ED_2012_4_2",
+    "fingerprint": "b6ccdadb8b94bd73bcbd"
+   },
+   {
+    "index": 226,
+    "item_id": "arc_easy:Mercury_SC_402238",
+    "fingerprint": "b86d44eca62e9763f3b9"
+   },
+   {
+    "index": 1947,
+    "item_id": "arc_easy:ACTAAP_2010_5_12",
+    "fingerprint": "826ce6f8b89cd4592016"
+   },
+   {
+    "index": 2061,
+    "item_id": "arc_easy:Mercury_7034895",
+    "fingerprint": "2ea778a21402479455c7"
+   },
+   {
+    "index": 1705,
+    "item_id": "arc_easy:Mercury_SC_400675",
+    "fingerprint": "541a370ba99269620300"
+   },
+   {
+    "index": 1537,
+    "item_id": "arc_easy:Mercury_7015575",
+    "fingerprint": "df418958b2ee799839fe"
+   },
+   {
+    "index": 1298,
+    "item_id": "arc_easy:Mercury_7027108",
+    "fingerprint": "b77477846f1937ab081b"
+   },
+   {
+    "index": 1146,
+    "item_id": "arc_easy:Mercury_7040758",
+    "fingerprint": "6c9945726172941be856"
+   },
+   {
+    "index": 91,
+    "item_id": "arc_easy:NYSEDREGENTS_2010_8_14",
+    "fingerprint": "b0a2f2e00ae7b37630a7"
+   },
+   {
+    "index": 1486,
+    "item_id": "arc_easy:Mercury_SC_400844",
+    "fingerprint": "6372e4ae6308909358b5"
+   },
+   {
+    "index": 1759,
+    "item_id": "arc_easy:Mercury_7245123",
+    "fingerprint": "6e4cfc8b31c6392074e5"
+   },
+   {
+    "index": 298,
+    "item_id": "arc_easy:Mercury_405595",
+    "fingerprint": "e612d825b8c0f3256e33"
+   },
+   {
+    "index": 1432,
+    "item_id": "arc_easy:Mercury_7068950",
+    "fingerprint": "444d7461534d47d08e55"
+   },
+   {
+    "index": 767,
+    "item_id": "arc_easy:NCEOGA_2013_8_29",
+    "fingerprint": "8ffeaf3ece57806f117f"
+   },
+   {
+    "index": 334,
+    "item_id": "arc_easy:NYSEDREGENTS_2012_8_9",
+    "fingerprint": "32acc958411c3a5508bc"
+   },
+   {
+    "index": 1850,
+    "item_id": "arc_easy:Mercury_SC_407195",
+    "fingerprint": "3a516ae48d752879f4c7"
+   },
+   {
+    "index": 255,
+    "item_id": "arc_easy:AIMS_2008_4_6",
+    "fingerprint": "1ed14133925ceab04ec5"
+   },
+   {
+    "index": 2080,
+    "item_id": "arc_easy:Mercury_404892",
+    "fingerprint": "a6c67ea20e2295b94c0b"
+   },
+   {
+    "index": 747,
+    "item_id": "arc_easy:TAKS_2009_5_20",
+    "fingerprint": "fa7cdd36fc92b27799c4"
+   },
+   {
+    "index": 916,
+    "item_id": "arc_easy:Mercury_7181633",
+    "fingerprint": "851a7225f076fd28f7bc"
+   },
+   {
+    "index": 513,
+    "item_id": "arc_easy:Mercury_400278",
+    "fingerprint": "1c9818d0f8057c045afb"
+   },
+   {
+    "index": 2365,
+    "item_id": "arc_easy:Mercury_7185255",
+    "fingerprint": "a2c2617c27ea989a07eb"
+   },
+   {
+    "index": 1269,
+    "item_id": "arc_easy:MCAS_2000_8_23",
+    "fingerprint": "1f89938330fa1ce7e3fd"
+   },
+   {
+    "index": 1810,
+    "item_id": "arc_easy:NCEOGA_2013_5_32",
+    "fingerprint": "24149b27bfd939dec010"
+   },
+   {
+    "index": 1095,
+    "item_id": "arc_easy:MEA_2013_8_19",
+    "fingerprint": "f5634434116d2d5e91d3"
+   },
+   {
+    "index": 782,
+    "item_id": "arc_easy:Mercury_SC_405734",
+    "fingerprint": "b403d7b162e000cf8a60"
+   },
+   {
+    "index": 590,
+    "item_id": "arc_easy:MEA_2016_5_8",
+    "fingerprint": "a19a9458c95f2803a4a1"
+   },
+   {
+    "index": 1882,
+    "item_id": "arc_easy:LEAP__7_10346",
+    "fingerprint": "0ef2a1a99e0fe1e7e643"
+   },
+   {
+    "index": 573,
+    "item_id": "arc_easy:Mercury_SC_401833",
+    "fingerprint": "d419fe843b52f96fb827"
+   },
+   {
+    "index": 463,
+    "item_id": "arc_easy:MCAS_2004_5_14",
+    "fingerprint": "528aaf3ddb4eefb7f5b5"
+   },
+   {
+    "index": 1405,
+    "item_id": "arc_easy:VASoL_2007_5_12",
+    "fingerprint": "1d4acece8109f2664870"
+   },
+   {
+    "index": 523,
+    "item_id": "arc_easy:Mercury_7264145",
+    "fingerprint": "9faa4979ba522f662779"
+   },
+   {
+    "index": 1141,
+    "item_id": "arc_easy:Mercury_SC_415454",
+    "fingerprint": "ea9e7df7c15fe3e959b2"
+   },
+   {
+    "index": 75,
+    "item_id": "arc_easy:LEAP_2005_8_10403",
+    "fingerprint": "0332f8a4905bdfba52eb"
+   },
+   {
+    "index": 379,
+    "item_id": "arc_easy:Mercury_SC_415584",
+    "fingerprint": "b921d3da98eeef07259d"
+   },
+   {
+    "index": 1577,
+    "item_id": "arc_easy:Mercury_7013230",
+    "fingerprint": "4151e9ae38ccd1d6b465"
+   },
+   {
+    "index": 784,
+    "item_id": "arc_easy:Mercury_7197960",
+    "fingerprint": "c98bcbee73e076a1603a"
+   },
+   {
+    "index": 361,
+    "item_id": "arc_easy:MEA_2014_5_12",
+    "fingerprint": "250ca96cfd0035f5e33d"
+   },
+   {
+    "index": 579,
+    "item_id": "arc_easy:Mercury_405942",
+    "fingerprint": "977e63acfa66e3120506"
+   },
+   {
+    "index": 1913,
+    "item_id": "arc_easy:MCAS_1999_8_36",
+    "fingerprint": "cf555921ad5c280f4333"
+   },
+   {
+    "index": 131,
+    "item_id": "arc_easy:MSA_2012_5_28",
+    "fingerprint": "25c002edac0aef7a29d7"
+   },
+   {
+    "index": 1171,
+    "item_id": "arc_easy:MEA_2016_8_19",
+    "fingerprint": "5d419f47437a0fb33b7e"
+   },
+   {
+    "index": 1935,
+    "item_id": "arc_easy:Mercury_406785",
+    "fingerprint": "3bac2e92bcc69bc6fd18"
+   },
+   {
+    "index": 1227,
+    "item_id": "arc_easy:AKDE&ED_2008_4_8",
+    "fingerprint": "068a325e420a312603d0"
+   },
+   {
+    "index": 836,
+    "item_id": "arc_easy:Mercury_SC_405490",
+    "fingerprint": "4a5ec1830ce872547880"
+   },
+   {
+    "index": 464,
+    "item_id": "arc_easy:Mercury_SC_409024",
+    "fingerprint": "7d023a0afc53dfbcd973"
+   },
+   {
+    "index": 564,
+    "item_id": "arc_easy:Mercury_SC_400359",
+    "fingerprint": "14354b2dcd88378b3d5e"
+   },
+   {
+    "index": 121,
+    "item_id": "arc_easy:Mercury_SC_LBS10020",
+    "fingerprint": "f968373fa79ab8627426"
+   },
+   {
+    "index": 1545,
+    "item_id": "arc_easy:Mercury_7027388",
+    "fingerprint": "e986bd4f82513cd540fc"
+   },
+   {
+    "index": 1235,
+    "item_id": "arc_easy:Mercury_SC_415469",
+    "fingerprint": "99fc5d0a58a68e8f09de"
+   },
+   {
+    "index": 780,
+    "item_id": "arc_easy:Mercury_SC_405020",
+    "fingerprint": "6c1eba50f632e7b6f3e8"
+   },
+   {
+    "index": 1546,
+    "item_id": "arc_easy:Mercury_7271425",
+    "fingerprint": "3d9b5cb1acaa2b9f3543"
+   },
+   {
+    "index": 1501,
+    "item_id": "arc_easy:NYSEDREGENTS_2013_4_13",
+    "fingerprint": "db79d202aea49ddff030"
+   },
+   {
+    "index": 340,
+    "item_id": "arc_easy:VASoL_2009_5_24",
+    "fingerprint": "b0f2198a21ed19c69921"
+   },
+   {
+    "index": 251,
+    "item_id": "arc_easy:MCAS_1999_8_9",
+    "fingerprint": "abedad762fa3a928ac0a"
+   },
+   {
+    "index": 501,
+    "item_id": "arc_easy:Mercury_7218050",
+    "fingerprint": "198521735316e51f878b"
+   },
+   {
+    "index": 1592,
+    "item_id": "arc_easy:MCAS_2000_8_2",
+    "fingerprint": "1dad5b36f6d536a4b225"
+   },
+   {
+    "index": 1289,
+    "item_id": "arc_easy:Mercury_7141733",
+    "fingerprint": "ee6a2898f3079166ff4e"
+   },
+   {
+    "index": 507,
+    "item_id": "arc_easy:Mercury_7248203",
+    "fingerprint": "216a51c61358801986c1"
+   },
+   {
+    "index": 1923,
+    "item_id": "arc_easy:Mercury_SC_416134",
+    "fingerprint": "cb5fa4102aebf12bd4b5"
+   },
+   {
+    "index": 1877,
+    "item_id": "arc_easy:Mercury_7043908",
+    "fingerprint": "c239d725c6b4f7d8e569"
+   },
+   {
+    "index": 1160,
+    "item_id": "arc_easy:VASoL_2008_5_16",
+    "fingerprint": "d7067700530f5fce8791"
+   },
+   {
+    "index": 2044,
+    "item_id": "arc_easy:Mercury_SC_400017",
+    "fingerprint": "0b3b038d7cb9bd4e738f"
+   },
+   {
+    "index": 304,
+    "item_id": "arc_easy:TAKS_2009_8_24",
+    "fingerprint": "17a69968bfdb79248633"
+   },
+   {
+    "index": 343,
+    "item_id": "arc_easy:MCAS_2004_8_22",
+    "fingerprint": "69afd4933683e0817e04"
+   },
+   {
+    "index": 169,
+    "item_id": "arc_easy:Mercury_7092400",
+    "fingerprint": "09d6ec4754a9411ff01f"
+   },
+   {
+    "index": 690,
+    "item_id": "arc_easy:Mercury_7268153",
+    "fingerprint": "ad0a062c8b1005dd2d65"
+   },
+   {
+    "index": 329,
+    "item_id": "arc_easy:Mercury_7106610",
+    "fingerprint": "bd8619a6d484b1201e87"
+   },
+   {
+    "index": 1702,
+    "item_id": "arc_easy:Mercury_7137078",
+    "fingerprint": "3b2c3b4c0b5f37427894"
+   },
+   {
+    "index": 2095,
+    "item_id": "arc_easy:VASoL_2007_5_17",
+    "fingerprint": "c0ead14a566935554b11"
+   },
+   {
+    "index": 1194,
+    "item_id": "arc_easy:NYSEDREGENTS_2013_8_40",
+    "fingerprint": "f24f4b93f38cc9f32836"
+   },
+   {
+    "index": 77,
+    "item_id": "arc_easy:Mercury_SC_402251",
+    "fingerprint": "8e529983c7470da3e943"
+   },
+   {
+    "index": 2111,
+    "item_id": "arc_easy:Mercury_SC_408629",
+    "fingerprint": "06ea7672749d9aa10998"
+   },
+   {
+    "index": 1498,
+    "item_id": "arc_easy:Mercury_7221393",
+    "fingerprint": "9d2c61cb3a0327b92da0"
+   },
+   {
+    "index": 602,
+    "item_id": "arc_easy:Mercury_SC_406024",
+    "fingerprint": "bfd5399309d0b51e2ff8"
+   },
+   {
+    "index": 109,
+    "item_id": "arc_easy:Mercury_7084315",
+    "fingerprint": "a454a79b138d9dd503ae"
+   },
+   {
+    "index": 460,
+    "item_id": "arc_easy:NYSEDREGENTS_2015_4_12",
+    "fingerprint": "491b3f7fd30768fc1187"
+   },
+   {
+    "index": 1119,
+    "item_id": "arc_easy:TIMSS_2011_8_pg25",
+    "fingerprint": "3c050abf1f787cdd7acf"
+   },
+   {
+    "index": 662,
+    "item_id": "arc_easy:Mercury_SC_406851",
+    "fingerprint": "73ef38ff1c4bee8b3a66"
+   },
+   {
+    "index": 1418,
+    "item_id": "arc_easy:Mercury_7005128",
+    "fingerprint": "6e723e360f2fcd91ad97"
+   },
+   {
+    "index": 565,
+    "item_id": "arc_easy:Mercury_7011393",
+    "fingerprint": "b05efafc0ac313643e7b"
+   },
+   {
+    "index": 2108,
+    "item_id": "arc_easy:Mercury_7128240",
+    "fingerprint": "532307c3f19c9d06a523"
+   },
+   {
+    "index": 2010,
+    "item_id": "arc_easy:Mercury_SC_400035",
+    "fingerprint": "d995a4bbbae6b4809177"
+   },
+   {
+    "index": 49,
+    "item_id": "arc_easy:ACTAAP_2009_5_4",
+    "fingerprint": "cb16724e58092c86a7a2"
+   },
+   {
+    "index": 236,
+    "item_id": "arc_easy:Mercury_7001575",
+    "fingerprint": "1db1fa694355fb09508e"
+   },
+   {
+    "index": 1257,
+    "item_id": "arc_easy:MCAS_2012_5_22237",
+    "fingerprint": "9440fb4cef668ee75b74"
+   },
+   {
+    "index": 2176,
+    "item_id": "arc_easy:Mercury_7083563",
+    "fingerprint": "6d7d15762b6461bdc544"
+   },
+   {
+    "index": 431,
+    "item_id": "arc_easy:AKDE&ED_2012_4_39",
+    "fingerprint": "3ce787dd9fbe0f51c83d"
+   },
+   {
+    "index": 1513,
+    "item_id": "arc_easy:Mercury_7092278",
+    "fingerprint": "58d4743c6cb8a3d88486"
+   },
+   {
+    "index": 812,
+    "item_id": "arc_easy:NYSEDREGENTS_2008_8_18",
+    "fingerprint": "2627c09f7b5361293e93"
+   },
+   {
+    "index": 1558,
+    "item_id": "arc_easy:Mercury_404987",
+    "fingerprint": "f7b9a6501eab74d677c3"
+   },
+   {
+    "index": 315,
+    "item_id": "arc_easy:MCAS_2008_5_5632",
+    "fingerprint": "4616c3f2947ce1e40f83"
+   },
+   {
+    "index": 112,
+    "item_id": "arc_easy:Mercury_SC_400040",
+    "fingerprint": "09a923a8dfe83f4f2000"
+   },
+   {
+    "index": 270,
+    "item_id": "arc_easy:MSA_2012_8_36",
+    "fingerprint": "ca42d6a7ad7267b67c34"
+   },
+   {
+    "index": 1789,
+    "item_id": "arc_easy:Mercury_7216615",
+    "fingerprint": "a7495c1f65bb71c1ca49"
+   },
+   {
+    "index": 2317,
+    "item_id": "arc_easy:Mercury_7212048",
+    "fingerprint": "fa836056e3c4e7811a6e"
+   },
+   {
+    "index": 584,
+    "item_id": "arc_easy:Mercury_412625",
+    "fingerprint": "0a69495f2916617d189a"
+   },
+   {
+    "index": 1992,
+    "item_id": "arc_easy:NYSEDREGENTS_2010_4_19",
+    "fingerprint": "0632369e06f14bb4e6be"
+   },
+   {
+    "index": 915,
+    "item_id": "arc_easy:Mercury_SC_401358",
+    "fingerprint": "46e7ce36e5b556242356"
+   },
+   {
+    "index": 934,
+    "item_id": "arc_easy:MDSA_2013_8_33",
+    "fingerprint": "75607a487f4dc99b55b3"
+   },
+   {
+    "index": 1301,
+    "item_id": "arc_easy:VASoL_2007_5_30",
+    "fingerprint": "1e3649b722b1309ab6f2"
+   },
+   {
+    "index": 1515,
+    "item_id": "arc_easy:Mercury_7211558",
+    "fingerprint": "20ce2c384b7a27ed866d"
+   },
+   {
+    "index": 1732,
+    "item_id": "arc_easy:Mercury_SC_408556",
+    "fingerprint": "d9cec04f87c999e87d8b"
+   },
+   {
+    "index": 1842,
+    "item_id": "arc_easy:NYSEDREGENTS_2010_4_2",
+    "fingerprint": "b813a2df91dbd4eec0ed"
+   },
+   {
+    "index": 979,
+    "item_id": "arc_easy:LEAP__7_10345",
+    "fingerprint": "f45e1620eaa3ef11d722"
+   },
+   {
+    "index": 1094,
+    "item_id": "arc_easy:Mercury_7025130",
+    "fingerprint": "3482dbcc8bfd82be735a"
+   },
+   {
+    "index": 1214,
+    "item_id": "arc_easy:NYSEDREGENTS_2013_4_29",
+    "fingerprint": "8eeb70577676ef4b5d32"
+   },
+   {
+    "index": 638,
+    "item_id": "arc_easy:Mercury_405107",
+    "fingerprint": "71d33766a12a9d4f32e5"
+   },
+   {
+    "index": 627,
+    "item_id": "arc_easy:Mercury_405951",
+    "fingerprint": "b33ac220c0e6096c3b41"
+   },
+   {
+    "index": 1817,
+    "item_id": "arc_easy:Mercury_7016695",
+    "fingerprint": "db3dd2efb45417c003df"
+   },
+   {
+    "index": 1467,
+    "item_id": "arc_easy:Mercury_7271355",
+    "fingerprint": "8623e9713c46060d9900"
+   },
+   {
+    "index": 72,
+    "item_id": "arc_easy:Mercury_SC_415390",
+    "fingerprint": "95934b9e74c3132964a3"
+   },
+   {
+    "index": 2215,
+    "item_id": "arc_easy:Mercury_SC_415478",
+    "fingerprint": "5a0f53fdb7b92e06fcf0"
+   },
+   {
+    "index": 943,
+    "item_id": "arc_easy:Mercury_SC_400610",
+    "fingerprint": "4221e4af9a37fb788804"
+   },
+   {
+    "index": 749,
+    "item_id": "arc_easy:NYSEDREGENTS_2013_8_13",
+    "fingerprint": "56752e2cb00a0809bfb2"
+   },
+   {
+    "index": 1586,
+    "item_id": "arc_easy:Mercury_411070",
+    "fingerprint": "81f1f04ec45278e9a1cb"
+   },
+   {
+    "index": 843,
+    "item_id": "arc_easy:Mercury_SC_401136",
+    "fingerprint": "08c41f0c00db102a54a7"
+   },
+   {
+    "index": 249,
+    "item_id": "arc_easy:Mercury_SC_LBS10616",
+    "fingerprint": "739ddc1c709b205bd951"
+   },
+   {
+    "index": 104,
+    "item_id": "arc_easy:Mercury_7247923",
+    "fingerprint": "5473a767b39d30802a56"
+   },
+   {
+    "index": 2372,
+    "item_id": "arc_easy:Mercury_7030450",
+    "fingerprint": "3ef15168c5979d872437"
+   },
+   {
+    "index": 1150,
+    "item_id": "arc_easy:AKDE&ED_2008_4_33",
+    "fingerprint": "c0aa8d520ad604430f0d"
+   },
+   {
+    "index": 1350,
+    "item_id": "arc_easy:Mercury_SC_LBS10949",
+    "fingerprint": "5c728c4bfeeff064680d"
+   },
+   {
+    "index": 1996,
+    "item_id": "arc_easy:Mercury_SC_400307",
+    "fingerprint": "f03cf62ee4a7f7af8de5"
+   },
+   {
+    "index": 591,
+    "item_id": "arc_easy:ACTAAP_2014_5_13",
+    "fingerprint": "7dd195706ee77f04a244"
+   },
+   {
+    "index": 1730,
+    "item_id": "arc_easy:Mercury_7056490",
+    "fingerprint": "19bf413a38414a2faeff"
+   },
+   {
+    "index": 851,
+    "item_id": "arc_easy:Mercury_SC_406543",
+    "fingerprint": "a39f296192f027b3d07f"
+   },
+   {
+    "index": 860,
+    "item_id": "arc_easy:Mercury_411737",
+    "fingerprint": "0b73f48a9ed56590bab2"
+   },
+   {
+    "index": 47,
+    "item_id": "arc_easy:ACTAAP_2010_5_5",
+    "fingerprint": "a2a6688403d6ca97ca56"
+   },
+   {
+    "index": 1958,
+    "item_id": "arc_easy:Mercury_7161035",
+    "fingerprint": "8fb09913b96c3144eaa7"
+   },
+   {
+    "index": 1014,
+    "item_id": "arc_easy:Mercury_7026775",
+    "fingerprint": "1fadcdf999100b30248c"
+   },
+   {
+    "index": 622,
+    "item_id": "arc_easy:MCAS_2011_5_11",
+    "fingerprint": "d801e2b5787b844ed641"
+   },
+   {
+    "index": 1038,
+    "item_id": "arc_easy:MCAS_2000_8_17",
+    "fingerprint": "3b47350b1d188d5f2ff1"
+   },
+   {
+    "index": 1091,
+    "item_id": "arc_easy:Mercury_SC_406016",
+    "fingerprint": "f3fa2b9d87cfa5924e0c"
+   },
+   {
+    "index": 1627,
+    "item_id": "arc_easy:Mercury_7099260",
+    "fingerprint": "00ff67549b5760b5ba6a"
+   },
+   {
+    "index": 1338,
+    "item_id": "arc_easy:Mercury_SC_413085",
+    "fingerprint": "d20b69a1e51206c9c881"
+   },
+   {
+    "index": 1453,
+    "item_id": "arc_easy:NYSEDREGENTS_2013_8_22",
+    "fingerprint": "e5b7397e75fcd74c6fbd"
+   },
+   {
+    "index": 496,
+    "item_id": "arc_easy:Mercury_SC_415394",
+    "fingerprint": "01b436060e03a7e0c1f9"
+   },
+   {
+    "index": 3,
+    "item_id": "arc_easy:NYSEDREGENTS_2015_4_8",
+    "fingerprint": "590b790bbe721d16c685"
+   },
+   {
+    "index": 1422,
+    "item_id": "arc_easy:MEA_2014_8_18",
+    "fingerprint": "8a879ae03b132645cc6d"
+   },
+   {
+    "index": 603,
+    "item_id": "arc_easy:Mercury_406773",
+    "fingerprint": "82333d6726f1c7afc0cc"
+   },
+   {
+    "index": 1985,
+    "item_id": "arc_easy:Mercury_7041230",
+    "fingerprint": "5af2d9b71925ec641368"
+   },
+   {
+    "index": 1837,
+    "item_id": "arc_easy:Mercury_7026618",
+    "fingerprint": "8e5ac3a3b8bfafd4f324"
+   },
+   {
+    "index": 817,
+    "item_id": "arc_easy:MSA_2013_5_15",
+    "fingerprint": "739a2b05002aa7a31a23"
+   },
+   {
+    "index": 149,
+    "item_id": "arc_easy:ACTAAP_2008_7_13",
+    "fingerprint": "fa5d0ad9d5ef8c1d2000"
+   },
+   {
+    "index": 1263,
+    "item_id": "arc_easy:Mercury_SC_408925",
+    "fingerprint": "656c441808b13265b11f"
+   },
+   {
+    "index": 835,
+    "item_id": "arc_easy:Mercury_401313",
+    "fingerprint": "3630593472c9b3436d79"
+   },
+   {
+    "index": 586,
+    "item_id": "arc_easy:TAKS_2009_8_12",
+    "fingerprint": "34696aec248c91e1db98"
+   },
+   {
+    "index": 1973,
+    "item_id": "arc_easy:Mercury_SC_400003",
+    "fingerprint": "fdf0b81768bc9ae9ae88"
+   },
+   {
+    "index": 1655,
+    "item_id": "arc_easy:Mercury_7016415",
+    "fingerprint": "c54a3666b2c34522258f"
+   },
+   {
+    "index": 1564,
+    "item_id": "arc_easy:Mercury_7041930",
+    "fingerprint": "4cdf3a626d3872fa07be"
+   },
+   {
+    "index": 521,
+    "item_id": "arc_easy:Mercury_7199938",
+    "fingerprint": "f106787ef8139c2c81b0"
+   },
+   {
+    "index": 793,
+    "item_id": "arc_easy:MCAS_1998_4_7",
+    "fingerprint": "5411d38dfe1fe9e8f833"
+   },
+   {
+    "index": 1970,
+    "item_id": "arc_easy:Mercury_7163240",
+    "fingerprint": "bea1578c1e5ea75907e7"
+   },
+   {
+    "index": 587,
+    "item_id": "arc_easy:Mercury_7270270",
+    "fingerprint": "b4a04829db8a246b9e4a"
+   },
+   {
+    "index": 1106,
+    "item_id": "arc_easy:Mercury_7247083",
+    "fingerprint": "32f45cfb07371e4e21e2"
+   },
+   {
+    "index": 372,
+    "item_id": "arc_easy:VASoL_2008_3_33",
+    "fingerprint": "bdd9595c91656ce4335a"
+   },
+   {
+    "index": 2066,
+    "item_id": "arc_easy:VASoL_2009_3_32",
+    "fingerprint": "6fa91f1e304bd71733a7"
+   },
+   {
+    "index": 994,
+    "item_id": "arc_easy:Mercury_SC_401269",
+    "fingerprint": "6524ae33254eb26db893"
+   },
+   {
+    "index": 1374,
+    "item_id": "arc_easy:Mercury_SC_408390",
+    "fingerprint": "cc582a18f65f7f6632bf"
+   },
+   {
+    "index": 327,
+    "item_id": "arc_easy:MEA_2014_5_15",
+    "fingerprint": "f1d894db8387266b793e"
+   },
+   {
+    "index": 1640,
+    "item_id": "arc_easy:OHAT_2010_8_24",
+    "fingerprint": "1092a08e4c93e69e1d58"
+   },
+   {
+    "index": 2153,
+    "item_id": "arc_easy:NYSEDREGENTS_2008_8_7",
+    "fingerprint": "8ffae6c932e898f4c6c0"
+   },
+   {
+    "index": 2204,
+    "item_id": "arc_easy:MCAS_2013_8_29434",
+    "fingerprint": "e0131142d6e0c7da0391"
+   },
+   {
+    "index": 1801,
+    "item_id": "arc_easy:MCAS_2010_5_11995",
+    "fingerprint": "91902c56c0cd48aecfdd"
+   },
+   {
+    "index": 605,
+    "item_id": "arc_easy:MDSA_2008_8_29",
+    "fingerprint": "16b28bb9ba94505275cd"
+   },
+   {
+    "index": 556,
+    "item_id": "arc_easy:Mercury_SC_LBS10906",
+    "fingerprint": "c640538b95a3922111ac"
+   },
+   {
+    "index": 1727,
+    "item_id": "arc_easy:ACTAAP_2012_7_14",
+    "fingerprint": "273b27b469a36d13ff78"
+   },
+   {
+    "index": 2098,
+    "item_id": "arc_easy:ACTAAP_2010_7_16",
+    "fingerprint": "02de1689e01e5e707110"
+   },
+   {
+    "index": 2280,
+    "item_id": "arc_easy:Mercury_7013825",
+    "fingerprint": "f834e1f882a5ae16a598"
+   },
+   {
+    "index": 360,
+    "item_id": "arc_easy:MDSA_2010_5_19",
+    "fingerprint": "55893b950717950ff219"
+   },
+   {
+    "index": 1110,
+    "item_id": "arc_easy:MCAS_2001_5_15",
+    "fingerprint": "e063d25a68fbd10e17ce"
+   },
+   {
+    "index": 2247,
+    "item_id": "arc_easy:VASoL_2007_3_30",
+    "fingerprint": "71717daec76434752085"
+   },
+   {
+    "index": 1009,
+    "item_id": "arc_easy:Mercury_SC_400306",
+    "fingerprint": "b197f8e959ca856e7a72"
+   },
+   {
+    "index": 991,
+    "item_id": "arc_easy:Mercury_LBS10126",
+    "fingerprint": "a7e8362b7b8a7a57f63d"
+   },
+   {
+    "index": 1133,
+    "item_id": "arc_easy:Mercury_SC_405865",
+    "fingerprint": "c26e23a9fb058aede950"
+   },
+   {
+    "index": 1179,
+    "item_id": "arc_easy:OHAT_2007_8_43",
+    "fingerprint": "e2df2f7ea4ba21cd7990"
+   },
+   {
+    "index": 1751,
+    "item_id": "arc_easy:Mercury_SC_400001",
+    "fingerprint": "5354d745509ea3bac61b"
+   },
+   {
+    "index": 1563,
+    "item_id": "arc_easy:NYSEDREGENTS_2013_4_20",
+    "fingerprint": "003a3e159dc71d656e8b"
+   },
+   {
+    "index": 1043,
+    "item_id": "arc_easy:Mercury_7077490",
+    "fingerprint": "4238d609cbc32c69fd77"
+   },
+   {
+    "index": 2190,
+    "item_id": "arc_easy:Mercury_7041563",
+    "fingerprint": "e515d83a05e436b50932"
+   },
+   {
+    "index": 692,
+    "item_id": "arc_easy:Mercury_7176208",
+    "fingerprint": "5d494361b739b8f3e24a"
+   },
+   {
+    "index": 1155,
+    "item_id": "arc_easy:Mercury_SC_407606",
+    "fingerprint": "0436571e205f7ce8b667"
+   },
+   {
+    "index": 1865,
+    "item_id": "arc_easy:MCAS_2003_8_17",
+    "fingerprint": "8fd23aa9b675af351d91"
+   },
+   {
+    "index": 254,
+    "item_id": "arc_easy:Mercury_415545",
+    "fingerprint": "74b462e177fc4cfc7ec3"
+   },
+   {
+    "index": 1755,
+    "item_id": "arc_easy:MCAS_2004_5_36",
+    "fingerprint": "bfe7997382dc3c190c76"
+   },
+   {
+    "index": 1720,
+    "item_id": "arc_easy:Mercury_416643",
+    "fingerprint": "30e52d030ddbcffdc29f"
+   },
+   {
+    "index": 1057,
+    "item_id": "arc_easy:Mercury_417461",
+    "fingerprint": "22e81e3a9b6ac4fd4049"
+   },
+   {
+    "index": 1711,
+    "item_id": "arc_easy:MCAS_2004_5_30",
+    "fingerprint": "8a440607f136fe49747f"
+   },
+   {
+    "index": 834,
+    "item_id": "arc_easy:Mercury_402093",
+    "fingerprint": "575cc367f6dd6d1eb494"
+   },
+   {
+    "index": 38,
+    "item_id": "arc_easy:Mercury_7100520",
+    "fingerprint": "0d215473e565b34add18"
+   },
+   {
+    "index": 2202,
+    "item_id": "arc_easy:TIMSS_2003_8_pg19",
+    "fingerprint": "2365c37c5aaf5097067a"
+   },
+   {
+    "index": 971,
+    "item_id": "arc_easy:Mercury_7124268",
+    "fingerprint": "3dd7cb03391faf161aaa"
+   },
+   {
+    "index": 1114,
+    "item_id": "arc_easy:Mercury_177153",
+    "fingerprint": "8b2895e6e52a6cca00c3"
+   },
+   {
+    "index": 544,
+    "item_id": "arc_easy:Mercury_SC_401238",
+    "fingerprint": "700b383aa7820daff651"
+   },
+   {
+    "index": 288,
+    "item_id": "arc_easy:Mercury_7228690",
+    "fingerprint": "b8b4607b6956be06120a"
+   },
+   {
+    "index": 1108,
+    "item_id": "arc_easy:Mercury_7200148",
+    "fingerprint": "47d571ac1b78b2a39226"
+   },
+   {
+    "index": 1533,
+    "item_id": "arc_easy:Mercury_7025025",
+    "fingerprint": "eee0ce10520daff09883"
+   },
+   {
+    "index": 1858,
+    "item_id": "arc_easy:ACTAAP_2013_5_4",
+    "fingerprint": "d72ccec13c8ea64c418e"
+   },
+   {
+    "index": 2213,
+    "item_id": "arc_easy:Mercury_SC_401602",
+    "fingerprint": "22b9da96cd66e96908b9"
+   },
+   {
+    "index": 516,
+    "item_id": "arc_easy:TIMSS_2003_4_pg8",
+    "fingerprint": "5fd934ce747cb2a8b397"
+   },
+   {
+    "index": 1528,
+    "item_id": "arc_easy:Mercury_400522",
+    "fingerprint": "2f9eedb0e6a50b264180"
+   },
+   {
+    "index": 369,
+    "item_id": "arc_easy:Mercury_7218488",
+    "fingerprint": "42a33d6693fe56b365f6"
+   },
+   {
+    "index": 890,
+    "item_id": "arc_easy:Mercury_SC_400021",
+    "fingerprint": "17cfceded96eefa05751"
+   },
+   {
+    "index": 2203,
+    "item_id": "arc_easy:NYSEDREGENTS_2012_8_12",
+    "fingerprint": "c2cfa7cfd930dbfe8af2"
+   },
+   {
+    "index": 792,
+    "item_id": "arc_easy:Mercury_7283885",
+    "fingerprint": "3746805ed098f8e15a92"
+   },
+   {
+    "index": 578,
+    "item_id": "arc_easy:Mercury_400837",
+    "fingerprint": "8320d3f0a92a28be6db2"
+   },
+   {
+    "index": 339,
+    "item_id": "arc_easy:MCAS_2005_8_17",
+    "fingerprint": "d5c4a1f4c13a73097f68"
+   },
+   {
+    "index": 274,
+    "item_id": "arc_easy:Mercury_7026968",
+    "fingerprint": "d8ecfb221c76ce635f82"
+   },
+   {
+    "index": 168,
+    "item_id": "arc_easy:Mercury_7008208",
+    "fingerprint": "97dcb414c1b3474b4a50"
+   },
+   {
+    "index": 1391,
+    "item_id": "arc_easy:Mercury_7137008",
+    "fingerprint": "f2d9fb1108cac11427b2"
+   },
+   {
+    "index": 1153,
+    "item_id": "arc_easy:Mercury_7001278",
+    "fingerprint": "95b37f932c5774717509"
+   },
+   {
+    "index": 1457,
+    "item_id": "arc_easy:Mercury_SC_405792",
+    "fingerprint": "bfa1622c8fc32c926c36"
+   },
+   {
+    "index": 394,
+    "item_id": "arc_easy:NYSEDREGENTS_2015_8_2",
+    "fingerprint": "b12791b72ebaac721b72"
+   },
+   {
+    "index": 1345,
+    "item_id": "arc_easy:ACTAAP_2012_7_2",
+    "fingerprint": "cb5ee8ac5a6946738aed"
+   },
+   {
+    "index": 1633,
+    "item_id": "arc_easy:MCAS_2000_8_28",
+    "fingerprint": "6e99490069234ae4566a"
+   }
+  ]
+ }
+}
