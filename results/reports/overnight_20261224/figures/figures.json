@@ -1,0 +1,64 @@
+{
+  "batch_vs_throughput": {
+    "status": "ok",
+    "paths": [
+      "C:\\Users\\gvsak\\ai-engineering-portfolio\\llm-engineering-lab\\results\\reports\\overnight_20261224\\figures\\batch_vs_throughput.png",
+      "C:\\Users\\gvsak\\ai-engineering-portfolio\\llm-engineering-lab\\results\\reports\\overnight_20261224\\figures\\batch_vs_throughput.svg",
+      "C:\\Users\\gvsak\\ai-engineering-portfolio\\llm-engineering-lab\\results\\reports\\overnight_20261224\\figures\\batch_vs_throughput.pdf"
+    ],
+    "source": "results/confirmatory/phase2b_batch_scaling/analysis.json"
+  },
+  "batch_vs_energy_per_token": {
+    "status": "ok",
+    "paths": [
+      "C:\\Users\\gvsak\\ai-engineering-portfolio\\llm-engineering-lab\\results\\reports\\overnight_20261224\\figures\\batch_vs_energy_per_token.png",
+      "C:\\Users\\gvsak\\ai-engineering-portfolio\\llm-engineering-lab\\results\\reports\\overnight_20261224\\figures\\batch_vs_energy_per_token.svg",
+      "C:\\Users\\gvsak\\ai-engineering-portfolio\\llm-engineering-lab\\results\\reports\\overnight_20261224\\figures\\batch_vs_energy_per_token.pdf"
+    ],
+    "source": "results/confirmatory/phase2b_batch_scaling/analysis.json"
+  },
+  "context_vs_memory": {
+    "status": "ok",
+    "paths": [
+      "C:\\Users\\gvsak\\ai-engineering-portfolio\\llm-engineering-lab\\results\\reports\\overnight_20261224\\figures\\context_vs_memory.png",
+      "C:\\Users\\gvsak\\ai-engineering-portfolio\\llm-engineering-lab\\results\\reports\\overnight_20261224\\figures\\context_vs_memory.svg",
+      "C:\\Users\\gvsak\\ai-engineering-portfolio\\llm-engineering-lab\\results\\reports\\overnight_20261224\\figures\\context_vs_memory.pdf"
+    ],
+    "source": "results\\runs\\20261221T163201Z_oversub_context_2c_72b785\\derived\\capacity_2c.json"
+  },
+  "context_vs_ttft": {
+    "status": "ok",
+    "paths": [
+      "C:\\Users\\gvsak\\ai-engineering-portfolio\\llm-engineering-lab\\results\\reports\\overnight_20261224\\figures\\context_vs_ttft.png",
+      "C:\\Users\\gvsak\\ai-engineering-portfolio\\llm-engineering-lab\\results\\reports\\overnight_20261224\\figures\\context_vs_ttft.svg",
+      "C:\\Users\\gvsak\\ai-engineering-portfolio\\llm-engineering-lab\\results\\reports\\overnight_20261224\\figures\\context_vs_ttft.pdf"
+    ],
+    "source": "results\\runs\\20261221T163201Z_oversub_context_2c_72b785\\derived\\capacity_2c.json"
+  },
+  "attention_backends": {
+    "status": "ok",
+    "paths": [
+      "C:\\Users\\gvsak\\ai-engineering-portfolio\\llm-engineering-lab\\results\\reports\\overnight_20261224\\figures\\attention_backends.png",
+      "C:\\Users\\gvsak\\ai-engineering-portfolio\\llm-engineering-lab\\results\\reports\\overnight_20261224\\figures\\attention_backends.svg",
+      "C:\\Users\\gvsak\\ai-engineering-portfolio\\llm-engineering-lab\\results\\reports\\overnight_20261224\\figures\\attention_backends.pdf"
+    ],
+    "source": "results\\confirmatory\\phase2d_backends\\20261221T191750Z\\derived\\attention_backends.json"
+  },
+  "kv_cache_effect": {
+    "status": "ok",
+    "paths": [
+      "C:\\Users\\gvsak\\ai-engineering-portfolio\\llm-engineering-lab\\results\\reports\\overnight_20261224\\figures\\kv_cache_effect.png",
+      "C:\\Users\\gvsak\\ai-engineering-portfolio\\llm-engineering-lab\\results\\reports\\overnight_20261224\\figures\\kv_cache_effect.svg",
+      "C:\\Users\\gvsak\\ai-engineering-portfolio\\llm-engineering-lab\\results\\reports\\overnight_20261224\\figures\\kv_cache_effect.pdf"
+    ],
+    "source": "results\\runs\\20261221T171306Z_kv_cache_2e_05b_fp16_723a5a\\derived\\kv_cache_2e.json"
+  },
+  "accuracy_vs_vram": {
+    "status": "skipped",
+    "reason": "no Phase 3 pilot summary.json found"
+  },
+  "accuracy_vs_latency": {
+    "status": "skipped",
+    "reason": "no Phase 3 pilot summary.json found"
+  }
+}
