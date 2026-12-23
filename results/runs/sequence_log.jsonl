@@ -44,3 +44,6 @@
 {"t": "2026-12-21T19:17:06Z", "event": "step_end", "phase": "2E", "target": "configs/experiments/kv_cache_2e_15b_nf4.yaml", "exit_code": 0, "minutes": 49.2, "disk_free_gib": 37.57, "ram_available_gib": 4.21, "gpu_temp_c": 73, "ac_power": true}
 {"t": "2026-12-21T19:17:06Z", "event": "sequence_end"}
 {"t": "2026-12-21T19:17:49Z", "event": "gate_passed", "phase": "collect_2DF", "start_temp_limit_c": 60, "disk_free_gib": 37.57, "ram_available_gib": 4.23, "gpu_temp_c": 56, "ac_power": true}
+{"t": "2026-12-22T01:27:29Z", "event": "gate_passed", "phase": "cal_2H", "start_temp_limit_c": 60, "disk_free_gib": 36.05, "ram_available_gib": 4.38, "gpu_temp_c": 44, "ac_power": true}
+{"t": "2026-12-22T01:29:26Z", "event": "idle_gap_wait", "phase": "mon_2H", "seconds": 183}
+{"t": "2026-12-22T01:32:30Z", "event": "gate_passed", "phase": "mon_2H", "start_temp_limit_c": 60, "disk_free_gib": 36.05, "ram_available_gib": 4.55, "gpu_temp_c": 41, "ac_power": true}

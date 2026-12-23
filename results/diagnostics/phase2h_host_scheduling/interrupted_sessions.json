@@ -1,0 +1,18 @@
+{
+ "interrupted": {
+  "20261222T012729Z": {
+   "reason": "Monitoring stopped mid-block 5 of 16 at about 2026-12-22T01:59Z; Windows logged a power source change at ~02:00:07Z and Modern Standby at 02:05:17Z (local 07:30 and 07:35). No block_end for block 5 and no session_end: the process was killed. Completeness check: block_start indices [0, 1, 2, 3, 4, 5] != 0..15; block_end count 5 of 16; no terminal session_end record",
+   "blocks_ended": 5,
+   "blocks_expected": 16,
+   "trials": 271,
+   "files_sha256": {
+    "monitor.jsonl": "adcc672ec7ed2ce71a413b7c70557435862f615e099c9458074b479500d7f4ee",
+    "calibration.json": "9d33bb46f08d8e0ab9e7a350cf77adf1012c36fb1dc1541d03683243e65569bf"
+   },
+   "excluded_from": [
+    "registered analysis"
+   ],
+   "registered": "2026-12-23"
+  }
+ }
+}

@@ -568,6 +568,59 @@ def supplementary_2b(out: Path) -> dict[str, Any]:
     return result
 
 
+def monitor_completeness(path: Path) -> dict[str, Any]:
+    """Judge a ``monitor.jsonl`` against the registered design. ``session_end`` alone is NOT completion:
+    the monitor writes it in a ``finally`` block, also after an AC-power stop or an exception.
+
+    Complete means: one session_start; all registered blocks (N_BLOCK_ROUNDS x len(CONDITIONS)) started and ended in order with
+    the planned (instrumentation, companion) condition; each block_end n_trials equals its trial records and is positive;
+    consecutive trial indices; exactly 3 recorded warm-ups; no ac_power_lost record; session_end is the last record.
+    """
+    problems: list[str] = []
+    recs: list[dict[str, Any]] = []
+    bad = 0
+    if path.exists():
+        for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
+            if line.strip():
+                try:
+                    recs.append(json.loads(line))
+                except json.JSONDecodeError:
+                    bad += 1
+    if bad:
+        problems.append(f"{bad} unparsable line(s)")
+    starts = [r for r in recs if r.get("type") == "session_start"]
+    if len(starts) != 1:
+        problems.append(f"{len(starts)} session_start records (need 1)")
+    plan = [tuple(c) for c in starts[0].get("plan", [])] if starts else []
+    expected = N_BLOCK_ROUNDS * len(CONDITIONS)
+    if len(plan) != expected:
+        problems.append(f"plan has {len(plan)} blocks (need {expected})")
+    bstarts = [r for r in recs if r.get("type") == "block_start"]
+    bends = [r for r in recs if r.get("type") == "block_end"]
+    if [r["block"] for r in bstarts] != list(range(expected)):
+        problems.append(f"block_start indices {[r['block'] for r in bstarts]} != 0..{expected - 1}")
+    if [r["block"] for r in bends] != list(range(expected)):
+        problems.append(f"block_end count {len(bends)} of {expected}")
+    for r in bstarts:
+        if r["block"] < len(plan) and (r.get("instrumentation"), r.get("companion")) != plan[r["block"]]:
+            problems.append(f"block {r['block']} condition differs from plan")
+    trials = [r for r in recs if r.get("type") == "trial"]
+    per_block = {b: sum(1 for t in trials if t.get("block") == b) for b in range(expected)}
+    for r in bends:
+        if r.get("n_trials") != per_block.get(r["block"]) or not r.get("n_trials"):
+            problems.append(f"block {r['block']} n_trials {r.get('n_trials')} vs {per_block.get(r['block'])} trial records")
+    if [t.get("trial_index") for t in trials] != list(range(len(trials))):
+        problems.append("trial indices are not consecutive from 0")
+    if sum(1 for r in recs if r.get("type") == "warmup") != 3:
+        problems.append("warm-up records != 3")
+    if any(r.get("type") == "ac_power_lost" for r in recs):
+        problems.append("ac_power_lost recorded")
+    if not recs or recs[-1].get("type") != "session_end":
+        problems.append("no terminal session_end record")
+    return {"complete": not problems, "problems": problems, "blocks_ended": len(bends), "blocks_expected": expected,
+            "trials": len(trials), "has_session_end": bool(recs and recs[-1].get("type") == "session_end")}
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Phase 2H host scheduling diagnostic")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -595,6 +648,11 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(result["evaluation"], indent=2) if args.cmd == "calibrate" else str(result))
         return 0
     if args.cmd == "analyse":
+        status = monitor_completeness(args.run_dir / "monitor.jsonl")
+        if not status["complete"]:
+            print("refusing to analyse: monitoring session is incomplete (registered analysis needs the full design): "
+                  + "; ".join(status["problems"][:6]), file=sys.stderr)
+            return 2
         res = analyse(args.run_dir)
         (args.run_dir / "analysis.json").write_text(json.dumps(res, indent=2, default=str), encoding="utf-8")
         print(json.dumps({k: v for k, v in res.items() if k != "profiled"}, indent=2, default=str)[:6000])

@@ -125,3 +125,6 @@ supplementary 2B analysis only.
   Bonferroni level (99.44%) next to the 95% interval, so it can be compared with the registered decisions.
 * **What did not change.** The first output's within-session numbers are unchanged. No trial is excluded.
   The registered 2B decisions are unchanged.
+
+**D2 (2026-12-23, before any complete monitoring session was analysed).** The first monitoring session (`20261222T012729Z`) was killed in block 5 of 16 (power source change, then standby) and is excluded. The monitor is restarted from the beginning in a new session directory with the step-0 calibration reused unchanged (it is `reliable: false`; coefficients for placement are therefore not interpreted). A session is accepted only if the whole design is present (`monitor_completeness`); `session_end` alone does not count. No condition, seed, block length, hypothesis or analysis rule changed. See `docs/integrity/2026-12-23_phase2h_interrupted_session.md`.
+

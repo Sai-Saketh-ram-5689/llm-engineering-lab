@@ -8,7 +8,7 @@ whose process exits 0 but whose outputs are missing is a failure, and every fata
   an_2C, an_2E   registered analyses (non-fatal)
   collect_2DF    2D-F timing study through ``guarded_collect`` (GPU; fatal)       analyse_2DF  (non-fatal)
   cal_2H, mon_2H, an_2H   Phase 2H diagnostic (GPU; the agent must stay idle during mon_2H)
-  dl_*           Batch 1 downloads, one at a time, 10 GiB free-space floor (no timing runs then)
+  dl_*, smoke_*  Batch 1 downloads one at a time (10 GiB floor, no timing running), each followed by an inference smoke test
 
 Progress: results/runs/pipeline_log.jsonl (append-only). Full output of every stage: logs/pipeline_stages/<launch>_<stage>.log.
 Only one pipeline can run (named lock ``pipeline``); GPU stages take the benchmark lock themselves.
@@ -105,9 +105,15 @@ def main(argv: list[str] | None = None) -> int:
             return sorted(p.parent for p in H2.glob(f"*/{name}")) if H2.exists() else []
 
         def mon_complete():
+            """A monitoring session counts only if the whole registered design is present (see monitor_completeness)."""
+            from llmlab.diagnostics.host_scheduling import monitor_completeness
+
+            interrupted = set()
+            reg = H2 / "interrupted_sessions.json"
+            if reg.exists():
+                interrupted = set(jload(reg).get("interrupted", {}))
             for d in h2_dirs("monitor.jsonl"):
-                text = (d / "monitor.jsonl").read_text(encoding="utf-8")
-                if '"session_end"' in text:
+                if d.name not in interrupted and monitor_completeness(d / "monitor.jsonl")["complete"]:
                     return d
             return None
 
@@ -153,9 +159,14 @@ def main(argv: list[str] | None = None) -> int:
             Stage("an_2H", lambda: py("-m", "llmlab.diagnostics.host_scheduling", "analyse", str(mon_complete())),
                   lambda: ((mon_complete() is not None and (mon_complete() / "analysis.json").exists()), "analysis.json"), needs=("mon_2H",)),
         ]
+        def smoke_verify(key):
+            return lambda: exists_json(ROOT / "results" / "model_smoke" / f"{key}.json", lambda d: d.get("ok") is True)
+
         for key in BATCH1:
             stages.append(Stage(f"dl_{key}", lambda k=key: ["uv", "run", "llmlab", "models", "download", k, "--yes", "--min-free-gib", "10"],
                                 dl_verify(key), fatal=True))
+            stages.append(Stage(f"smoke_{key}", lambda k=key: py("scripts/smoke_model.py", k), smoke_verify(key), gpu=True,
+                                needs=(f"dl_{key}",)))
         if args.only:
             wanted = set(args.only.split(","))
             stages = [s for s in stages if s.name in wanted or s.name == "wait_2E"]

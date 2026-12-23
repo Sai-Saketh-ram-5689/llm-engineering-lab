@@ -1,0 +1,7 @@
+{
+ "copied_from": "20261222T012729Z",
+ "sha256": "9d33bb46f08d8e0ab9e7a350cf77adf1012c36fb1dc1541d03683243e65569bf",
+ "reason": "Step-0 calibration reused unchanged (same host, same code path for calibrate; the interrupted monitoring session does not affect it).",
+ "reliable": false,
+ "note": "Reliability rule failed (stable fraction 0.599 < 0.8; P/E rates do not separate). Per protocol the monitor still runs; placement coefficients are not interpreted."
+}
