@@ -1,0 +1,17 @@
+{
+ "model": "qwen3-1.7b",
+ "repo_id": "Qwen/Qwen3-1.7B",
+ "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+ "precision": "fp16",
+ "quantization": "nf4",
+ "snapshot": "C:\\Users\\gvsak\\.cache\\huggingface\\hub\\models--Qwen--Qwen3-1.7B\\snapshots\\70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+ "checks": {
+  "logits_finite": true,
+  "generated_12_tokens": true,
+  "text_nonempty": true
+ },
+ "ok": true,
+ "load_s": 10.4,
+ "generated_text": " Paris, and the capital of the United States is Washington,",
+ "peak_alloc_mib": 2538.3
+}

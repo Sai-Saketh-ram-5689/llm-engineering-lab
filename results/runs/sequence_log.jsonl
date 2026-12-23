@@ -47,3 +47,9 @@
 {"t": "2026-12-22T01:27:29Z", "event": "gate_passed", "phase": "cal_2H", "start_temp_limit_c": 60, "disk_free_gib": 36.05, "ram_available_gib": 4.38, "gpu_temp_c": 44, "ac_power": true}
 {"t": "2026-12-22T01:29:26Z", "event": "idle_gap_wait", "phase": "mon_2H", "seconds": 183}
 {"t": "2026-12-22T01:32:30Z", "event": "gate_passed", "phase": "mon_2H", "start_temp_limit_c": 60, "disk_free_gib": 36.05, "ram_available_gib": 4.55, "gpu_temp_c": 41, "ac_power": true}
+{"t": "2026-12-23T17:52:46Z", "event": "gate_passed", "phase": "mon_2H", "start_temp_limit_c": 60, "disk_free_gib": 22.89, "ram_available_gib": 3.45, "gpu_temp_c": 50, "ac_power": true}
+{"t": "2026-12-23T19:00:56Z", "event": "gate_passed", "phase": "smoke_qwen3-0.6b", "start_temp_limit_c": 60, "disk_free_gib": 20.48, "ram_available_gib": 5.48, "gpu_temp_c": 50, "ac_power": true}
+{"t": "2026-12-23T19:01:52Z", "event": "idle_gap_wait", "phase": "smoke_smollm2-360m-instruct", "seconds": 244}
+{"t": "2026-12-23T19:05:57Z", "event": "gate_passed", "phase": "smoke_smollm2-360m-instruct", "start_temp_limit_c": 60, "disk_free_gib": 23.62, "ram_available_gib": 5.56, "gpu_temp_c": 41, "ac_power": true}
+{"t": "2026-12-23T19:10:11Z", "event": "idle_gap_wait", "phase": "smoke_qwen3-1.7b", "seconds": 46}
+{"t": "2026-12-23T19:10:59Z", "event": "gate_passed", "phase": "smoke_qwen3-1.7b", "start_temp_limit_c": 60, "disk_free_gib": 19.83, "ram_available_gib": 5.37, "gpu_temp_c": 46, "ac_power": true}
