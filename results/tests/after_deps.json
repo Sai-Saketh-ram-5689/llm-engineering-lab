@@ -1,0 +1,14 @@
+{
+  "tag": "after_deps",
+  "at": "2026-12-23T20:24:13Z",
+  "gpu_tests_enabled": false,
+  "ok": true,
+  "returncode": 0,
+  "minutes": 0.14,
+  "tests_run": 221,
+  "skipped": 1,
+  "failures": 0,
+  "errors": 0,
+  "failed_tests": [],
+  "skipped_tests": []
+}
