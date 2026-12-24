@@ -34,7 +34,7 @@ import random
 import zlib
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any
+from typing import Any, Iterable
 
 from llmlab.paths import RESULTS_DIR
 
@@ -128,10 +128,197 @@ def freeze(key: str, rows: list[dict[str, Any]], split: str, revision: str,
 
 
 def indices(key: str, pool: str, samples_dir: Path = SAMPLES_DIR) -> list[int]:
+    """Item indices of an *evaluable* pool, for evaluation runners.
+
+    The confirmatory pool is reserved: this function never returns it. Structural checks that must
+    count or compare confirmatory items without handing them to a runner use :func:`verify_structure`,
+    which reads the frozen manifest directly and returns counts and digests only.
+    """
     if pool == "confirmatory":
         raise PoolError("the confirmatory pool is reserved; it is not evaluated before its protocol is committed")
     saved = json.loads((samples_dir / f"{key}.json").read_text(encoding="utf-8"))
     return [e["index"] for e in saved["pools"][pool]]
+
+
+# ------------------------------------------------------------------ structural verification
+def is_manifest(obj: Any) -> bool:
+    """A frozen allocation manifest: dataset manifest (``pools``) or the attention-backend pool."""
+    if not isinstance(obj, dict):
+        return False
+    if obj.get("pool") == "attention_backend":
+        return isinstance(obj.get("items"), list)
+    return isinstance(obj.get("pools"), dict) and isinstance(obj.get("dataset"), str)
+
+
+def iter_manifests(samples_dir: Path = SAMPLES_DIR) -> tuple[list[tuple[Path, dict]], list[str]]:
+    """Every frozen manifest in the samples directory, plus the names of files that are not manifests.
+
+    Only manifests are returned. A file that is *named* after a dataset key but is not a manifest is an
+    error (a frozen allocation would otherwise be silently skipped); anything else is reported as ignored,
+    so a report or scratch file dropped in the directory cannot break an evaluation run.
+    """
+    found: list[tuple[Path, dict]] = []
+    ignored: list[str] = []
+    for path in sorted(samples_dir.glob("*.json")) if samples_dir.exists() else []:
+        try:
+            obj = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError) as error:
+            raise PoolError(f"{path.name}: unreadable pool file ({type(error).__name__})") from error
+        if is_manifest(obj):
+            found.append((path, obj))
+        elif isinstance(obj, dict) and ("dataset" in obj or "pools" in obj or "pool" in obj):
+            raise PoolError(f"{path.name}: looks like a pool manifest but has no usable allocation")
+        else:
+            ignored.append(path.name)
+    return found, ignored
+
+
+def manifest(key: str, samples_dir: Path = SAMPLES_DIR) -> dict[str, Any]:
+    path = samples_dir / f"{key}.json"
+    if not path.exists():
+        raise PoolError(f"{key}: no frozen allocation at {path}")
+    obj = json.loads(path.read_text(encoding="utf-8"))
+    if not is_manifest(obj) or obj.get("dataset") != key:
+        raise PoolError(f"{path.name}: not a frozen allocation manifest for {key}")
+    return obj
+
+
+def pool_counts(key: str, samples_dir: Path = SAMPLES_DIR) -> dict[str, int]:
+    """Item count per pool, confirmatory included. Counts only; no indices or content leave this call."""
+    return {pool: len(items) for pool, items in manifest(key, samples_dir)["pools"].items()}
+
+
+def pool_digest(key: str, pool: str, samples_dir: Path = SAMPLES_DIR) -> str:
+    """Order-independent digest of a pool's (index, item_id) set, so tampering is detectable.
+
+    Safe for the reserved confirmatory pool: a digest identifies nothing that can be evaluated.
+    """
+    items = manifest(key, samples_dir)["pools"][pool]
+    joined = "|".join(sorted(f"{e['index']}:{e['item_id']}" for e in items))
+    return hashlib.sha256(joined.encode()).hexdigest()[:20]
+
+
+def reserved_overlap(key: str, item_ids: Iterable[str], samples_dir: Path = SAMPLES_DIR) -> int:
+    """How many of ``item_ids`` fall in the reserved confirmatory pool. Returns a count, never the items."""
+    reserved = {e["item_id"] for e in manifest(key, samples_dir)["pools"]["confirmatory"]}
+    return sum(1 for i in item_ids if i in reserved)
+
+
+def verify_structure(keys: Iterable[str] = ("gsm8k", "arc_easy", "boolq", "ifeval"),
+                     samples_dir: Path = SAMPLES_DIR,
+                     expected: dict[str, dict[str, Any]] | None = None) -> dict[str, Any]:
+    """Validate the frozen manifests without exposing confirmatory items to an evaluation runner.
+
+    Checks per dataset: the registered pool sizes, duplicate indices and item IDs, indices inside the
+    split, a content fingerprint on every item, index and fingerprint disjointness between pools, and
+    the recorded seed, seed rule, split, revision and file checksums. Across datasets it runs
+    :func:`find_overlaps` (index, content and BoolQ passage overlap, the attention pool included).
+
+    ``expected[key]`` may carry ``revision``, ``split``, ``n_total`` and ``file_sha256`` from the fetch
+    manifest; each is compared when present. Nothing here calls :func:`indices`.
+    """
+    report: dict[str, Any] = {"seed": SEED, "pool_sizes_registered": dict(POOL_SIZES), "datasets": {}}
+    problems: list[str] = []
+    manifests, ignored = iter_manifests(samples_dir)
+    report["files_ignored"] = ignored
+    report["manifest_files"] = sorted(p.name for p, _ in manifests)
+    for key in keys:
+        rec: dict[str, Any] = {}
+        try:
+            saved = manifest(key, samples_dir)
+        except PoolError as error:
+            problems.append(f"{key}: {error}")
+            report["datasets"][key] = {"error": str(error)}
+            continue
+        rec["split"] = saved.get("split")
+        rec["revision"] = saved.get("revision")
+        rec["n_total"] = saved.get("n_total")
+        rec["rows_sha256"] = saved.get("rows_sha256")
+        rec["file_sha256"] = saved.get("file_sha256")
+        rec["created_at"] = saved.get("created_at")
+        if saved.get("seed") != SEED:
+            problems.append(f"{key}: seed {saved.get('seed')} != registered {SEED}")
+        if saved.get("seed_rule") != "SEED + crc32(dataset key)":
+            problems.append(f"{key}: seed rule {saved.get('seed_rule')!r} is not the registered rule")
+        if saved.get("pool_sizes") != POOL_SIZES:
+            problems.append(f"{key}: recorded pool sizes {saved.get('pool_sizes')} != registered {POOL_SIZES}")
+        want = (expected or {}).get(key, {})
+        for field_name in ("revision", "split", "n_total"):
+            if field_name in want and saved.get(field_name) != want[field_name]:
+                problems.append(f"{key}: {field_name} {saved.get(field_name)!r} != fetched {want[field_name]!r}")
+        if "file_sha256" in want and sorted(saved.get("file_sha256") or []) != sorted(want["file_sha256"] or []):
+            problems.append(f"{key}: file checksums differ from the fetch manifest")
+        counts, digests, index_sets, fp_sets = {}, {}, {}, {}
+        n_total = saved.get("n_total")
+        for pool, expected_size in POOL_SIZES.items():
+            items = saved["pools"].get(pool)
+            if items is None:
+                problems.append(f"{key}/{pool}: missing from the frozen allocation")
+                continue
+            counts[pool] = len(items)
+            digests[pool] = pool_digest(key, pool, samples_dir)
+            if len(items) != expected_size:
+                problems.append(f"{key}/{pool}: {len(items)} items, expected {expected_size}")
+            idx = [e["index"] for e in items]
+            index_sets[pool] = set(idx)
+            if len(index_sets[pool]) != len(idx):
+                problems.append(f"{key}/{pool}: duplicate indices")
+            ids = [e["item_id"] for e in items]
+            if len(set(ids)) != len(ids):
+                problems.append(f"{key}/{pool}: duplicate item IDs")
+            if isinstance(n_total, int) and (min(idx, default=0) < 0 or max(idx, default=0) >= n_total):
+                problems.append(f"{key}/{pool}: indices outside the split (n_total={n_total})")
+            missing_fp = sum(1 for e in items if not e.get("fingerprint"))
+            if missing_fp:
+                problems.append(f"{key}/{pool}: {missing_fp} items without a content fingerprint")
+            fp_sets[pool] = {e["fingerprint"] for e in items if e.get("fingerprint")}
+        names = list(index_sets)
+        overlaps = []
+        for i, a in enumerate(names):
+            for b in names[i + 1:]:
+                shared_idx = index_sets[a] & index_sets[b]
+                if shared_idx:
+                    overlaps.append(f"{a}&{b}: {len(shared_idx)} shared indices")
+                shared_fp = fp_sets.get(a, set()) & fp_sets.get(b, set())
+                if shared_fp:
+                    overlaps.append(f"{a}&{b}: {len(shared_fp)} shared content fingerprints")
+        problems += [f"{key}: {o}" for o in overlaps]
+        rec.update({"pool_counts": counts, "pool_digests": digests, "within_key_overlap": overlaps,
+                    "confirmatory_reserved": counts.get("confirmatory") == POOL_SIZES["confirmatory"]})
+        report["datasets"][key] = rec
+    attention = samples_dir / "attention_backend.json"
+    if attention.exists():
+        saved = json.loads(attention.read_text(encoding="utf-8"))
+        items = saved.get("items", [])
+        report["attention_backend"] = {
+            "n_items": len(items),
+            "sources": sorted({f"{e['dataset']}/{e['split']}" for e in items}),
+            "revisions": saved.get("revisions"), "seeds": saved.get("seeds"),
+            "n_boolq_train_excluded_shared_passages": saved.get("n_boolq_train_excluded"),
+        }
+        eval_splits = {(report["datasets"].get(k, {}) or {}).get("split") for k in keys}
+        shared_split = sorted({f"{e['dataset']}/{e['split']}" for e in items
+                               if e["split"] in eval_splits and e["dataset"] in set(keys)})
+        if shared_split:
+            problems.append(f"attention pool draws from an evaluation split: {shared_split}")
+        try:
+            eval_passages = eval_pool_passages(samples_dir)
+        except PoolError:
+            eval_passages = set()
+        shared_passages = {e["passage"] for e in items if e.get("passage")} & eval_passages
+        report["attention_backend"]["shared_boolq_passages"] = len(shared_passages)
+        if shared_passages:
+            problems.append(f"attention pool shares {len(shared_passages)} BoolQ passages with an evaluation pool")
+    else:
+        report["attention_backend"] = None
+    entries = all_entries(samples_dir)
+    cross = find_overlaps(entries)
+    report["n_entries"] = len(entries)
+    report["cross_pool_overlaps"] = cross
+    problems += [f"cross-pool overlap: {c}" for c in cross]
+    report["problems"] = problems
+    report["all_ok"] = not problems
+    return report
 
 
 def write_attention_pool(entries: list[dict[str, Any]], meta: dict[str, Any],
@@ -152,10 +339,13 @@ def write_attention_pool(entries: list[dict[str, Any]], meta: dict[str, Any],
 
 
 def all_entries(samples_dir: Path = SAMPLES_DIR) -> list[dict[str, Any]]:
-    """Flatten every frozen pool file into (pool, dataset, split, index, fingerprint, passage) entries."""
+    """Flatten every frozen pool manifest into (pool, dataset, split, index, fingerprint, passage) entries.
+
+    Files in the samples directory that are not manifests are ignored (see :func:`iter_manifests`), so a
+    report written alongside the manifests cannot break an evaluation run.
+    """
     out = []
-    for path in sorted(samples_dir.glob("*.json")):
-        saved = json.loads(path.read_text(encoding="utf-8"))
+    for _path, saved in iter_manifests(samples_dir)[0]:
         if saved.get("pool") == "attention_backend":
             out += [{"pool": "attention_backend", **e} for e in saved["items"]]
             continue
