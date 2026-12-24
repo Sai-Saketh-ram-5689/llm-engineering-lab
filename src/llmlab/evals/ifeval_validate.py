@@ -14,8 +14,15 @@ Case sources:
   example response file ({prompt, response}), joined on the prompt text.
 
 **Pass rule.** Validation passes for a case set when every instruction check is scorable (no
-missing optional dependency) and strict and loose results agree with the reference for 100% of
-instructions and prompts. Any disagreement is a failure. It is reported, never averaged away.
+missing optional dependency, no kwargs the reference answers at random) and strict and loose results
+agree with the reference for 100% of instructions and prompts, and when this port declines every
+probe in ``NONDETERMINISTIC_PROBES``. Any disagreement is a failure. It is reported, never averaged away.
+
+**What is deliberately not compared.** The reference substitutes a random value for an instruction
+argument that is missing, ``None`` or outside its domain (``instructions.py`` has 23 such fallbacks), so
+its own verdict on such a case is not reproducible. Those cases are not agreement cases. This port
+declines to score them and says why (``ifeval.validate_kwargs``); ``probe_nondeterministic`` asserts that
+it does, and ``scan_dataset_kwargs`` reports how many real dataset prompts are affected and in which pool.
 
 Requires the optional ``ifeval`` dependency group (absl-py, langdetect, nltk with
 punkt, immutabledict). The vendored reference directory is added to ``sys.path``
@@ -53,8 +60,11 @@ def synthetic_cases() -> list[dict[str, Any]]:
         add(("keywords:frequency", {"keyword": "the", "relation": rel, "frequency": f}, text))
     for text in ("A good day", "goodness me", "Bad-good", "no match"):
         add(("keywords:forbidden_words", {"forbidden_words": ["good", "bad"]}, text))
+    # 'letter' must be a single a-z character: the reference replaces anything else with a *random*
+    # letter, which no port can match (see NONDETERMINISTIC_PROBES and ifeval.valid_letter).
     for text, rel, f in (("Zebra zoo", "at least", 2), ("zz", "less than", 2), ("", "less than", 1)):
-        add(("keywords:letter_frequency", {"letter": " Z ", "let_relation": rel, "let_frequency": f}, text))
+        add(("keywords:letter_frequency", {"letter": "z", "let_relation": rel, "let_frequency": f}, text))
+        add(("keywords:letter_frequency", {"letter": "Z", "let_relation": rel, "let_frequency": f}, text))
     for text, lang in ((_LONG, "en"), ("Ceci est une phrase en français, assez longue pour la détection.", "fr"),
                        ("Esto es una frase en español bastante larga para detectar.", "en"), ("12345", "en")):
         add(("language:response_language", {"language": lang}, text))
@@ -71,7 +81,8 @@ def synthetic_cases() -> list[dict[str, Any]]:
     for text, num, nth, word in (("Intro.\n\nSecond para.\n\nThird.", 3, 2, "second"),
                                  ('A\n\n"Quoted, start\n\nC', 3, 2, "quoted"),
                                  ("A\n\n\n\nB\n\nC", 3, 2, "b"), ("A\n\n\n\nB\n\nC", 3, 3, "b"),
-                                 ("Only one", 1, 1, "only"), ("A\n\nB", 2, 3, "b"), ("x\n\n'it's\n\ny", 3, 2, "it"),
+                                 ("Only one", 1, 1, "only"), ("A\n\nB", 2, 2, "b"),
+                                 ("x\n\n'it's\n\ny", 3, 2, "it"),
                                  ("A\n\n  \n\nB", 2, 2, "b"), ("A\n\nWord-final! tail", 2, 2, "word-final")):
         add(("length_constraints:nth_paragraph_first_word",
              {"num_paragraphs": num, "nth_paragraph": nth, "first_word": word}, text))
@@ -127,6 +138,70 @@ def synthetic_cases() -> list[dict[str, Any]]:
     add(("keywords:existence", {"keywords": ["rain"]}, "*rain* falls\n"))
     return [{"key": i, "prompt": f"synthetic-{i}", "instruction_id_list": [iid], "kwargs": [kw], "response": r}
             for i, (iid, kw, r) in enumerate(c)]
+
+
+# Kwargs the reference evaluator randomizes, so its own verdict is not reproducible. These are *not*
+# agreement cases: the only thing asserted is that this port declines to score them and says why.
+NONDETERMINISTIC_PROBES: list[tuple[str, dict, str]] = [
+    ("keywords:letter_frequency", {"letter": " Z ", "let_relation": "at least", "let_frequency": 2}, "Zebra zoo"),
+    ("keywords:letter_frequency", {"letter": "#", "let_relation": "less than", "let_frequency": 2}, "no hash here"),
+    ("keywords:letter_frequency", {"letter": "!", "let_relation": "at least", "let_frequency": 1}, "wow!"),
+    ("keywords:letter_frequency", {"letter": "", "let_relation": "at least", "let_frequency": 1}, "anything"),
+    ("keywords:letter_frequency", {"letter": "z", "let_relation": "at least"}, "zz"),
+    ("keywords:frequency", {"keyword": "the", "relation": "at least"}, "the the"),
+    ("keywords:frequency", {"keyword": "", "relation": "at least", "frequency": 1}, "anything"),
+    ("keywords:existence", {"keywords": []}, "anything"),
+    ("length_constraints:nth_paragraph_first_word",
+     {"num_paragraphs": 2, "nth_paragraph": 3, "first_word": "b"}, "A\n\nB"),
+    ("length_constraints:nth_paragraph_first_word",
+     {"num_paragraphs": 2, "nth_paragraph": 0, "first_word": "b"}, "A\n\nB"),
+    ("length_constraints:number_words", {"relation": "at least", "num_words": -1}, "a b c"),
+    ("length_constraints:number_words", {"relation": "at least"}, "a b c"),
+    ("detectable_content:number_placeholders", {}, "[a] [b]"),
+    ("startend:end_checker", {}, "the end"),
+    ("language:response_language", {}, "hello world"),
+]
+
+
+def probe_nondeterministic() -> dict[str, Any]:
+    """Check that this port declines every case the reference would answer at random."""
+    rows = []
+    for iid, kw, response in NONDETERMINISTIC_PROBES:
+        result = ifeval.check_prompt(response, [iid], [kw])["instructions"][0]
+        rows.append({"instruction_id": iid, "kwargs": kw, "declined": not result["supported"],
+                     "reason": result.get("reason"),
+                     "flagged_nondeterministic": bool(result.get("reference_nondeterministic"))})
+    return {"n_probes": len(rows), "all_declined": all(r["declined"] for r in rows), "probes": rows}
+
+
+def scan_dataset_kwargs(key: str = "ifeval") -> dict[str, Any]:
+    """Prompts in the fetched IFEval split whose kwargs the reference randomizes, and their pools."""
+    from llmlab.evals import pools  # noqa: PLC0415
+    from llmlab.evals.data import load_split  # noqa: PLC0415
+    from llmlab.evals.registry import load_dataset_registry  # noqa: PLC0415
+
+    entry = load_dataset_registry()[key]
+    rows = load_split(key, entry["eval_split"])
+    pool_of: dict[int, str] = {}
+    try:
+        for pool, items in pools.manifest(key)["pools"].items():
+            for e in items:
+                pool_of[e["index"]] = pool
+    except pools.PoolError:
+        pool_of = {}
+    affected = []
+    for i, row in enumerate(rows):
+        for iid, kw in zip(row["instruction_id_list"], row["kwargs"]):
+            kw = {k: v for k, v in dict(kw).items() if v is not None}
+            reason = ifeval.validate_kwargs(iid, kw)
+            if reason:
+                affected.append({"index": i, "key": row.get("key"), "instruction_id": iid, "kwargs": kw,
+                                 "reason": reason, "pool": pool_of.get(i, "unallocated")})
+    by_pool: dict[str, int] = {}
+    for a in affected:
+        by_pool[a["pool"]] = by_pool.get(a["pool"], 0) + 1
+    return {"dataset": key, "split": entry["eval_split"], "revision": entry["revision"], "n_rows": len(rows),
+            "n_affected_instructions": len(affected), "by_pool": by_pool, "affected": affected}
 
 
 def read_official(input_path: Path, response_path: Path) -> list[dict[str, Any]]:
@@ -256,6 +331,8 @@ def main(argv: list[str] | None = None) -> int:
     src.add_argument("--responses", type=Path)
     src.add_argument("--official", type=Path, nargs=2, metavar=("INPUT", "RESPONSES"))
     ap.add_argument("--out", type=Path, required=True, help="output directory")
+    ap.add_argument("--scan-dataset", action="store_true",
+                    help="also report fetched IFEval prompts whose kwargs the reference randomizes")
     args = ap.parse_args(argv)
     if args.synthetic:
         rows, name, source = synthetic_cases(), "synthetic", "synthetic edge cases"
@@ -265,14 +342,25 @@ def main(argv: list[str] | None = None) -> int:
     else:
         rows, name, source = read_rows(args.responses), args.responses.stem, str(args.responses)
     result = compare(rows)
+    probe = probe_nondeterministic()
+    result["reference_nondeterministic_probe"] = probe
+    result["passed"] = bool(result["passed"] and probe["all_declined"])
+    if args.scan_dataset:
+        try:
+            result["dataset_scan"] = scan_dataset_kwargs()
+        except Exception as error:  # noqa: BLE001
+            result["dataset_scan"] = {"error": f"{type(error).__name__}: {error}"[:300]}
     result["source"] = source
     result["environment"] = _environment()
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out / f"agreement_{name}.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
-    print(json.dumps({k: result[k] for k in ("n_prompts", "n_prompts_scorable", "n_instruction_checks",
-                                              "instruction_types_covered", "prompt_level_agreement",
-                                              "instruction_level_agreement", "n_disagreements",
-                                              "n_prompt_disagreements", "passed")}, indent=2))
+    print(json.dumps({**{k: result[k] for k in ("n_prompts", "n_prompts_scorable", "n_instruction_checks",
+                                                "n_instruction_checks_scored", "instruction_types_covered",
+                                                "prompt_level_agreement", "instruction_level_agreement",
+                                                "n_disagreements", "n_prompt_disagreements")},
+                      "n_unscorable_prompts": len(result["unscorable_prompts"]),
+                      "nondeterministic_probes_declined": probe["all_declined"],
+                      "passed": result["passed"]}, indent=2))
     return 0 if result["passed"] else 1
 
 

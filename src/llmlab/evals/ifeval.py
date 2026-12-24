@@ -31,6 +31,119 @@ Checker = Callable[[str, dict[str, Any]], bool]
 _RELATIONS = ("less than", "at least")
 
 
+class UnscorableKwargs(ValueError):
+    """The reference evaluator does not score these kwargs deterministically.
+
+    The reference builds each instruction's description before checking it, and substitutes a *random*
+    value for an argument that is missing, ``None`` or outside its domain (``instructions.py``: 23 such
+    ``random.choice``/``random.randint`` fallbacks, e.g. ``LetterFrequencyChecker`` draws a random letter
+    when ``letter`` is not a single a-z character). Its verdict on such a case is therefore not
+    reproducible, and no port can agree with it except by chance. This port refuses to score the
+    instruction instead of guessing which value the reference happened to draw; the case is reported as
+    unscorable, with the reason, and is never counted as agreement or as disagreement.
+    """
+
+
+# The reference's own ``get_instruction_args_keys()`` per instruction type: each of these is drawn at
+# random when absent. Asserted against the vendored reference by tests/test_evals.py.
+REQUIRED_KWARGS: dict[str, tuple[str, ...]] = {
+    "keywords:existence": ("keywords",),
+    "keywords:frequency": ("keyword", "frequency", "relation"),
+    "keywords:forbidden_words": ("forbidden_words",),
+    "keywords:letter_frequency": ("letter", "let_frequency", "let_relation"),
+    "language:response_language": ("language",),
+    "length_constraints:number_sentences": ("num_sentences", "relation"),
+    "length_constraints:number_paragraphs": ("num_paragraphs",),
+    "length_constraints:number_words": ("num_words", "relation"),
+    "length_constraints:nth_paragraph_first_word": ("num_paragraphs", "nth_paragraph", "first_word"),
+    "detectable_content:number_placeholders": ("num_placeholders",),
+    "detectable_content:postscript": ("postscript_marker",),
+    "detectable_format:number_bullet_lists": ("num_bullets",),
+    "detectable_format:constrained_response": (),
+    "detectable_format:number_highlighted_sections": ("num_highlights",),
+    "detectable_format:multiple_sections": ("section_spliter", "num_sections"),
+    "detectable_format:json_format": (),
+    "detectable_format:title": (),
+    "combination:two_responses": (),
+    "combination:repeat_prompt": ("prompt_to_repeat",),
+    "startend:end_checker": ("end_phrase",),
+    "startend:quotation": (),
+    "change_case:capital_word_frequency": ("capital_frequency", "capital_relation"),
+    "change_case:english_capital": (),
+    "change_case:english_lowercase": (),
+    "punctuation:no_comma": (),
+}
+
+
+def valid_letter(letter: Any) -> bool:
+    """The reference's validity rule for ``keywords:letter_frequency``.
+
+    ``instructions.py``::
+
+        if not letter or len(letter) > 1 or ord(letter.lower()) < 97 or ord(letter.lower()) > 122:
+            self._letter = random.choice(list(string.ascii_letters))
+
+    So only a single character whose lowercase is a-z is used as given; everything else (the empty
+    string, a padded ``" Z "``, ``"#"``) is replaced by a random letter.
+    """
+    if not isinstance(letter, str) or not letter or len(letter) > 1:
+        return False
+    return 97 <= ord(letter.lower()) <= 122
+
+
+# Numeric arguments the reference redraws when they are negative. Note the asymmetry the reference
+# itself has: ``capital_frequency`` is redrawn only when absent, never for a negative value.
+NONNEGATIVE_KWARGS: dict[str, tuple[str, ...]] = {
+    "keywords:frequency": ("frequency",),
+    "keywords:letter_frequency": ("let_frequency",),
+    "length_constraints:number_sentences": ("num_sentences",),
+    "length_constraints:number_paragraphs": ("num_paragraphs",),
+    "length_constraints:number_words": ("num_words",),
+    "length_constraints:nth_paragraph_first_word": ("num_paragraphs",),
+    "detectable_content:number_placeholders": ("num_placeholders",),
+    "detectable_format:number_bullet_lists": ("num_bullets",),
+    "detectable_format:number_highlighted_sections": ("num_highlights",),
+    "detectable_format:multiple_sections": ("num_sections",),
+}
+
+# Arguments the reference redraws when present but empty (``if not keyword`` rather than ``is None``).
+NONEMPTY_KWARGS: dict[str, tuple[str, ...]] = {
+    "keywords:existence": ("keywords",),
+    "keywords:forbidden_words": ("forbidden_words",),
+    "keywords:frequency": ("keyword",),
+}
+
+
+def validate_kwargs(instruction_id: str, kw: dict[str, Any]) -> str | None:
+    """Reason why the reference cannot score these kwargs deterministically, or None.
+
+    Mirrors every guard in the reference's ``build_description`` that falls back to ``random``: a missing
+    argument, a negative count where the reference redraws one, an empty keyword list, an out-of-domain
+    ``nth_paragraph``, and a ``letter`` that is not a single a-z character.
+    """
+    for name in REQUIRED_KWARGS.get(instruction_id, ()):
+        if kw.get(name) is None:
+            return f"the reference draws {name!r} at random when it is absent"
+    for name in NONEMPTY_KWARGS.get(instruction_id, ()):
+        if not kw.get(name):
+            return f"the reference draws {name!r} at random when it is empty"
+    for name in NONNEGATIVE_KWARGS.get(instruction_id, ()):
+        try:
+            if int(kw[name]) < 0:
+                return f"the reference draws {name!r} at random when it is negative"
+        except (TypeError, ValueError):
+            return f"{name}={kw.get(name)!r} is not an integer"
+    if instruction_id == "length_constraints:nth_paragraph_first_word":
+        nth, total = int(kw["nth_paragraph"]), int(kw["num_paragraphs"])
+        if nth <= 0 or nth > total:
+            return (f"nth_paragraph={nth} is outside 1..num_paragraphs={total}; the reference redraws it "
+                    f"from randint(1, {total + 1}), so its verdict is not reproducible")
+    if instruction_id == "keywords:letter_frequency" and not valid_letter(kw.get("letter")):
+        return (f"letter={kw.get('letter')!r} is not a single a-z character; the reference substitutes "
+                "a random letter, so its verdict is not reproducible")
+    return None
+
+
 def _optional(name: str):
     try:
         module = __import__(name)
@@ -84,8 +197,14 @@ def keywords_forbidden(r: str, kw: dict) -> bool:
 
 
 def keywords_letter_frequency(r: str, kw: dict) -> bool:
+    # The reference only ``.strip()`` s a letter it has already accepted as a single a-z character, so the
+    # strip is a no-op there; stripping a padded value such as " Z " would diverge, because the reference
+    # replaces that with a random letter instead (see valid_letter / validate_kwargs).
+    letter = kw["letter"]
+    if not valid_letter(letter):
+        raise UnscorableKwargs(f"letter={letter!r} is not a single a-z character")
     letters = collections.Counter(r.lower())
-    return _compare(letters[kw["letter"].strip().lower()], kw["let_relation"], int(kw["let_frequency"]))
+    return _compare(letters[letter.lower()], kw["let_relation"], int(kw["let_frequency"]))
 
 
 def response_language(r: str, kw: dict) -> bool:
@@ -304,8 +423,18 @@ def check_prompt(response: str, instruction_ids: list[str], kwargs_list: list[di
         if not ok:
             results.append({"instruction_id": iid, "supported": False, "reason": reason})
             continue
-        strict = bool(response.strip()) and bool(fn(response, kw))
-        loose = any(v.strip() and fn(v, kw) for v in loose_variants(response))
+        unscorable = validate_kwargs(iid, kw)
+        if unscorable:
+            results.append({"instruction_id": iid, "supported": False, "reason": unscorable,
+                            "reference_nondeterministic": True})
+            continue
+        try:
+            strict = bool(response.strip()) and bool(fn(response, kw))
+            loose = any(v.strip() and fn(v, kw) for v in loose_variants(response))
+        except UnscorableKwargs as error:
+            results.append({"instruction_id": iid, "supported": False, "reason": str(error),
+                            "reference_nondeterministic": True})
+            continue
         results.append({"instruction_id": iid, "supported": True, "strict": strict, "loose": bool(loose)})
     supported = all(r["supported"] for r in results)
     return {
