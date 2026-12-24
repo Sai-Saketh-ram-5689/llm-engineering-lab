@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-23T19:11:53Z",
+  "at": "2026-12-24T01:59:53Z",
   "phases": {
     "2B": {
       "runs": {
@@ -172,7 +172,7 @@
             "complete": 1
           },
           "analysis_present": true,
-          "numerics_present": false
+          "numerics_present": true
         }
       },
       "complete_runs": [
@@ -217,21 +217,49 @@
             "reliable": false
           },
           "analysis_present": true,
-          "annotated_exploratory": false,
+          "annotated_exploratory": true,
+          "annotation_reason": "Agent tool calls occurred during monitoring, which protocol section 5 forbids (the agent must be idle apart from a sleep-based wait). Host activity is a measure",
           "clean_session": false
+        },
+        "20261223T191727Z": {
+          "registered_interrupted": false,
+          "complete": true,
+          "problems": [],
+          "blocks_ended": 16,
+          "blocks_expected": 16,
+          "trials": 1184,
+          "has_session_end": true,
+          "calibration": {
+            "heterogeneous": true,
+            "stable_fraction": 0.5990291621892022,
+            "discriminates": false,
+            "reliable": false
+          },
+          "analysis_present": true,
+          "annotated_exploratory": false,
+          "clean_session": true
         }
       },
       "complete_sessions": [
-        "20261223T175208Z"
+        "20261223T191727Z"
       ],
+      "registered_eligible_sessions": [
+        "20261223T191727Z"
+      ],
+      "registered_session": "20261223T191727Z",
+      "excluded_sessions": {
+        "20261222T012729Z": "interrupted",
+        "20261223T175208Z": "annotated exploratory"
+      },
+      "registered_analysis_present": true,
       "note": "Calibration reliability is false on this host (stable fraction below 0.8 and P/E rates do not separate): per protocol section 4 the placement coefficients are not interpreted."
     }
   },
   "problems": [],
   "git": {
-    "head": "4ab51ec",
-    "count": "42",
-    "dirty": 6,
+    "head": "3f9a3be",
+    "count": "50",
+    "dirty": 21,
     "commits_with_ai_trailers_recent": 23
   },
   "quarantined_runs": [

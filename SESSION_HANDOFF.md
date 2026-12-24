@@ -1,26 +1,94 @@
-# Session handoff (updated 2026-12-22)
+# Session handoff (updated 2026-12-24)
 
-Repo: `c:\Users\gvsak\ai-engineering-portfolio\llm-engineering-lab`. Local commits only; never push, rewrite history or add AI trailers. Tests: `uv run python -m unittest discover -s tests` (216, OK, 1 skipped GPU test).
+Repo: `c:\Users\gvsak\ai-engineering-portfolio\llm-engineering-lab`. Local commits only; never push, rewrite history or add AI trailers.
+Tests: `uv run python scripts/run_tests.py --tag <tag>` (281, OK, 1 skipped GPU test) and `uv run python scripts/run_tests_ci_profile.py --tag <tag>` (281, OK, 2 skipped, GPU and optional libraries blocked as in CI).
 Rules: one GPU benchmark at a time (exclusive lock `results/.benchlock`), AC power required, keep >= 10 GiB free disk, no paid services, no extra model batches, do not touch OS/NVIDIA settings, never delete evidence.
 
 ## State
+
 | Phase | State |
 |---|---|
 | 2B batch scaling | complete, 540 trials, registered analysis done |
-| 2C oversubscription | complete (`...2c_72b785`); analysis regenerated after fixing the `practical` schema bug (commit 9b31b9d); H-C1 holds |
-| 2E KV cache | complete both configs; registered analysis done; supplementary session-interruption analysis done; quarantined runs `e0e8a1`, `64e827` excluded (`results/runs/quarantine.json`) |
-| 2D-F timing | complete data: `results/confirmatory/phase2d_backends/20261221T191750Z` (process crashed at exit AFTER `session_end: complete`; see `docs/integrity/2026-12-22_phase2d_exit_crash.md`). Analysis pending (pipeline stage `analyse_2DF`). Numerics/downstream accuracy pending (needs datasets) |
-| 2H host scheduling | pending (pipeline stages cal_2H, mon_2H, an_2H). **The agent must make no tool calls while mon_2H runs.** |
-| Batch 1 downloads | pending (pipeline stages dl_*); dry runs done earlier |
-| Phase 3 | pending: install eval deps, fetch+freeze datasets, IFEval official validation, 2D-F numerics, pilots |
+| 2C oversubscription | complete (`...2c_72b785`), H-C1 holds |
+| 2E KV cache | complete both configs, 80/80 pairs each; supplementary interruption analysis done; `e0e8a1`, `64e827` quarantined |
+| 2D-F timing | complete (`20261221T191750Z`), H-D1..H-D4 supported |
+| **2D-F numerics (H-D5)** | **untested** — collection never ran (missing BoolQ train split, now fetched). GPU stage pending |
+| 2H host scheduling | complete. Registered session `20261223T191727Z` (16/16 blocks, 1184 trials, agent idle). `20261223T175208Z` annotated exploratory, `20261222T012729Z` interrupted — both preserved. Calibration unreliable: placement coefficients not interpreted |
+| Batch 1 models | downloaded at pinned revisions, smoke tests pass: qwen3-0.6b, smollm2-360m-instruct, qwen3-1.7b |
+| Phase 3 prep | **ready**: eval deps installed (lockfile unchanged), 6 dataset splits fetched, pools frozen and structurally verified, IFEval port at 100% agreement with the vendored reference |
+| Phase 3 pilots | 0 of 7 run; all 7 failed on 2026-12-23 from one pool-glob defect, now fixed |
+| Phase 3 confirmatory, Phase 4 | not started, by instruction. The 300-item confirmatory pools are untouched |
 
-## Pipeline (detached, resumable, output-verified)
-`uv run python scripts/run_post_2e_pipeline.py` (log: `results/runs/pipeline_log.jsonl`; per-stage output: `logs/pipeline_stages/`).
-Check: `Get-Content results\runs\pipeline_log.jsonl -Tail 6`. Final event `pipeline_end` has `status` complete | complete_with_warnings | complete_with_unresolved_failures; fatal stop writes `pipeline_stopped`.
-Relaunch after a stop (verified stages are skipped; use new log names):
-`$s=Get-Date -f yyyyMMddTHHmmss; Start-Process uv -ArgumentList 'run','python','scripts/run_post_2e_pipeline.py' -RedirectStandardOutput logs\pipeline_$s.out.log -RedirectStandardError logs\pipeline_$s.err.log -WindowStyle Hidden`
-Never start two: the pipeline and benchmark locks refuse it (exit 7).
+Audit of the overnight run and every fix: `docs/integrity/2026-12-24_overnight_run_audit.md`.
+IFEval reference finding: `docs/integrity/2026-12-24_ifeval_reference_nondeterminism.md`.
+Generated status: `docs/overnight_checkpoint.md` (`uv run python scripts/write_overnight_checkpoint.py`).
 
-## Next steps after the pipeline ends
-1. Review `pipeline_end`; fix any unresolved stage. 2. Install eval dependencies, fetch/freeze datasets, IFEval validation (`llmlab.evals.ifeval_validate`), numerics (`attention_numerics collect/analyse`), pilots (`llmlab.evals.pilot`).
-3. Consolidated reports for 2B, 2C, 2E, 2D-F, 2H; update RESEARCH_PROGRESS.md; commit locally with explicit paths.
+## Dependency-ordered execution plan for the next overnight run
+
+Every prep stage is already verified and will be skipped on resume. What remains, in dependency order:
+
+| # | Stage | GPU | Estimate | Blocked until |
+|---|---|---|---|---|
+| 1 | `numerics_2df` (collect) | yes | 70 min | — (`fetch_datasets`, `freeze_pools` verified) |
+| 2 | `numerics_2df_analyse` | no | 5 min | 1 succeeds |
+| 3 | `pilot_qwen2.5-0.5b-instruct_none` | yes | 30 min | — (`freeze_pools`, `ifeval_reference` verified) |
+| 4 | `pilot_smollm2-360m-instruct_none` | yes | 25 min | — |
+| 5 | `pilot_qwen3-0.6b_none_think-off` | yes | 35 min | — |
+| 6 | `pilot_qwen2.5-1.5b-instruct_nf4` | yes | 45 min | — |
+| 7 | `pilot_qwen3-1.7b_nf4_think-off` | yes | 50 min | — |
+| 8 | `pilot_qwen3-0.6b_none_think-on` | yes | 60 min | — |
+| 9 | `pilot_qwen3-1.7b_nf4_think-on` | yes | 75 min | — |
+| 10 | `reports` | no | 10 min | re-runs automatically once 1-9 produce newer evidence |
+
+Total 6.6 h of estimates, 6.5 h of it holding the GPU lock, plus cooling gaps. These are the registered
+budgets, not measured durations: no pilot has completed on this host. Stages 3-9 are independent of each
+other, so a failure in one does not block the rest; stage 2 is blocked by stage 1.
+
+An 8-hour window (23:00 -> 07:00 IST) does not fit all ten stages. The driver starts no stage whose
+estimate would run past the deadline and logs `stage_skipped_deadline`, so the order above is also the
+priority order. A second night finishes whatever is skipped — verified stages are skipped on resume.
+
+## Prepared detached command (not launched)
+
+Set the deadline to the real stop time in **UTC** (07:00 IST = 01:30 UTC the same day).
+
+```powershell
+cd C:\Users\gvsak\ai-engineering-portfolio\llm-engineering-lab
+$s = Get-Date -f yyyyMMddTHHmmss
+Start-Process uv -ArgumentList 'run','python','scripts/overnight_driver.py','--deadline','2026-12-25T01:30Z' `
+  -RedirectStandardOutput logs\overnight_$s.out.log -RedirectStandardError logs\overnight_$s.err.log -WindowStyle Hidden
+```
+
+Validated before handover: `--deadline` parses both `2026-12-25T01:30Z` and `+480`; a deadline already
+passed is refused with exit 2 before any lock is taken; every stage name resolves and every verifier runs
+without raising; the 11 completed prep stages report VERIFIED and the 9 outstanding ones report pending.
+
+Check progress:
+
+```powershell
+Get-Content results\runs\overnight_log.jsonl -Tail 20
+Get-Content docs\overnight_checkpoint.md
+```
+
+Safe stop: `Stop-Process -Id <pid>`. The OS releases the lock on process death, so there is no stale lock;
+partial raw records stay on disk and the next run resumes from the stage markers.
+
+## Guarantees in the driver (rewritten 2026-12-24)
+
+* `Stage.requires` — a stage with an unverified prerequisite is logged `stage_blocked` and never runs.
+* Verifiers in `llmlab.overnight_verify` check observations, not file existence: matrix coverage for the
+  numerics, per-dataset valid record counts for a pilot, `passed` for the IFEval comparison, `all_ok` for
+  pool verification, figure freshness for the report.
+* A non-zero exit fails a stage unless it declares `allow_nonzero_exit`.
+* `--deadline` is required and must leave at least 10 minutes.
+* One instance only (`overnight` lock); one GPU workload at a time (`benchmark` lock); AC, temperature and
+  disk guards before every GPU stage; append-only log; nothing deleted.
+
+## Next steps
+
+1. Run the command above when the laptop is free overnight.
+2. Morning: read `docs/overnight_checkpoint.md`, then `results/runs/overnight_log.jsonl` for any
+   `stage_failed` / `stage_blocked`.
+3. Only once H-D5 and the pilots are measured: consolidated per-phase reports, then pre-registration of
+   the Phase 3 confirmatory comparison. The confirmatory pools stay reserved until that protocol is
+   committed.

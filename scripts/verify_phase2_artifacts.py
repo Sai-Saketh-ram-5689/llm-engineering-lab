@@ -163,10 +163,29 @@ def main() -> int:
     good = [n for n, s in h2["sessions"].items() if s.get("complete") and not s.get("registered_interrupted")
             and not s.get("annotated_exploratory")]  # type: ignore[union-attr]
     h2["complete_sessions"] = good
+    # Protocol section 5 additionally requires that no agent was active during monitoring, which only a
+    # session started by the detached runner records (calibration_source.json: clean_session).
+    eligible = [n for n in good if h2["sessions"][n].get("clean_session") is True]  # type: ignore[index]
+    h2["registered_eligible_sessions"] = eligible
+    h2["registered_session"] = eligible[-1] if eligible else None
+    h2["excluded_sessions"] = {
+        n: ("annotated exploratory" if s.get("annotated_exploratory") else
+            "interrupted" if s.get("registered_interrupted") else
+            "incomplete" if not s.get("complete") else
+            "not recorded as agent-idle (protocol section 5)")
+        for n, s in h2["sessions"].items() if n not in eligible}  # type: ignore[union-attr]
+    if h2["registered_session"]:
+        session = h2["sessions"][h2["registered_session"]]  # type: ignore[index]
+        h2["registered_analysis_present"] = session.get("analysis_present")
+        if not session.get("analysis_present"):
+            problems.append(f"2H: registered session {h2['registered_session']} has no analysis.json")
     h2["note"] = ("Calibration reliability is false on this host (stable fraction below 0.8 and P/E rates do not separate): "
                   "per protocol section 4 the placement coefficients are not interpreted.")
     if not good:
         problems.append("2H: no monitoring session satisfies the complete registered design")
+    elif not eligible:
+        problems.append("2H: every complete session is excluded from the registered analysis; "
+                        "no session is recorded as having run with no agent active")
     report["phases"]["2H"] = h2  # type: ignore[index]
 
     # ---- provenance

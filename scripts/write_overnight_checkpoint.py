@@ -54,9 +54,45 @@ def main() -> int:
     verification = jload(RESULTS / "verification" / "phase2_artifacts.json")
     deps = jload(RESULTS / "environment" / "eval_dependencies.json")
     fetch = jload(RESULTS / "evals" / "dataset_fetch.json")
-    pools = jload(RESULTS / "evals" / "samples" / "pool_verification.json")
+    pool_path = RESULTS / "evals" / "pool_verification.json"
+    if not pool_path.exists():  # report written into the manifest directory before 2026-12-24
+        pool_path = RESULTS / "evals" / "samples" / "pool_verification.json"
+    pools = jload(pool_path)
     ifeval = jload(RESULTS / "evals" / "ifeval_validation" / "agreement_synthetic.json")
     launches = sorted({e.get("launch") for e in log if e.get("launch")})
+
+    # H-D5 status from the observations themselves, never from the presence of a summary file.
+    from llmlab import overnight_verify as ov
+
+    d2f_run = RESULTS / "confirmatory" / "phase2d_backends" / "20261221T191750Z"
+    collection_ok, collection_why = ov.numerics_collection_ok(d2f_run)
+    analysis_ok, analysis_why = ov.numerics_analysis_ok(d2f_run)
+    num = collection_ok and analysis_ok
+    if analysis_ok:
+        hd5_status = f"evaluated. {analysis_why}"
+    elif collection_ok:
+        hd5_status = f"**collected but not analysed**: {analysis_why}"
+    else:
+        hd5_status = (f"**untested**: no numerical observation has been collected ({collection_why}). "
+                      "Any `numerics_summary.json` present is an empty analysis of an empty collection.")
+
+    # Outstanding stages, from the driver's own stage list and verifiers (so the two cannot drift apart).
+    outstanding_estimates: list[tuple[str, bool, float, str]] = []
+    try:
+        sys.path.insert(0, str(ROOT / "scripts"))
+        import overnight_driver  # noqa: PLC0415
+
+        for stage in overnight_driver.build_stages(None):  # type: ignore[arg-type]
+            try:
+                verified = stage.verify()[0]
+            except Exception:  # noqa: BLE001
+                verified = False
+            if not verified:
+                outstanding_estimates.append((stage.name, stage.gpu, float(stage.est_min),
+                                              "registered estimate in scripts/overnight_driver.py"))
+    except Exception as error:  # noqa: BLE001
+        outstanding_estimates = [("could not read the driver stage list", False, 0.0,
+                                  f"{type(error).__name__}: {error}"[:120])]
     L: list[str] = []
     A = L.append
     A(f"# Overnight checkpoint, {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M')} UTC")
@@ -109,7 +145,11 @@ def main() -> int:
         if "2D-F" in ph:
             A(f"* **2D-F**: complete timing runs: {ph['2D-F'].get('complete_runs')}.")
         if "2H" in ph:
-            A(f"* **2H**: sessions satisfying the full registered design: {ph['2H'].get('complete_sessions') or 'none'}.")
+            A(f"* **2H**: sessions satisfying the full registered design: {ph['2H'].get('complete_sessions') or 'none'}. "
+              f"Session used for the registered analysis: **{ph['2H'].get('registered_session') or 'none'}** "
+              f"(analysis present: {ph['2H'].get('registered_analysis_present')}).")
+            for name, why in (ph['2H'].get('excluded_sessions') or {}).items():
+                A(f"  * excluded: `{name}` -- {why} (preserved, not deleted)")
             A(f"  * {ph['2H'].get('note', '')}")
         if verification.get("problems"):
             A("")
@@ -139,16 +179,23 @@ def main() -> int:
     if fetch:
         A(f"Datasets (`results/evals/dataset_fetch.json`, all_ok: **{fetch.get('all_ok')}**):")
         A("")
-        for k, v in (fetch.get("datasets") or {}).items():
-            A(f"* {k}: {v.get('n_rows')} rows, split `{v.get('split')}`, revision `{str(v.get('revision'))[:8]}`, "
-              f"licence {v.get('license')}" + (f", error: {v.get('error')}" if v.get("error") else ""))
+        for group, label in (("datasets", "evaluation split"), ("attention_pool_splits", "Phase 2D-F pool split")):
+            for k, v in (fetch.get(group) or {}).items():
+                A(f"* {k}: {v.get('n_rows')} rows, split `{v.get('split')}` ({label}), "
+                  f"revision `{str(v.get('revision'))[:8]}`, licence {v.get('license')}"
+                  + (f", error: {v.get('error')}" if v.get("error") else ""))
     else:
         A("Datasets were not fetched (no `results/evals/dataset_fetch.json`).")
     A("")
     if pools:
-        A(f"Sample pools (`results/evals/samples/pool_verification.json`, all_ok: **{pools.get('all_ok')}**): "
-          f"sizes {json.dumps({k: v.get('pool_sizes') for k, v in (pools.get('keys') or {}).items()})}. "
-          f"Cross-pool overlaps: {pools.get('cross_pool_overlaps')}. The 300-item confirmatory pools stay reserved and unused.")
+        counts = {k: (v.get("pool_counts") or v.get("pool_sizes"))
+                  for k, v in (pools.get("datasets") or pools.get("keys") or {}).items()}
+        A(f"Sample pools (`{pool_path.relative_to(ROOT).as_posix()}`, all_ok: **{pools.get('all_ok')}**): "
+          f"sizes {json.dumps(counts)}. "
+          f"Cross-pool overlaps: {pools.get('cross_pool_overlaps')}. "
+          f"Attention-backend pool: {pools.get('attention_backend') if 'attention_backend' in pools else 'not reported'}. "
+          "The 300-item confirmatory pools stay reserved: verification reads the frozen manifests and never "
+          "hands a confirmatory item to an evaluation runner.")
         if pools.get("problems"):
             A("")
             for p in pools["problems"][:10]:
@@ -163,7 +210,7 @@ def main() -> int:
     A("| Run | Passed | Failures | Errors | Skipped | GPU tests |")
     A("|---|---|---|---|---|---|")
     any_tests = False
-    for tag in ("cpu", "gpu", "after_deps"):
+    for tag in sorted(t.stem for t in (RESULTS / "tests").glob("*.json")) if (RESULTS / "tests").exists() else []:
         t = jload(RESULTS / "tests" / f"{tag}.json")
         if t:
             any_tests = True
@@ -194,9 +241,7 @@ def main() -> int:
     if d2f:
         A("* 2D-F attention backends: H-D1 to H-D4 supported; cuDNN SDPA cuts prefill time to about a sixth of default SDPA at "
           "4096 tokens and peak extra memory to under a tenth. See `derived/report.md`.")
-    num = jload(RESULTS / "confirmatory" / "phase2d_backends" / "20261221T191750Z" / "numerics" / "numerics_summary.json")
-    A(("* 2D-F numerical agreement (H-D5): collected, see `numerics/numerics_summary.json`." if num
-       else "* 2D-F numerical agreement (H-D5): **not collected**; H-D5 remains unevaluated."))
+    A(f"* 2D-F numerical agreement (H-D5): {hd5_status}")
     A("")
     A("Exploratory (not pre-registered):")
     A("* 2E session-interruption comparison: `results/confirmatory/phase2e_kv_cache/supplementary/session_interruption/`.")
@@ -223,11 +268,14 @@ def main() -> int:
     A("## 6. Failed or interrupted experiments (evidence preserved)")
     A("")
     for e in log:
-        if e.get("event") in ("stage_failed", "stage_gate_failed", "stage_lock_busy", "pipeline_wait_timeout"):
-            A(f"* {e.get('stage', e.get('event'))}: {str(e.get('reason') or e.get('note') or '')[:240]}")
+        if e.get("event") in ("stage_failed", "stage_failed_nonzero_exit", "stage_blocked", "stage_gate_failed",
+                              "stage_lock_busy", "pipeline_wait_timeout"):
+            detail = str(e.get("reason") or e.get("note") or e.get("blocked_by") or "")[:240]
+            A(f"* {e.get('stage', e.get('event'))} at {e.get('t')} ({e.get('event')}): {detail}")
     for e in pipeline:
         if e.get("event") in ("pipeline_stopped", "stage_failed"):
-            A(f"* pipeline/{e.get('stage')}: {str(e.get('reason'))[:240]}")
+            A(f"* pipeline/{e.get('stage')} at {e.get('t')} (launch {e.get('launch') or 'before launch ids'}): "
+              f"{str(e.get('reason'))[:240]}")
     A("* Quarantined 2E runs (overlapping launches, 2026-12-21): "
       f"{list((jload(RESULTS / 'runs' / 'quarantine.json') or {}).get('quarantined', {}))}.")
     h_int = jload(RESULTS / "diagnostics" / "phase2h_host_scheduling" / "interrupted_sessions.json") or {}
@@ -286,12 +334,23 @@ def main() -> int:
       "`uv run python scripts/overnight_driver.py` (verified stages are skipped).")
     A("3. Only then pre-register the Phase 3 confirmatory comparison; the 300-item confirmatory pools remain untouched.")
     A("")
-    A("## 11. Estimated project completion")
+    A("## 11. Estimated remaining execution time")
     A("")
-    done_phases = sum(1 for p in ("2B", "2C", "2E") if (verification or {}).get("phases", {}).get(p))
-    A(f"Phase 2 timing work (2B, 2C, 2E, 2D-F timing) is complete and analysed. Outstanding: 2D-F numerics, one 2H session, "
-      f"and the Phase 3 pilots. On the measured stage durations, that is roughly 4 to 6 GPU hours, plus reporting. "
-      f"Phase 3 confirmatory evaluation and Phase 4 have not been started, by instruction.")
+    A("Per outstanding stage, from the driver's registered estimates. These are **estimates, not "
+      "measurements**: no pilot has run to completion on this host, so the pilot figures are the "
+      "registered budgets, not observed durations. Stages already verified are not listed.")
+    A("")
+    A("| Outstanding stage | GPU | Estimate (min) | Basis |")
+    A("|---|---|---|---|")
+    remaining_min = 0.0
+    for name, gpu, est, basis in outstanding_estimates:
+        remaining_min += est
+        A(f"| {name} | {'yes' if gpu else 'no'} | {est:.0f} | {basis} |")
+    A("")
+    A(f"Total of the stages listed: **{remaining_min / 60:.1f} h**, of which "
+      f"{sum(e for _, g, e, _ in outstanding_estimates if g) / 60:.1f} h hold the exclusive GPU lock. "
+      "Cooling gaps between GPU stages and the per-stage guards are additional. "
+      "Phase 3 confirmatory evaluation and Phase 4 have not been started, by instruction.")
     A("")
     A(f"Overnight driver launches recorded: {launches or 'none'}. Full logs: `results/runs/overnight_log.jsonl`, "
       "`logs/overnight_stages/`.")

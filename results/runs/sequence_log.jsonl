@@ -53,3 +53,22 @@
 {"t": "2026-12-23T19:05:57Z", "event": "gate_passed", "phase": "smoke_smollm2-360m-instruct", "start_temp_limit_c": 60, "disk_free_gib": 23.62, "ram_available_gib": 5.56, "gpu_temp_c": 41, "ac_power": true}
 {"t": "2026-12-23T19:10:11Z", "event": "idle_gap_wait", "phase": "smoke_qwen3-1.7b", "seconds": 46}
 {"t": "2026-12-23T19:10:59Z", "event": "gate_passed", "phase": "smoke_qwen3-1.7b", "start_temp_limit_c": 60, "disk_free_gib": 19.83, "ram_available_gib": 5.37, "gpu_temp_c": 46, "ac_power": true}
+{"t": "2026-12-23T19:12:03Z", "event": "gate_passed", "phase": "tests_gpu", "start_temp_limit_c": 60, "disk_free_gib": 19.82, "ram_available_gib": 5.82, "gpu_temp_c": 48, "ac_power": true}
+{"t": "2026-12-23T19:12:25Z", "event": "idle_gap_wait", "phase": "mon_2H_clean", "seconds": 300}
+{"t": "2026-12-23T19:17:27Z", "event": "gate_passed", "phase": "mon_2H_clean", "start_temp_limit_c": 60, "disk_free_gib": 19.82, "ram_available_gib": 5.59, "gpu_temp_c": 40, "ac_power": true}
+{"t": "2026-12-23T20:24:23Z", "event": "idle_gap_wait", "phase": "numerics_2df", "seconds": 265}
+{"t": "2026-12-23T20:28:50Z", "event": "gate_passed", "phase": "numerics_2df", "start_temp_limit_c": 60, "disk_free_gib": 19.65, "ram_available_gib": 5.59, "gpu_temp_c": 42, "ac_power": true}
+{"t": "2026-12-23T20:28:53Z", "event": "idle_gap_wait", "phase": "pilot_qwen2.5-0.5b-instruct_none", "seconds": 299}
+{"t": "2026-12-23T20:33:54Z", "event": "gate_passed", "phase": "pilot_qwen2.5-0.5b-instruct_none", "start_temp_limit_c": 60, "disk_free_gib": 19.64, "ram_available_gib": 5.16, "gpu_temp_c": 41, "ac_power": true}
+{"t": "2026-12-23T20:34:03Z", "event": "idle_gap_wait", "phase": "pilot_smollm2-360m-instruct_none", "seconds": 300}
+{"t": "2026-12-23T20:39:04Z", "event": "gate_passed", "phase": "pilot_smollm2-360m-instruct_none", "start_temp_limit_c": 60, "disk_free_gib": 19.63, "ram_available_gib": 5.21, "gpu_temp_c": 38, "ac_power": true}
+{"t": "2026-12-23T20:39:11Z", "event": "idle_gap_wait", "phase": "pilot_qwen3-0.6b_none_think-off", "seconds": 300}
+{"t": "2026-12-23T20:44:13Z", "event": "gate_passed", "phase": "pilot_qwen3-0.6b_none_think-off", "start_temp_limit_c": 60, "disk_free_gib": 19.63, "ram_available_gib": 5.26, "gpu_temp_c": 38, "ac_power": true}
+{"t": "2026-12-23T20:44:21Z", "event": "idle_gap_wait", "phase": "pilot_qwen2.5-1.5b-instruct_nf4", "seconds": 300}
+{"t": "2026-12-23T20:49:22Z", "event": "gate_passed", "phase": "pilot_qwen2.5-1.5b-instruct_nf4", "start_temp_limit_c": 60, "disk_free_gib": 19.63, "ram_available_gib": 5.11, "gpu_temp_c": 38, "ac_power": true}
+{"t": "2026-12-23T20:49:34Z", "event": "idle_gap_wait", "phase": "pilot_qwen3-1.7b_nf4_think-off", "seconds": 300}
+{"t": "2026-12-23T20:54:35Z", "event": "gate_passed", "phase": "pilot_qwen3-1.7b_nf4_think-off", "start_temp_limit_c": 60, "disk_free_gib": 19.62, "ram_available_gib": 5.57, "gpu_temp_c": 38, "ac_power": true}
+{"t": "2026-12-23T20:54:48Z", "event": "idle_gap_wait", "phase": "pilot_qwen3-0.6b_none_think-on", "seconds": 300}
+{"t": "2026-12-23T20:59:49Z", "event": "gate_passed", "phase": "pilot_qwen3-0.6b_none_think-on", "start_temp_limit_c": 60, "disk_free_gib": 19.61, "ram_available_gib": 5.62, "gpu_temp_c": 37, "ac_power": true}
+{"t": "2026-12-23T20:59:57Z", "event": "idle_gap_wait", "phase": "pilot_qwen3-1.7b_nf4_think-on", "seconds": 300}
+{"t": "2026-12-23T21:04:59Z", "event": "gate_passed", "phase": "pilot_qwen3-1.7b_nf4_think-on", "start_temp_limit_c": 60, "disk_free_gib": 19.61, "ram_available_gib": 5.6, "gpu_temp_c": 37, "ac_power": true}

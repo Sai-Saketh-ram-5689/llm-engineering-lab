@@ -1,0 +1,245 @@
+{
+  "at": "2026-12-23T19:11:53Z",
+  "phases": {
+    "2B": {
+      "runs": {
+        "20261219T084353Z_confirm_batch_scaling_s1_f3c162": {
+          "status": "completed",
+          "records": 214,
+          "measured": 180,
+          "statuses": {
+            "success": 180
+          },
+          "unparsable_lines": 0,
+          "duplicate_trial_keys": 0,
+          "quarantined": false
+        },
+        "20261219T090656Z_confirm_batch_scaling_s2_a2cea1": {
+          "status": "completed",
+          "records": 214,
+          "measured": 180,
+          "statuses": {
+            "success": 180
+          },
+          "unparsable_lines": 0,
+          "duplicate_trial_keys": 0,
+          "quarantined": false
+        },
+        "20261219T093443Z_confirm_batch_scaling_s3_172f4a": {
+          "status": "completed",
+          "records": 214,
+          "measured": 180,
+          "statuses": {
+            "success": 180
+          },
+          "unparsable_lines": 0,
+          "duplicate_trial_keys": 0,
+          "quarantined": false
+        }
+      },
+      "total_measured_trials": 540,
+      "analysis": {
+        "path": "confirmatory/phase2b_batch_scaling/analysis.json",
+        "sha256": "facdd9fefabde64827d53dab6a5b7e76ede58bdd93cc5568b97b2d4a8d8c207a"
+      }
+    },
+    "2C": {
+      "runs": {
+        "20261219T101150Z_oversub_context_2c_577d3a": {
+          "status": "aborted_preflight",
+          "records": 1,
+          "measured": 0,
+          "statuses": {},
+          "unparsable_lines": 0,
+          "duplicate_trial_keys": 0,
+          "quarantined": false
+        },
+        "20261221T163201Z_oversub_context_2c_72b785": {
+          "status": "completed",
+          "records": 125,
+          "measured": 108,
+          "statuses": {
+            "success": 108
+          },
+          "unparsable_lines": 0,
+          "duplicate_trial_keys": 0,
+          "quarantined": false
+        }
+      },
+      "analysis": {
+        "pattern": "derived/capacity_2c.json",
+        "files": {
+          "20261221T163201Z_oversub_context_2c_72b785": "9089ad2b74da0c2110a52a8bc2d302f8c0e57586ea8aac1da9e4ff23875c4b54"
+        }
+      },
+      "practical_field_complete": true,
+      "H-C1_holds": true
+    },
+    "2E": {
+      "runs": {
+        "20261221T171306Z_kv_cache_2e_05b_fp16_723a5a": {
+          "status": "completed",
+          "records": 204,
+          "measured": 160,
+          "statuses": {
+            "success": 160
+          },
+          "unparsable_lines": 0,
+          "duplicate_trial_keys": 0,
+          "pairs_complete": 80,
+          "pairs_total": 80,
+          "quarantined": false
+        },
+        "20261221T174655Z_kv_cache_2e_05b_fp16_e0e8a1": {
+          "status": "running",
+          "records": 36,
+          "measured": 14,
+          "statuses": {
+            "success": 14
+          },
+          "unparsable_lines": 0,
+          "duplicate_trial_keys": 0,
+          "pairs_complete": 7,
+          "pairs_total": 7,
+          "quarantined": true,
+          "quarantine_reason": "Overlapped in time with another identical Phase 2E process on the same GPU (launched 2026-12-21T17:46:47Z and 17:47:25Z; both terminated by hand). Timing is con"
+        },
+        "20261221T174730Z_kv_cache_2e_05b_fp16_64e827": {
+          "status": "running",
+          "records": 28,
+          "measured": 6,
+          "statuses": {
+            "success": 6
+          },
+          "unparsable_lines": 0,
+          "duplicate_trial_keys": 0,
+          "pairs_complete": 3,
+          "pairs_total": 3,
+          "quarantined": true,
+          "quarantine_reason": "Overlapped in time with another identical Phase 2E process on the same GPU, including one warm-up timeout caused by the contention. Timing is contaminated; stat"
+        },
+        "20261221T182801Z_kv_cache_2e_15b_nf4_bc5f80": {
+          "status": "completed",
+          "records": 182,
+          "measured": 160,
+          "statuses": {
+            "success": 160
+          },
+          "unparsable_lines": 0,
+          "duplicate_trial_keys": 0,
+          "pairs_complete": 80,
+          "pairs_total": 80,
+          "quarantined": false
+        }
+      },
+      "analysis": {
+        "pattern": "derived/kv_cache_2e.json",
+        "files": {
+          "20261221T171306Z_kv_cache_2e_05b_fp16_723a5a": "fe3339734323beba8614dc7860e94096dd2966267e33b371ee6d5fcce4b85b73"
+        }
+      }
+    },
+    "2D-F": {
+      "runs": {
+        "20261221T191750Z": {
+          "status": "complete",
+          "records": 448,
+          "unparsable_lines": 0,
+          "blocks_done": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "post_complete": true,
+          "session_starts": 1,
+          "record_types": {
+            "session_start": 1,
+            "block_start": 4,
+            "cold": 50,
+            "memory": 50,
+            "timed": 250,
+            "cooldown": 4,
+            "extended_memory": 8,
+            "extended_timed": 40,
+            "block_end": 4,
+            "profile": 25,
+            "attribution": 10,
+            "post_complete": 1,
+            "session_end": 1
+          },
+          "non_ok_statuses": {
+            "complete": 1
+          },
+          "analysis_present": true,
+          "numerics_present": false
+        }
+      },
+      "complete_runs": [
+        "20261221T191750Z"
+      ]
+    },
+    "2H": {
+      "sessions": {
+        "20261222T012729Z": {
+          "registered_interrupted": true,
+          "complete": false,
+          "problems": [
+            "block_start indices [0, 1, 2, 3, 4, 5] != 0..15",
+            "block_end count 5 of 16",
+            "no terminal session_end record"
+          ],
+          "blocks_ended": 5,
+          "blocks_expected": 16,
+          "trials": 271,
+          "has_session_end": false,
+          "calibration": {
+            "heterogeneous": true,
+            "stable_fraction": 0.5990291621892022,
+            "discriminates": false,
+            "reliable": false
+          },
+          "analysis_present": false,
+          "annotated_exploratory": false
+        },
+        "20261223T175208Z": {
+          "registered_interrupted": false,
+          "complete": true,
+          "problems": [],
+          "blocks_ended": 16,
+          "blocks_expected": 16,
+          "trials": 1176,
+          "has_session_end": true,
+          "calibration": {
+            "heterogeneous": true,
+            "stable_fraction": 0.5990291621892022,
+            "discriminates": false,
+            "reliable": false
+          },
+          "analysis_present": true,
+          "annotated_exploratory": false,
+          "clean_session": false
+        }
+      },
+      "complete_sessions": [
+        "20261223T175208Z"
+      ],
+      "note": "Calibration reliability is false on this host (stable fraction below 0.8 and P/E rates do not separate): per protocol section 4 the placement coefficients are not interpreted."
+    }
+  },
+  "problems": [],
+  "git": {
+    "head": "4ab51ec",
+    "count": "42",
+    "dirty": 6,
+    "commits_with_ai_trailers_recent": 23
+  },
+  "quarantined_runs": [
+    "20261221T174655Z_kv_cache_2e_05b_fp16_e0e8a1",
+    "20261221T174730Z_kv_cache_2e_05b_fp16_64e827"
+  ],
+  "interrupted_2h_sessions": [
+    "20261222T012729Z"
+  ],
+  "all_ok": true
+}
