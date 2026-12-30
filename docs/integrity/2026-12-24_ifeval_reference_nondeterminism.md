@@ -89,7 +89,7 @@ counted as disagreements.
 | instruction types covered | 25 | 25 |
 | disagreements | 4 | **0** |
 | unscorable checks | 0 | 0 |
-| nondeterministic probes declined | not tested | 16 of 16 |
+| nondeterministic probes declined | not tested | 15 of 15 |
 | `passed` | false | **true** |
 
 Remaining disagreements: none. Both evaluators were run on the same (instruction, kwargs, response)

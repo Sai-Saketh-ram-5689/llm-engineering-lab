@@ -1,0 +1,205 @@
+{
+ "purpose": "Record the GPU ceiling power limit and host load before resuming GPU work (observational; no setting changed).",
+ "samples": [
+  {
+   "t": "2026-12-30T17:15:52+00:00",
+   "temp_c": 66.0,
+   "power_w": 13.19,
+   "ceiling_w": 63.36,
+   "clock_mhz": 1500.0,
+   "gpu_util": 0.0,
+   "cpu_pct": 45.6,
+   "ram_avail_gib": 1.16
+  },
+  {
+   "t": "2026-12-30T17:15:55+00:00",
+   "temp_c": 67.0,
+   "power_w": 16.24,
+   "ceiling_w": 59.47,
+   "clock_mhz": 1500.0,
+   "gpu_util": 0.0,
+   "cpu_pct": 52.9,
+   "ram_avail_gib": 1.21
+  },
+  {
+   "t": "2026-12-30T17:15:58+00:00",
+   "temp_c": 67.0,
+   "power_w": 16.3,
+   "ceiling_w": 58.69,
+   "clock_mhz": 1500.0,
+   "gpu_util": 0.0,
+   "cpu_pct": 57.3,
+   "ram_avail_gib": 1.21
+  },
+  {
+   "t": "2026-12-30T17:16:01+00:00",
+   "temp_c": 67.0,
+   "power_w": 16.48,
+   "ceiling_w": 61.28,
+   "clock_mhz": 1500.0,
+   "gpu_util": 0.0,
+   "cpu_pct": 40.8,
+   "ram_avail_gib": 1.21
+  },
+  {
+   "t": "2026-12-30T17:16:03+00:00",
+   "temp_c": 67.0,
+   "power_w": 16.38,
+   "ceiling_w": 63.1,
+   "clock_mhz": 1500.0,
+   "gpu_util": 0.0,
+   "cpu_pct": 43.7,
+   "ram_avail_gib": 1.21
+  },
+  {
+   "t": "2026-12-30T17:16:06+00:00",
+   "temp_c": 67.0,
+   "power_w": 16.41,
+   "ceiling_w": 61.89,
+   "clock_mhz": 1500.0,
+   "gpu_util": 0.0,
+   "cpu_pct": 39.0,
+   "ram_avail_gib": 1.2
+  },
+  {
+   "t": "2026-12-30T17:16:09+00:00",
+   "temp_c": 68.0,
+   "power_w": 16.42,
+   "ceiling_w": 63.26,
+   "clock_mhz": 1500.0,
+   "gpu_util": 0.0,
+   "cpu_pct": 43.6,
+   "ram_avail_gib": 1.23
+  },
+  {
+   "t": "2026-12-30T17:16:11+00:00",
+   "temp_c": 68.0,
+   "power_w": 16.48,
+   "ceiling_w": 63.93,
+   "clock_mhz": 1500.0,
+   "gpu_util": 0.0,
+   "cpu_pct": 43.1,
+   "ram_avail_gib": 1.22
+  },
+  {
+   "t": "2026-12-30T17:16:14+00:00",
+   "temp_c": 68.0,
+   "power_w": 16.49,
+   "ceiling_w": 59.85,
+   "clock_mhz": 1500.0,
+   "gpu_util": 0.0,
+   "cpu_pct": 49.5,
+   "ram_avail_gib": 1.05
+  },
+  {
+   "t": "2026-12-30T17:16:17+00:00",
+   "temp_c": 68.0,
+   "power_w": 17.0,
+   "ceiling_w": 59.69,
+   "clock_mhz": 1500.0,
+   "gpu_util": 0.0,
+   "cpu_pct": 50.8,
+   "ram_avail_gib": 0.88
+  },
+  {
+   "t": "2026-12-30T17:16:20+00:00",
+   "temp_c": 69.0,
+   "power_w": 16.6,
+   "ceiling_w": 53.92,
+   "clock_mhz": 1500.0,
+   "gpu_util": 0.0,
+   "cpu_pct": 62.5,
+   "ram_avail_gib": 1.31
+  },
+  {
+   "t": "2026-12-30T17:16:22+00:00",
+   "temp_c": 69.0,
+   "power_w": 16.59,
+   "ceiling_w": 56.1,
+   "clock_mhz": 1500.0,
+   "gpu_util": 0.0,
+   "cpu_pct": 54.2,
+   "ram_avail_gib": 1.1
+  },
+  {
+   "t": "2026-12-30T17:16:25+00:00",
+   "temp_c": 69.0,
+   "power_w": 16.64,
+   "ceiling_w": 58.74,
+   "clock_mhz": 1500.0,
+   "gpu_util": 0.0,
+   "cpu_pct": 49.0,
+   "ram_avail_gib": 1.13
+  },
+  {
+   "t": "2026-12-30T17:16:28+00:00",
+   "temp_c": 69.0,
+   "power_w": 16.96,
+   "ceiling_w": 62.48,
+   "clock_mhz": 1500.0,
+   "gpu_util": 0.0,
+   "cpu_pct": 42.8,
+   "ram_avail_gib": 1.21
+  },
+  {
+   "t": "2026-12-30T17:16:31+00:00",
+   "temp_c": 69.0,
+   "power_w": 16.71,
+   "ceiling_w": 63.01,
+   "clock_mhz": 1500.0,
+   "gpu_util": 0.0,
+   "cpu_pct": 44.0,
+   "ram_avail_gib": 1.26
+  },
+  {
+   "t": "2026-12-30T17:16:33+00:00",
+   "temp_c": 69.0,
+   "power_w": 16.69,
+   "ceiling_w": 63.82,
+   "clock_mhz": 1500.0,
+   "gpu_util": 0.0,
+   "cpu_pct": 41.0,
+   "ram_avail_gib": 1.27
+  },
+  {
+   "t": "2026-12-30T17:16:36+00:00",
+   "temp_c": 70.0,
+   "power_w": 17.13,
+   "ceiling_w": 62.34,
+   "clock_mhz": 1500.0,
+   "gpu_util": 0.0,
+   "cpu_pct": 45.1,
+   "ram_avail_gib": 1.34
+  },
+  {
+   "t": "2026-12-30T17:16:39+00:00",
+   "temp_c": 69.0,
+   "power_w": 16.72,
+   "ceiling_w": 63.16,
+   "clock_mhz": 1500.0,
+   "gpu_util": 0.0,
+   "cpu_pct": 42.8,
+   "ram_avail_gib": 1.36
+  },
+  {
+   "t": "2026-12-30T17:16:42+00:00",
+   "temp_c": 70.0,
+   "power_w": 16.67,
+   "ceiling_w": 62.84,
+   "clock_mhz": 1500.0,
+   "gpu_util": 0.0,
+   "cpu_pct": 43.2,
+   "ram_avail_gib": 1.39
+  },
+  {
+   "t": "2026-12-30T17:16:44+00:00",
+   "temp_c": 70.0,
+   "power_w": 16.71,
+   "ceiling_w": 57.26,
+   "clock_mhz": 1500.0,
+   "gpu_util": 0.0,
+   "cpu_pct": 51.6,
+   "ram_avail_gib": 1.44
+  }
+ ]
+}

@@ -304,3 +304,40 @@ class AcceptanceVerifierTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class RamGuardTest(unittest.TestCase):
+    """run_confirmatory_sequence.gate guards AC, temperature and disk but not host memory."""
+
+    def setUp(self) -> None:
+        self._tmp = tempfile.TemporaryDirectory()
+        self._log = od.LOG
+        od.LOG = Path(self._tmp.name) / "overnight_log.jsonl"
+        self.driver = od.Driver("ramtest", od.now() + 3600)
+
+    def tearDown(self) -> None:
+        od.LOG = self._log
+        self._tmp.cleanup()
+
+    def events(self) -> list[dict]:
+        return [json.loads(x) for x in od.LOG.read_text(encoding="utf-8").splitlines() if x.strip()]
+
+    def test_enough_free_ram_passes_without_waiting(self):
+        self.assertTrue(self.driver.wait_for_ram("stage", need_gib=0.0))
+        self.assertFalse(od.LOG.exists() and self.events())
+
+    def test_insufficient_ram_is_refused_after_a_bounded_wait(self):
+        # need_gib far above any real machine, wait budget ~0: must give up, not loop.
+        started = od.now()
+        self.assertFalse(self.driver.wait_for_ram("numerics_2df", need_gib=10_000.0, wait_min=0.01))
+        self.assertLess(od.now() - started, 90)
+        events = {e["event"] for e in self.events()}
+        self.assertIn("ram_wait", events)
+        self.assertIn("stop_low_ram", events)
+
+    def test_the_wait_never_runs_past_the_deadline(self):
+        driver = od.Driver("ramdeadline", od.now() + 1)
+        self.assertFalse(driver.wait_for_ram("stage", need_gib=10_000.0, wait_min=600))
+
+    def test_threshold_is_declared(self):
+        self.assertGreaterEqual(od.MIN_FREE_RAM_GIB, 3.0)

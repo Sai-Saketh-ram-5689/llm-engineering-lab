@@ -90,6 +90,11 @@ SATISFIED = ("verified", "done", "done_nonzero_exit")
 
 #: A run with less than this much time left would skip every stage; refuse rather than report a pass.
 MIN_RUNTIME_MIN = 10.0
+#: Host RAM a GPU stage needs free before it loads a model. run_confirmatory_sequence.gate guards AC power,
+#: GPU temperature and disk but not memory; loading an NF4 1.7B checkpoint with ~1 GiB free thrashes the
+#: page file and distorts every timing in the run. Waited for, bounded, never bypassed.
+MIN_FREE_RAM_GIB = 3.0
+RAM_WAIT_MIN = 45.0
 DEADLINE_FORMATS = ("%Y-%m-%dT%H:%M:%SZ", "%Y-%m-%dT%H:%MZ", "%Y-%m-%d %H:%M")
 
 
@@ -142,6 +147,27 @@ class Driver:
                      files=porcelain.stdout.strip().splitlines()[:20])
         except Exception as error:  # noqa: BLE001
             self.log("git_commit_failed", message=message, error=f"{type(error).__name__}: {error}"[:200])
+
+    def wait_for_ram(self, stage: str, need_gib: float = MIN_FREE_RAM_GIB,
+                     wait_min: float = RAM_WAIT_MIN) -> bool:
+        """Wait, bounded, for enough free host RAM. Returns False if it never frees up."""
+        import psutil
+
+        deadline = min(now() + wait_min * 60, self.deadline)
+        first = psutil.virtual_memory().available / 2**30
+        if first >= need_gib:
+            return True
+        self.log("ram_wait", stage=stage, available_gib=round(first, 2), need_gib=need_gib,
+                 wait_min=round((deadline - now()) / 60, 1))
+        while now() < deadline:
+            time.sleep(max(0.0, min(30.0, deadline - now())))
+            if psutil.virtual_memory().available / 2**30 >= need_gib:
+                self.log("ram_wait_satisfied", stage=stage,
+                         available_gib=round(psutil.virtual_memory().available / 2**30, 2))
+                return True
+        self.log("stop_low_ram", stage=stage, need_gib=need_gib,
+                 available_gib=round(psutil.virtual_memory().available / 2**30, 2))
+        return False
 
     def wait_for_pipeline(self, limit_s: float = 5 * 3600) -> dict:
         """Wait, without polling the GPU or the filesystem hard, until no pipeline holds its lock."""
@@ -202,6 +228,12 @@ class Driver:
                 if not seq.gate(st.name, 60, 300, self.last_gpu_end, 20):
                     self.state[st.name] = "gate_failed"
                     self.log("stage_gate_failed", stage=st.name, note="AC power, GPU temperature or disk guard; see sequence_log.jsonl")
+                    continue
+                if not self.wait_for_ram(st.name):
+                    self.state[st.name] = "gate_failed"
+                    self.log("stage_gate_failed", stage=st.name,
+                             note=f"free host RAM stayed below {MIN_FREE_RAM_GIB} GiB; a model load would thrash "
+                                  "the page file and distort the timings")
                     continue
                 try:
                     lock = acquire(f"overnight:{st.name}")
