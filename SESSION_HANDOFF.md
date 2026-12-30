@@ -92,3 +92,45 @@ partial raw records stay on disk and the next run resumes from the stage markers
 3. Only once H-D5 and the pilots are measured: consolidated per-phase reports, then pre-registration of
    the Phase 3 confirmatory comparison. The confirmatory pools stay reserved until that protocol is
    committed.
+
+---
+
+## Launch of 2026-12-30 (overnight run to 2026-12-31T02:00Z)
+
+Launched at 2026-12-30T17:21:15Z. Launcher `uv` PID 24680, driver PID 37196,
+launch id `20261230T172115Z`, overnight lock held by 37196.
+
+Stage ledger at launch: 20 stages, 11 skipped as already verified
+(verify_phase2, tests_cpu, tests_gpu, mon_2H_clean, an_2H_clean, deps_evals,
+tests_after_deps, fetch_datasets, freeze_pools, ifeval_reference), 9 pending:
+
+| stage | estimate |
+|---|---|
+| numerics_2df | 70 min |
+| numerics_2df_analyse | 5 min |
+| pilot_qwen2.5-0.5b-instruct_none | 30 min |
+| pilot_smollm2-360m-instruct_none | 25 min |
+| pilot_qwen3-0.6b_none_think-off | 35 min |
+| pilot_qwen2.5-1.5b-instruct_nf4 | 45 min |
+| pilot_qwen3-1.7b_nf4_think-off | 50 min |
+| pilot_qwen3-0.6b_none_think-on | 60 min |
+| pilot_qwen3-1.7b_nf4_think-on | 75 min |
+| reports | 10 min |
+
+405 min of work plus eight 5-minute inter-stage cooling gaps, against 8.6 h of
+wall clock. A stage whose estimate no longer fits before the deadline is logged
+`stage_skipped_deadline` and left for the next session rather than truncated.
+
+Gate history of the first stage: the GPU entered the gate at 65 C, cooled below
+the registered 60 C threshold, and the temperature gate passed at 17:27:34Z. The
+run is now held by the host-RAM guard added in commit 056232e: `ram_wait`
+recorded 1.11 GiB available against the 3.0 GiB requirement, bounded at 45 min
+(expiry 2026-12-30T18:12Z). If the host does not free 3 GiB by then, numerics_2df
+is marked `gate_failed`, its dependant numerics_2df_analyse is `stage_blocked`,
+and each pilot then faces the same guard. **Nothing is lost in that case — but
+nothing is measured either.** The host needs OneDrive (2.5 GiB RSS), the browser
+windows and the spare editor windows closed for the run to proceed.
+
+Logs: `logs/overnight_20261230T225115.out.log`, `.err.log`,
+`results/runs/overnight_log.jsonl` (filter on launch `20261230T172115Z`),
+`results/runs/overnight_summary_20261230T172115Z.json`.
