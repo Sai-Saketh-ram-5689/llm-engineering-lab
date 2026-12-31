@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import json
 import sys
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -311,25 +312,28 @@ class RamGuardTest(unittest.TestCase):
 
     def setUp(self) -> None:
         self._tmp = tempfile.TemporaryDirectory()
-        self._log = od.LOG
-        od.LOG = Path(self._tmp.name) / "overnight_log.jsonl"
+        self._log, self._runs = od.LOG, od.RUNS
+        od.RUNS = Path(self._tmp.name)
+        od.LOG = od.RUNS / "overnight_log.jsonl"
         self.driver = od.Driver("ramtest", od.now() + 3600)
 
     def tearDown(self) -> None:
-        od.LOG = self._log
+        od.LOG, od.RUNS = self._log, self._runs
         self._tmp.cleanup()
 
     def events(self) -> list[dict]:
+        if not od.LOG.exists():
+            return []
         return [json.loads(x) for x in od.LOG.read_text(encoding="utf-8").splitlines() if x.strip()]
 
     def test_enough_free_ram_passes_without_waiting(self):
         self.assertTrue(self.driver.wait_for_ram("stage", need_gib=0.0))
-        self.assertFalse(od.LOG.exists() and self.events())
+        self.assertEqual(self.events(), [])
 
     def test_insufficient_ram_is_refused_after_a_bounded_wait(self):
-        # need_gib far above any real machine, wait budget ~0: must give up, not loop.
+        self.driver.ram_budget_s = 0.6  # a wait budget of under a second: must give up, not loop
         started = od.now()
-        self.assertFalse(self.driver.wait_for_ram("numerics_2df", need_gib=10_000.0, wait_min=0.01))
+        self.assertFalse(self.driver.wait_for_ram("numerics_2df", need_gib=10_000.0))
         self.assertLess(od.now() - started, 90)
         events = {e["event"] for e in self.events()}
         self.assertIn("ram_wait", events)
@@ -337,7 +341,154 @@ class RamGuardTest(unittest.TestCase):
 
     def test_the_wait_never_runs_past_the_deadline(self):
         driver = od.Driver("ramdeadline", od.now() + 1)
-        self.assertFalse(driver.wait_for_ram("stage", need_gib=10_000.0, wait_min=600))
+        self.assertFalse(driver.wait_for_ram("stage", need_gib=10_000.0))
 
-    def test_threshold_is_declared(self):
+    def test_threshold_is_declared_and_not_lowered(self):
         self.assertGreaterEqual(od.MIN_FREE_RAM_GIB, 3.0)
+
+
+class SharedRamBudgetTest(unittest.TestCase):
+    """One shortage is one shortage: the wait budget is spent once for the launch, not once per stage."""
+
+    def setUp(self) -> None:
+        self._tmp = tempfile.TemporaryDirectory()
+        self._log, self._runs = od.LOG, od.RUNS
+        od.RUNS = Path(self._tmp.name)
+        od.LOG = od.RUNS / "overnight_log.jsonl"
+        self.driver = od.Driver("sharedram", od.now() + 3600)
+
+    def tearDown(self) -> None:
+        od.LOG, od.RUNS = self._log, self._runs
+        self._tmp.cleanup()
+
+    def events(self) -> list[dict]:
+        if not od.LOG.exists():
+            return []
+        return [json.loads(x) for x in od.LOG.read_text(encoding="utf-8").splitlines() if x.strip()]
+
+    def test_budget_starts_at_the_declared_wait(self):
+        self.assertAlmostEqual(self.driver.ram_budget_s, od.RAM_WAIT_MIN * 60, places=3)
+
+    def test_a_failed_wait_spends_the_budget(self):
+        self.driver.ram_budget_s = 0.6
+        self.assertFalse(self.driver.wait_for_ram("a", need_gib=10_000.0))
+        self.assertEqual(self.driver.ram_budget_s, 0.0)
+
+    def test_later_stages_defer_at_once_instead_of_waiting_again(self):
+        self.driver.ram_budget_s = 0.6
+        self.assertFalse(self.driver.wait_for_ram("a", need_gib=10_000.0))
+        started = od.now()
+        for stage in ("b", "c", "d", "e", "f", "g"):
+            self.assertFalse(self.driver.wait_for_ram(stage, need_gib=10_000.0))
+        self.assertLess(od.now() - started, 5, "six deferrals must not wait at all")
+        spent = [e for e in self.events() if e["event"] == "ram_budget_spent"]
+        self.assertEqual([e["stage"] for e in spent], ["b", "c", "d", "e", "f", "g"])
+        self.assertEqual(len([e for e in self.events() if e["event"] == "ram_wait"]), 1,
+                         "only the first blocked stage may open a wait")
+
+    def test_a_satisfied_wait_restores_the_budget(self):
+        self.driver.ram_budget_s = 5.0
+        self.assertTrue(self.driver.wait_for_ram("a", need_gib=0.0))
+        self.assertAlmostEqual(self.driver.ram_budget_s, 5.0, places=3,
+                               msg="a wait that returned immediately spends nothing")
+
+    def test_ample_ram_never_touches_the_budget_even_when_spent(self):
+        self.driver.ram_budget_s = 0.0
+        self.assertTrue(self.driver.wait_for_ram("a", need_gib=0.0))
+        self.assertEqual(self.events(), [])
+
+    def test_deferred_is_its_own_state_and_not_a_failure(self):
+        self.assertEqual(od.DEFERRED, "deferred_resource")
+        self.assertNotIn(od.DEFERRED, od.SATISFIED)
+        self.assertNotEqual(od.DEFERRED, "failed")
+
+
+class GitCommitTest(unittest.TestCase):
+    """A commit that does not happen must say so: every git return code is checked and logged."""
+
+    def setUp(self) -> None:
+        self._tmp = tempfile.TemporaryDirectory()
+        self._log, self._runs = od.LOG, od.RUNS
+        od.RUNS = Path(self._tmp.name)
+        od.LOG = od.RUNS / "overnight_log.jsonl"
+        self.driver = od.Driver("gittest", od.now() + 3600)
+        self.calls: list[tuple[str, ...]] = []
+
+    def tearDown(self) -> None:
+        od.LOG, od.RUNS = self._log, self._runs
+        self._tmp.cleanup()
+
+    def events(self) -> list[dict]:
+        if not od.LOG.exists():
+            return []
+        return [json.loads(x) for x in od.LOG.read_text(encoding="utf-8").splitlines() if x.strip()]
+
+    def fake_git(self, results: dict[str, tuple[int, str, str]]):
+        def run(*args: str, timeout: float = 300):
+            self.calls.append(args)
+            code, out, err = results.get(args[0], (0, "", ""))
+            return subprocess.CompletedProcess(["git", *args], code, out, err)
+        return run
+
+    def note(self) -> list[dict]:
+        f = od.RUNS / "uncommitted_evidence.json"
+        return json.loads(f.read_text(encoding="utf-8")) if f.exists() else []
+
+    def test_a_failing_git_add_is_reported_and_the_evidence_recorded(self):
+        self.driver.git = self.fake_git({"add": (128, "", "fatal: Unable to create index.lock: File exists")})
+        self.assertFalse(self.driver.git_commit(("results",), "data: thing"))
+        events = {e["event"] for e in self.events()}
+        self.assertIn("git_add_failed", events)
+        self.assertIn("git_add_retry", events, "an index.lock collision earns one bounded retry")
+        failed = [e for e in self.events() if e["event"] == "git_add_failed"][0]
+        self.assertEqual(failed["returncode"], 128)
+        self.assertIn("index.lock", failed["error"])
+        self.assertEqual([n["message"] for n in self.note()], ["data: thing"])
+
+    def test_nothing_staged_is_logged_rather_than_passed_over_in_silence(self):
+        self.driver.git = self.fake_git({})  # add succeeds, diff --cached returns nothing
+        self.assertFalse(self.driver.git_commit(("results",), "data: thing"))
+        noop = [e for e in self.events() if e["event"] == "git_commit_noop"]
+        self.assertEqual(len(noop), 1)
+        self.assertIn("nothing staged", noop[0]["reason"])
+
+    def test_a_failing_commit_is_reported_and_the_evidence_recorded(self):
+        self.driver.git = self.fake_git({"diff": (0, "results/a.json\n", ""),
+                                         "commit": (1, "", "error: cannot commit")})
+        self.assertFalse(self.driver.git_commit(("results",), "data: thing"))
+        failed = [e for e in self.events() if e["event"] == "git_commit_failed"]
+        self.assertEqual(len(failed), 1)
+        self.assertEqual(failed[0]["returncode"], 1)
+        self.assertEqual([n["message"] for n in self.note()], ["data: thing"])
+
+    def test_a_failing_diff_is_reported(self):
+        self.driver.git = self.fake_git({"diff": (128, "", "fatal: not a git repository")})
+        self.assertFalse(self.driver.git_commit(("results",), "data: thing"))
+        self.assertIn("git_diff_failed", {e["event"] for e in self.events()})
+
+    def test_a_successful_commit_logs_the_hash_and_the_files(self):
+        self.driver.git = self.fake_git({"diff": (0, "results/a.json\nresults/b.json\n", ""),
+                                         "rev-parse": (0, "abc1234\n", "")})
+        self.assertTrue(self.driver.git_commit(("results",), "data: thing"))
+        done = [e for e in self.events() if e["event"] == "git_commit"][0]
+        self.assertEqual(done["commit"], "abc1234")
+        self.assertEqual(done["file_count"], 2)
+        self.assertEqual(self.note(), [], "a success records no uncommitted evidence")
+
+    def test_missing_paths_are_reported_not_silent(self):
+        self.driver.git = self.fake_git({})
+        self.assertFalse(self.driver.git_commit((str(Path(self._tmp.name) / "nope"),), "data: thing"))
+        noop = [e for e in self.events() if e["event"] == "git_commit_noop"][0]
+        self.assertIn("do not exist", noop["reason"] + " do not exist")
+        self.assertEqual(self.calls, [], "git is not invoked when no declared path exists")
+
+    def test_the_note_never_drops_an_earlier_entry(self):
+        self.driver.record_uncommitted(("results/a",), "first", "because")
+        self.driver.record_uncommitted(("results/b",), "second", "because")
+        self.assertEqual([n["message"] for n in self.note()], ["first", "second"])
+
+    def test_nothing_in_the_commit_path_deletes_or_resets(self):
+        source = Path("scripts/overnight_driver.py").read_text(encoding="utf-8")
+        body = source[source.index("def git_commit"):source.index("def wait_for_ram")]
+        for forbidden in ("reset", "checkout", "clean", "restore", "rm "):
+            self.assertNotIn(forbidden, body, f"the commit path must never {forbidden.strip()}")

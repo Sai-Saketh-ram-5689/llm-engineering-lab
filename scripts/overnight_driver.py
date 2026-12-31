@@ -48,7 +48,8 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(ROOT / "src"))
 RESULTS = ROOT / "results"
-LOG = RESULTS / "runs" / "overnight_log.jsonl"
+RUNS = RESULTS / "runs"
+LOG = RUNS / "overnight_log.jsonl"
 STAGE_LOGS = ROOT / "logs" / "overnight_stages"
 PILOT_DIR = RESULTS / "evals" / "pilot"
 D2F_RUN = RESULTS / "confirmatory" / "phase2d_backends" / "20261221T191750Z"
@@ -94,7 +95,14 @@ MIN_RUNTIME_MIN = 10.0
 #: GPU temperature and disk but not memory; loading an NF4 1.7B checkpoint with ~1 GiB free thrashes the
 #: page file and distorts every timing in the run. Waited for, bounded, never bypassed.
 MIN_FREE_RAM_GIB = 3.0
+#: One shared budget for the whole launch, not one per stage. Seven stages blocked by the same host
+#: condition used to burn 7 x 45 min waiting separately while nothing changed; the budget is spent once,
+#: replenished only when a wait actually succeeds (which proves the shortage was transient), and every
+#: later stage blocked by the same condition is deferred at once instead of waited on again.
 RAM_WAIT_MIN = 45.0
+#: Stages set aside because a host resource never freed up. Not a failure of the experiment and not a
+#: gate fault: the configuration is still outstanding and a later session runs it unchanged.
+DEFERRED = "deferred_resource"
 DEADLINE_FORMATS = ("%Y-%m-%dT%H:%M:%SZ", "%Y-%m-%dT%H:%MZ", "%Y-%m-%d %H:%M")
 
 
@@ -125,49 +133,130 @@ class Driver:
         self.pipeline_launch = pipeline_launch
         self.state: dict[str, str] = {}
         self.last_gpu_end: float | None = None
+        #: Seconds of waiting left for the host-RAM condition, shared by every stage in this launch.
+        self.ram_budget_s: float = RAM_WAIT_MIN * 60
 
     def log(self, event: str, **kw) -> None:
         LOG.parent.mkdir(parents=True, exist_ok=True)
         with LOG.open("a", encoding="utf-8") as fh:
             fh.write(json.dumps({"t": stamp(), "launch": self.launch, "event": event, **kw}, default=str) + "\n")
 
-    def git_commit(self, paths: tuple[str, ...], message: str) -> None:
-        """Local commit with explicit paths. Never pushes; no AI attribution trailers."""
+    def git(self, *args: str, timeout: float = 300) -> subprocess.CompletedProcess:
+        """Run one git command. The caller checks returncode; nothing here is silent."""
+        return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, timeout=timeout)
+
+    def record_uncommitted(self, paths: tuple[str, ...], message: str, reason: str) -> None:
+        """Note evidence that is on disk but not in history, so the next session commits it.
+
+        Nothing is reset, checked out, cleaned or deleted: a commit that does not happen must never cost
+        a measurement. The note is additive and keyed by message, so repeated launches do not lose an
+        earlier entry.
+        """
+        try:
+            note = RUNS / "uncommitted_evidence.json"
+            entries = json.loads(note.read_text(encoding="utf-8")) if note.exists() else []
+            entries = [e for e in entries if e.get("message") != message]
+            entries.append({"t": stamp(), "launch": self.launch, "paths": list(paths),
+                            "message": message, "reason": reason[:500]})
+            note.parent.mkdir(parents=True, exist_ok=True)
+            note.write_text(json.dumps(entries, indent=2), encoding="utf-8")
+        except Exception as error:  # noqa: BLE001
+            self.log("uncommitted_note_failed", message=message, error=f"{type(error).__name__}: {error}"[:200])
+
+    def git_commit(self, paths: tuple[str, ...], message: str) -> bool:
+        """Local commit with explicit paths. Never pushes; no AI attribution trailers.
+
+        Every git invocation's return code is checked and every failure is logged with git's own stderr.
+        A commit that does not happen leaves the files exactly where they are and is recorded in
+        results/runs/uncommitted_evidence.json; it is never passed off as a success and never silent.
+        """
         try:
             existing = [p for p in paths if (ROOT / p).exists()]
             if not existing:
-                return
-            subprocess.run(["git", "add", "--", *existing], cwd=ROOT, capture_output=True, text=True, timeout=300)
-            porcelain = subprocess.run(["git", "diff", "--cached", "--name-only"], cwd=ROOT, capture_output=True, text=True, timeout=300)
-            if not porcelain.stdout.strip():
-                return
-            r = subprocess.run(["git", "commit", "-m", message], cwd=ROOT, capture_output=True, text=True, timeout=300)
-            head = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True, timeout=60)
-            self.log("git_commit", message=message, commit=head.stdout.strip(), returncode=r.returncode,
-                     files=porcelain.stdout.strip().splitlines()[:20])
+                self.log("git_commit_noop", message=message, reason="none of the declared paths exist",
+                         paths=list(paths))
+                return False
+
+            add = self.git("add", "--", *existing)
+            if add.returncode != 0 and "index.lock" in (add.stderr or ""):
+                # Another git process held the index for a moment. One bounded retry, then report.
+                self.log("git_add_retry", message=message, error=(add.stderr or "").strip()[:300])
+                time.sleep(15)
+                add = self.git("add", "--", *existing)
+            if add.returncode != 0:
+                self.log("git_add_failed", message=message, returncode=add.returncode,
+                         error=(add.stderr or add.stdout or "").strip()[:500], paths=existing)
+                self.record_uncommitted(paths, message, f"git add exit {add.returncode}: {(add.stderr or '').strip()[:200]}")
+                return False
+
+            staged = self.git("diff", "--cached", "--name-only")
+            if staged.returncode != 0:
+                self.log("git_diff_failed", message=message, returncode=staged.returncode,
+                         error=(staged.stderr or "").strip()[:500])
+                self.record_uncommitted(paths, message, f"git diff --cached exit {staged.returncode}")
+                return False
+            files = staged.stdout.strip().splitlines()
+            if not files:
+                # Genuinely nothing new under those paths. Recorded, because the alternative is a stage
+                # that reports done with no commit and no explanation anywhere.
+                self.log("git_commit_noop", message=message, reason="nothing staged under the declared paths",
+                         paths=existing)
+                return False
+
+            commit = self.git("commit", "-m", message)
+            if commit.returncode != 0:
+                self.log("git_commit_failed", message=message, returncode=commit.returncode,
+                         error=(commit.stderr or commit.stdout or "").strip()[:500], files=files[:20])
+                self.record_uncommitted(paths, message, f"git commit exit {commit.returncode}: {(commit.stderr or commit.stdout or '').strip()[:200]}")
+                return False
+
+            head = self.git("rev-parse", "--short", "HEAD", timeout=60)
+            self.log("git_commit", message=message, commit=head.stdout.strip(), returncode=commit.returncode,
+                     files=files[:20], file_count=len(files))
+            return True
         except Exception as error:  # noqa: BLE001
             self.log("git_commit_failed", message=message, error=f"{type(error).__name__}: {error}"[:200])
+            self.record_uncommitted(paths, message, f"{type(error).__name__}: {error}"[:200])
+            return False
 
-    def wait_for_ram(self, stage: str, need_gib: float = MIN_FREE_RAM_GIB,
-                     wait_min: float = RAM_WAIT_MIN) -> bool:
-        """Wait, bounded, for enough free host RAM. Returns False if it never frees up."""
+    def wait_for_ram(self, stage: str, need_gib: float = MIN_FREE_RAM_GIB) -> bool:
+        """Wait, bounded by one budget shared across the launch, for enough free host RAM.
+
+        Returns True when the stage may load a model. Returns False when it may not, in which case the
+        caller defers the stage. The 3 GiB floor itself is never lowered or bypassed. The host's own
+        applications are never signalled, and no memory-compression or page-file setting is touched:
+        the only lever here is patience, and it is spent once for the whole launch rather than once per
+        stage, because seven stages queued behind one shortage are one shortage, not seven.
+        """
         import psutil
 
-        deadline = min(now() + wait_min * 60, self.deadline)
-        first = psutil.virtual_memory().available / 2**30
+        free = lambda: psutil.virtual_memory().available / 2**30  # noqa: E731
+        first = free()
         if first >= need_gib:
             return True
+        if self.ram_budget_s <= 0:
+            self.log("ram_budget_spent", stage=stage, available_gib=round(first, 2), need_gib=need_gib,
+                     note="the shared host-RAM wait budget for this launch is already spent; deferring "
+                          "without waiting again rather than repeating the same wait per stage")
+            return False
+        deadline = min(now() + self.ram_budget_s, self.deadline)
+        t0 = now()
         self.log("ram_wait", stage=stage, available_gib=round(first, 2), need_gib=need_gib,
-                 wait_min=round((deadline - now()) / 60, 1))
-        while now() < deadline:
-            time.sleep(max(0.0, min(30.0, deadline - now())))
-            if psutil.virtual_memory().available / 2**30 >= need_gib:
-                self.log("ram_wait_satisfied", stage=stage,
-                         available_gib=round(psutil.virtual_memory().available / 2**30, 2))
-                return True
-        self.log("stop_low_ram", stage=stage, need_gib=need_gib,
-                 available_gib=round(psutil.virtual_memory().available / 2**30, 2))
-        return False
+                 wait_min=round((deadline - now()) / 60, 1), shared_budget_min=round(self.ram_budget_s / 60, 1))
+        try:
+            while now() < deadline:
+                time.sleep(max(0.0, min(30.0, deadline - now())))
+                if free() >= need_gib:
+                    self.ram_budget_s = RAM_WAIT_MIN * 60  # the shortage was transient; restore the budget
+                    self.log("ram_wait_satisfied", stage=stage, available_gib=round(free(), 2),
+                             waited_min=round((now() - t0) / 60, 1))
+                    return True
+            self.log("stop_low_ram", stage=stage, need_gib=need_gib, available_gib=round(free(), 2),
+                     waited_min=round((now() - t0) / 60, 1))
+            return False
+        finally:
+            if not (free() >= need_gib):
+                self.ram_budget_s = max(0.0, self.ram_budget_s - (now() - t0))
 
     def wait_for_pipeline(self, limit_s: float = 5 * 3600) -> dict:
         """Wait, without polling the GPU or the filesystem hard, until no pipeline holds its lock."""
@@ -230,10 +319,12 @@ class Driver:
                     self.log("stage_gate_failed", stage=st.name, note="AC power, GPU temperature or disk guard; see sequence_log.jsonl")
                     continue
                 if not self.wait_for_ram(st.name):
-                    self.state[st.name] = "gate_failed"
-                    self.log("stage_gate_failed", stage=st.name,
+                    self.state[st.name] = DEFERRED
+                    self.log("stage_deferred_resource", stage=st.name, resource="host_ram",
+                             need_gib=MIN_FREE_RAM_GIB,
                              note=f"free host RAM stayed below {MIN_FREE_RAM_GIB} GiB; a model load would thrash "
-                                  "the page file and distort the timings")
+                                  "the page file and distort the timings. The configuration is outstanding, "
+                                  "not failed, and a later session runs it unchanged.")
                     continue
                 try:
                     lock = acquire(f"overnight:{st.name}")
@@ -280,6 +371,7 @@ class Driver:
         summary = {"verified": [k for k, v in self.state.items() if v in SATISFIED],
                    "failed": [k for k, v in self.state.items() if v == "failed"],
                    "blocked": [k for k, v in self.state.items() if v == "blocked"],
+                   "deferred": [k for k, v in self.state.items() if v == DEFERRED],
                    "skipped": [k for k, v in self.state.items() if v in ("skipped_deadline", "gate_failed", "lock_busy")],
                    "states": dict(self.state)}
         self.log("overnight_end", **summary)
