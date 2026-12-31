@@ -134,3 +134,49 @@ windows and the spare editor windows closed for the run to proceed.
 Logs: `logs/overnight_20261230T225115.out.log`, `.err.log`,
 `results/runs/overnight_log.jsonl` (filter on launch `20261230T172115Z`),
 `results/runs/overnight_summary_20261230T172115Z.json`.
+
+---
+
+## Outcome of launch 20261230T172115Z, and the resumable command for the pilots
+
+The driver exited cleanly at 2026-12-30T23:50:23Z, `overnight_end` written, lock released,
+summary at `results/runs/overnight_summary_20261230T172115Z.json`.
+
+**Completed:** Phase 2D-F numerical collection (43.9 min of real work; 176 teacher-forced,
+144 greedy, 2610 downstream records over 14 cells), its analysis (H-D5 *equivalent* on both
+downstream tasks), and the consolidated figures. Commits `88a82c0`, `62fa1f9`, `6540f60`.
+
+**Outstanding: all seven Phase 3 pilots.** None started. Each was refused by the host-RAM
+guard; the seventh reached `stop_low_ram` at 23:50:13Z with 0.95 GiB free and never launched.
+The seven directories under `results/evals/pilot/` are the 2026-12-23 failures (no
+`summary.json`) and are not evidence of a completed run. `overnight_verify.pilot_ok` returns
+False for all seven configurations.
+
+Not relaunched on 2026-12-31: at 00:23:40Z free RAM was 2.15 GiB against the unchanged 3.0 GiB
+floor, and 96 minutes remained before the 02:00Z deadline — enough for two of the seven pilots
+had memory been free, and for none of them as the host stood.
+
+### Exact resumable command
+
+The host needs 3 GiB free before a GPU stage starts. OneDrive, the browser windows and the
+spare editor windows are the practical difference on this machine; nothing in the driver will
+ever signal them, and no memory-compression or page-file setting is touched.
+
+```powershell
+cd C:\Users\gvsak\ai-engineering-portfolio\llm-engineering-lab
+$s = Get-Date -f yyyyMMddTHHmmss
+$p = Start-Process uv -ArgumentList 'run','python','scripts/overnight_driver.py','--deadline','+480' `
+     -RedirectStandardOutput "logs\overnight_$s.out.log" `
+     -RedirectStandardError  "logs\overnight_$s.err.log" `
+     -WindowStyle Hidden -PassThru
+"PID $($p.Id)  stamp $s"
+```
+
+`--deadline +480` is eight hours from launch, so the command is correct whenever it is run.
+The driver rebuilds its own stage list, skips the thirteen stages already verified on
+evidence, and attempts only the seven pilots and the figures that depend on them. Budget:
+320 minutes of pilots plus six 5-minute cooling gaps, about 5 h 50 m, inside eight hours.
+
+Nothing about the protocol changes between sessions: the frozen 50-item pilot pools, the
+300-item confirmatory reservation, the registered 60 C start threshold, the AC and 10 GiB
+disk guards, the 3 GiB RAM floor and the single-GPU-workload lock all carry over untouched.
