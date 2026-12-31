@@ -72,3 +72,12 @@
 {"t": "2026-12-23T20:59:49Z", "event": "gate_passed", "phase": "pilot_qwen3-0.6b_none_think-on", "start_temp_limit_c": 60, "disk_free_gib": 19.61, "ram_available_gib": 5.62, "gpu_temp_c": 37, "ac_power": true}
 {"t": "2026-12-23T20:59:57Z", "event": "idle_gap_wait", "phase": "pilot_qwen3-1.7b_nf4_think-on", "seconds": 300}
 {"t": "2026-12-23T21:04:59Z", "event": "gate_passed", "phase": "pilot_qwen3-1.7b_nf4_think-on", "start_temp_limit_c": 60, "disk_free_gib": 19.61, "ram_available_gib": 5.6, "gpu_temp_c": 37, "ac_power": true}
+{"t": "2026-12-30T17:27:34Z", "event": "gate_passed", "phase": "numerics_2df", "start_temp_limit_c": 60, "disk_free_gib": 54.35, "ram_available_gib": 1.11, "gpu_temp_c": 60, "ac_power": true}
+{"t": "2026-12-30T18:30:01Z", "event": "idle_gap_wait", "phase": "pilot_qwen2.5-0.5b-instruct_none", "seconds": 300}
+{"t": "2026-12-30T18:35:03Z", "event": "gate_passed", "phase": "pilot_qwen2.5-0.5b-instruct_none", "start_temp_limit_c": 60, "disk_free_gib": 48.56, "ram_available_gib": 1.94, "gpu_temp_c": 45, "ac_power": true}
+{"t": "2026-12-30T19:20:05Z", "event": "gate_passed", "phase": "pilot_smollm2-360m-instruct_none", "start_temp_limit_c": 60, "disk_free_gib": 48.33, "ram_available_gib": 2.37, "gpu_temp_c": 44, "ac_power": true}
+{"t": "2026-12-30T20:05:06Z", "event": "gate_passed", "phase": "pilot_qwen3-0.6b_none_think-off", "start_temp_limit_c": 60, "disk_free_gib": 49.96, "ram_available_gib": 0.88, "gpu_temp_c": 46, "ac_power": true}
+{"t": "2026-12-30T20:50:08Z", "event": "gate_passed", "phase": "pilot_qwen2.5-1.5b-instruct_nf4", "start_temp_limit_c": 60, "disk_free_gib": 47.77, "ram_available_gib": 2.51, "gpu_temp_c": 44, "ac_power": true}
+{"t": "2026-12-30T21:35:10Z", "event": "gate_passed", "phase": "pilot_qwen3-1.7b_nf4_think-off", "start_temp_limit_c": 60, "disk_free_gib": 47.86, "ram_available_gib": 1.95, "gpu_temp_c": 46, "ac_power": true}
+{"t": "2026-12-30T22:20:11Z", "event": "gate_passed", "phase": "pilot_qwen3-0.6b_none_think-on", "start_temp_limit_c": 60, "disk_free_gib": 48.95, "ram_available_gib": 1.72, "gpu_temp_c": 45, "ac_power": true}
+{"t": "2026-12-30T23:05:13Z", "event": "gate_passed", "phase": "pilot_qwen3-1.7b_nf4_think-on", "start_temp_limit_c": 60, "disk_free_gib": 48.33, "ram_available_gib": 0.87, "gpu_temp_c": 52, "ac_power": true}
