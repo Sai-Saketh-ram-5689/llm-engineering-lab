@@ -27,6 +27,7 @@ files without a GPU.
 | **Decoding runs at about 13.7 tok/s** (median inter-token latency 73.5 ms) after a median 89 ms time to first token | Qwen2.5-0.5B FP16, 20 runs, 2,400 timed tokens | [token latency](#token-latency) |
 | **Throughput tracks the GPU clock** (Pearson r = 0.916) | 20 FP16 runs matched to `nvidia-smi` samples at about 1 s | [GPU telemetry](#gpu-telemetry) |
 | **The KV cache helps only a little at this scale**: +4.8% aggregate throughput, median paired speedup 1.06×, and 4 of 20 runs were slower with the cache | Qwen2.5-0.5B FP16, 20 paired runs, 128 new tokens | [KV cache](#kv-cache) |
+| **Qwen3-1.7B in 4-bit scores 78% on GSM8K within 1.5 GiB**; thinking mode reached 80% but took about 4× longer per question | Exploratory pilot, 50 items per benchmark, lenient scoring | [standard benchmarks](#standard-benchmarks-exploratory-pilot) |
 
 ## What I learned
 
@@ -42,6 +43,8 @@ files without a GPU.
   state as a confounder. That is why the telemetry experiment exists.
 - **Strict scoring measures format as well as knowledge.** A correct answer wrapped in an unrequested explanation
   can be marked wrong. The scorer is deliberately strict, and the limitation is documented rather than tuned away.
+- **The scorer needs testing as much as the model.** In the benchmark pilot, Qwen3-1.7B in thinking mode first scored
+  22% on ARC-Easy because the scorer could not read answers written as `\boxed{B}`. Reading them gives 68%.
 
 ## Hardware and software
 
@@ -52,7 +55,7 @@ files without a GPU.
 | Python | 3.12 (managed with `uv`, locked in `uv.lock`) |
 | Framework | PyTorch 2.11 with CUDA 12.8, Hugging Face Transformers |
 | Quantization | bitsandbytes 0.50 |
-| Models | `Qwen/Qwen2.5-0.5B-Instruct`, `Qwen/Qwen2.5-1.5B-Instruct` |
+| Models | `Qwen/Qwen2.5-0.5B-Instruct`, `Qwen/Qwen2.5-1.5B-Instruct`; the benchmark pilot adds Qwen3-0.6B, Qwen3-1.7B and SmolLM2-360M-Instruct |
 | Analysis | pandas, NumPy, Matplotlib |
 | Tests | `unittest`, run on every push by GitHub Actions |
 
@@ -117,6 +120,40 @@ single category.
 Analysis: [docs/quality_evaluation_analysis.md](docs/quality_evaluation_analysis.md) ·
 [docs/model_comparison_analysis.md](docs/model_comparison_analysis.md)
 
+### Standard benchmarks (exploratory pilot)
+
+Five small models, seven configurations, 50 items each from four public benchmarks, run overnight from 31 December 2026 to
+1 January 2027.
+This is a pilot to test the pipeline before a larger pre-registered comparison. It is **not** a benchmark claim:
+with 50 items the 95% intervals reach about ±14 points, so small gaps mean little.
+
+| Model | Precision | GSM8K (maths) | ARC-Easy (science) | BoolQ (yes/no) | IFEval (instructions) | Peak memory |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| SmolLM2-360M | FP16 | 14% | 28% | 54% | 36% | 784 MiB |
+| Qwen2.5-0.5B | FP16 | 44% | 76% | 62% | 30% | 1,014 MiB |
+| Qwen3-0.6B | FP16 | 62% | 76% | 58% | 66% | 1,298 MiB |
+| Qwen3-0.6B, thinking | FP16 | 66% | 74% | 66% | 72% | 1,456 MiB |
+| Qwen2.5-1.5B | NF4 | 60% | **94%** | 72% | 36% | 1,236 MiB |
+| Qwen3-1.7B | NF4 | 78% | 90% | 56% | 72% | 1,512 MiB |
+| Qwen3-1.7B, thinking | NF4 | **80%** | 68% | **76%** | **74%** | 1,673 MiB |
+
+![Accuracy versus latency in the pilot](results/reports/overnight_20261224/figures/accuracy_vs_latency.png)
+![Accuracy versus memory in the pilot](results/reports/overnight_20261224/figures/accuracy_vs_vram.png)
+
+- **Thinking mode is expensive.** Median time per GSM8K question rose from 15 s to 66 s on Qwen3-1.7B, for one more
+  correct answer out of 50. BoolQ showed the largest gain (56% to 76%), and ARC-Easy fell from 90% to 68%.
+- **Some thinking runs never answered.** Up to 20% of items in a benchmark used up the token budget while still
+  thinking. They count as wrong.
+- **Scoring.** GSM8K, ARC-Easy and BoolQ use the lenient (normalized) score; IFEval is strict prompt-level accuracy.
+  Strict scores are far lower for some models (Qwen2.5-0.5B on GSM8K: 6% strict, 44% lenient).
+- **Post-hoc correction.** The `\boxed{}` rule was added after seeing these results. It changed only the two
+  thinking-mode ARC-Easy scores (42% to 74% and 22% to 68%). The
+  [original records](results/evals/pilot/) are unmodified, and the [corrected summaries](results/evals/pilot_rescored/)
+  list every changed item.
+- **Decoding differs by mode.** Thinking runs are sampled once with a fixed seed, and all other runs are greedy.
+
+Protocol: [docs/evaluation_protocol.md](docs/evaluation_protocol.md)
+
 ### Context scaling
 
 | Prompt length | Mean TTFT | Peak allocation |
@@ -170,6 +207,7 @@ speedup 1.06×, range 0.72× to 1.86×, and 4 of 20 runs were slower with the ca
 | Quantization | `src/quantization_benchmark.py` | `results/quantization_*.csv` | 05, 06 |
 | Quality | `evaluation/run_evaluation.py` | `results/quality/*.csv`, `datasets/evaluation_dataset.jsonl` | 07, 08 |
 | Token latency | `src/ttft_benchmark.py` | `results/ttft_*.csv`, `results/token_timings.csv` | 09 |
+| Benchmark pilot | `src/llmlab/evals/pilot.py` | `results/evals/pilot/`, `results/evals/pilot_rescored/` | accuracy vs latency, vs memory |
 | Model comparison | `src/model_comparison.py` | `results/comparison_*.csv` | — |
 
 Files ending in `_summary.csv` hold per-category aggregates. Files ending in `_memory.csv` hold load-time memory.
@@ -312,7 +350,7 @@ llm-engineering-lab/
 
 - LoRA and QLoRA fine-tuning within the same 4 GiB budget
 - Comparing serving engines (llama.cpp, vLLM where it fits) on identical prompts
-- Standard benchmarks alongside the custom evaluation set
+- A pre-registered comparison on 300 reserved items per benchmark, following the exploratory pilot
 - Batch-size and generation-length sweeps for the KV cache study
 
 ## License
