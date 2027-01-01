@@ -55,10 +55,10 @@
   },
   "accuracy_vs_vram": {
     "status": "skipped",
-    "reason": "no Phase 3 pilot summary.json found"
+    "reason": "7 model/mode series exceed the 6 palette slots; split the figure"
   },
   "accuracy_vs_latency": {
     "status": "skipped",
-    "reason": "no Phase 3 pilot summary.json found"
+    "reason": "7 model/mode series exceed the 6 palette slots; split the figure"
   }
 }
