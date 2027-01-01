@@ -143,4 +143,4 @@ pilot sample are not comparable to published full-set IFEval results.
    pinned revisions (dry run first to check sizes), and run the IFEval reference validation.
 2. Pilot: 20 validation items per dataset per model and mode, then inspect raw outputs by hand.
 3. Pre-register model comparisons on the confirmatory pool (paired McNemar with Holm across datasets)
-   before any confirmatory run.
+   before any confirmatory run. First comparison: [protocols/phase3_model_comparison.md](protocols/phase3_model_comparison.md).

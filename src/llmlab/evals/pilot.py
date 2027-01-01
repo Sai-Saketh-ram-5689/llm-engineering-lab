@@ -40,7 +40,7 @@ import json
 import time
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
 from llmlab.paths import RESULTS_DIR
 
@@ -90,7 +90,9 @@ def _load_items(key: str, n: int, pool: str) -> list[Any]:
 
 def run(model_key: str, datasets: list[str], n: int, thinking: bool | None, out_dir: Path | None = None,
         quantization: str = "none", attn: str = "sdpa", sdpa_backend: str | None = None,
-        pool: str = "pilot") -> Path:
+        pool: str = "pilot", items_for: Callable[[str], list[Any]] | None = None) -> Path:
+    """Evaluate one model. ``items_for`` lets a registered protocol supply its own items; without it only
+    the dev and pilot pools can be evaluated."""
     import torch
 
     from llmlab.evals.records import make_record
@@ -108,7 +110,7 @@ def run(model_key: str, datasets: list[str], n: int, thinking: bool | None, out_
     mode = "default" if thinking is None else ("thinking" if thinking else "non_thinking")
     cfg = LoadConfig(precision="fp16", quantization=quantization, attn_implementation=attn, sdpa_backend=sdpa_backend)
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-    if pool not in ("dev", "pilot"):
+    if items_for is None and pool not in ("dev", "pilot"):
         raise ValueError("pool must be dev or pilot")
     out = out_dir or PILOT_DIR / f"{stamp}_{pool}_{model_key}_{mode}_{cfg.label}"
     out.mkdir(parents=True, exist_ok=True)
@@ -130,7 +132,7 @@ def run(model_key: str, datasets: list[str], n: int, thinking: bool | None, out_
     try:
         with TelemetrySampler(interval_s=0.1) as sampler:
             for key in datasets:
-                items = _load_items(key, n, pool)
+                items = items_for(key) if items_for else _load_items(key, n, pool)
                 path = out / f"{key}.jsonl"
                 done = {json.loads(x)["item_id"] for x in path.read_text(encoding="utf-8").splitlines()} \
                     if path.exists() else set()
