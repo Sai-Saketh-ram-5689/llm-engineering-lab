@@ -27,7 +27,7 @@ files without a GPU.
 | **Decoding runs at about 13.7 tok/s** (median inter-token latency 73.5 ms) after a median 89 ms time to first token | Qwen2.5-0.5B FP16, 20 runs, 2,400 timed tokens | [token latency](#token-latency) |
 | **Throughput tracks the GPU clock** (Pearson r = 0.916) | 20 FP16 runs matched to `nvidia-smi` samples at about 1 s | [GPU telemetry](#gpu-telemetry) |
 | **The KV cache helps only a little at this scale**: +4.8% aggregate throughput, median paired speedup 1.06×, and 4 of 20 runs were slower with the cache | Qwen2.5-0.5B FP16, 20 paired runs, 128 new tokens | [KV cache](#kv-cache) |
-| **Qwen3-1.7B in 4-bit scores 78% on GSM8K within 1.5 GiB**; thinking mode reached 80% but took about 4× longer per question | Exploratory pilot, 50 items per benchmark, lenient scoring | [standard benchmarks](#standard-benchmarks-exploratory-pilot) |
+| **Neither 4-bit model wins everywhere**: Qwen3-1.7B beats Qwen2.5-1.5B on GSM8K (78.0% vs 68.5%) and loses on ARC-Easy (79.7% vs 87.3%) | Pre-registered comparison, 800 paired questions, Holm-adjusted p < 0.05 for both | [model comparison](#pre-registered-comparison-qwen25-15b-vs-qwen3-17b) |
 
 ## What I learned
 
@@ -43,6 +43,9 @@ files without a GPU.
   state as a confounder. That is why the telemetry experiment exists.
 - **Strict scoring measures format as well as knowledge.** A correct answer wrapped in an unrequested explanation
   can be marked wrong. The scorer is deliberately strict, and the limitation is documented rather than tuned away.
+- **A pilot can point the wrong way.** In 50 pilot questions Qwen2.5-1.5B led Qwen3-1.7B on BoolQ by 16 points. On 300
+  new questions Qwen3 was 5 points ahead, with no significant difference. The GSM8K gap also shrank, from 18 points to 9.5.
+  Testing on reserved questions is what caught this.
 - **The scorer needs testing as much as the model.** In the benchmark pilot, Qwen3-1.7B in thinking mode first scored
   22% on ARC-Easy because the scorer could not read answers written as `\boxed{B}`. Reading them gives 68%.
 
@@ -120,11 +123,36 @@ single category.
 Analysis: [docs/quality_evaluation_analysis.md](docs/quality_evaluation_analysis.md) ·
 [docs/model_comparison_analysis.md](docs/model_comparison_analysis.md)
 
+### Pre-registered comparison: Qwen2.5-1.5B vs Qwen3-1.7B
+
+Which 4-bit model is the better small generalist on this GPU? The question, items, scorer and statistical test were
+[committed](docs/protocols/phase3_model_comparison.md) before any of these questions were run. Both models (NF4, greedy
+decoding, no thinking mode) answered the same questions, which were kept apart from the pilot below.
+
+| Benchmark | Questions | Qwen2.5-1.5B | Qwen3-1.7B | Difference (95% CI) | Adjusted p | Result |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| GSM8K (maths) | 200 | 68.5% | **78.0%** | +9.5 (+3.0 to +16.0) | 0.019 | Qwen3 higher, as predicted |
+| ARC-Easy (science) | 300 | **87.3%** | 79.7% | −7.7 (−12.7 to −2.7) | 0.011 | Qwen2.5 higher |
+| BoolQ (yes/no) | 300 | 72.7% | 78.0% | +5.3 (−0.3 to +11.0) | 0.089 | No difference detected; the prediction was Qwen2.5 higher |
+
+Differences are in percentage points, Qwen3 minus Qwen2.5. Tests are exact McNemar with Holm correction over the three benchmarks.
+
+- **The GSM8K result depends on lenient scoring.** When the answer must also be in the requested format, Qwen3 scores 61.5% and
+  Qwen2.5 64.5%.
+- **Part of the ARC-Easy gap may be format.** Qwen3 hit the 32-token answer limit on 95% of these questions, and 11 of its
+  answers could not be read. Had all 11 been right, it would have scored 83.3%, still below Qwen2.5.
+- **Qwen2.5 is faster**: a median of 13.4 s against 19.2 s per GSM8K question, and 0.5 s against 2.5 s on ARC-Easy.
+- **Deviation.** A bug in the completeness check blocked the automatic analysis. It was fixed during data collection, before any
+  analysis, and is [recorded in the protocol](docs/protocols/phase3_model_comparison.md#8-deviations).
+
+The benchmarks are public, so either model may have seen some questions in training. The scores are not comparable to
+published leaderboards. Full output: [`analysis.json`](results/confirmatory/phase3_model_comparison/analysis.json).
+
 ### Standard benchmarks (exploratory pilot)
 
 Five small models, seven configurations, 50 items each from four public benchmarks, run overnight from 31 December 2026 to
 1 January 2027.
-This is a pilot to test the pipeline before a larger pre-registered comparison. It is **not** a benchmark claim:
+This pilot tested the pipeline before the pre-registered comparison above. It is **not** a benchmark claim:
 with 50 items the 95% intervals reach about ±14 points, so small gaps mean little.
 
 | Model | Precision | GSM8K (maths) | ARC-Easy (science) | BoolQ (yes/no) | IFEval (instructions) | Peak memory |
@@ -207,6 +235,7 @@ speedup 1.06×, range 0.72× to 1.86×, and 4 of 20 runs were slower with the ca
 | Quantization | `src/quantization_benchmark.py` | `results/quantization_*.csv` | 05, 06 |
 | Quality | `evaluation/run_evaluation.py` | `results/quality/*.csv`, `datasets/evaluation_dataset.jsonl` | 07, 08 |
 | Token latency | `src/ttft_benchmark.py` | `results/ttft_*.csv`, `results/token_timings.csv` | 09 |
+| Pre-registered comparison | `scripts/run_model_comparison.py` | `results/confirmatory/phase3_model_comparison/` | — |
 | Benchmark pilot | `src/llmlab/evals/pilot.py` | `results/evals/pilot/`, `results/evals/pilot_rescored/` | accuracy vs latency, vs memory |
 | Model comparison | `src/model_comparison.py` | `results/comparison_*.csv` | — |
 
@@ -350,7 +379,7 @@ llm-engineering-lab/
 
 - LoRA and QLoRA fine-tuning within the same 4 GiB budget
 - Comparing serving engines (llama.cpp, vLLM where it fits) on identical prompts
-- A pre-registered comparison on 300 reserved items per benchmark, following the exploratory pilot
+- A confirmatory test of thinking mode, on the items still held in reserve
 - Batch-size and generation-length sweeps for the KV cache study
 
 ## License
