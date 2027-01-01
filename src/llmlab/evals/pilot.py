@@ -28,12 +28,14 @@ Usage::
     uv run python -m llmlab.evals.pilot run --model qwen2.5-0.5b-instruct --datasets gsm8k,arc_easy,boolq,ifeval --n 20
     uv run python -m llmlab.evals.pilot run --model qwen3-0.6b --thinking on --n 20
     uv run python -m llmlab.evals.pilot summarize results/evals/pilot/<run>
+    uv run python -m llmlab.evals.pilot rescore results/evals/pilot/<run> [<run> ...]
 """
 
 from __future__ import annotations
 
 import argparse
 import dataclasses
+import hashlib
 import json
 import time
 from datetime import datetime, timezone
@@ -43,7 +45,12 @@ from typing import Any
 from llmlab.paths import RESULTS_DIR
 
 PILOT_DIR = RESULTS_DIR / "evals" / "pilot"
+RESCORED_DIR = RESULTS_DIR / "evals" / "pilot_rescored"  # derived; the recorded runs are never modified
 SAMPLE_SEED = 2026121950  # per-item sampling seed base for thinking-mode decoding
+
+# Shared GPU memory above this counts as spill. The seven 2026-12-31 pilots read a constant 78 MiB whatever
+# the model size, which is fixed overhead rather than spill; the earlier limit of 64 flagged every item.
+SPILL_SHARED_MIB = 128.0
 
 # Token budgets: (non-thinking, thinking). Documented in docs/evaluation_protocol.md.
 BUDGETS = {
@@ -182,44 +189,94 @@ def run(model_key: str, datasets: list[str], n: int, thinking: bool | None, out_
 
 
 # ------------------------------------------------------------------ summary
+def _read_records(path: Path) -> list[dict[str, Any]]:
+    return [json.loads(x) for x in path.read_text(encoding="utf-8").splitlines() if x.strip()]
+
+
 def summarize_run(out: Path) -> dict[str, Any]:
+    meta = json.loads((out / "run.json").read_text(encoding="utf-8"))
+    result = {"run": meta, "datasets": {p.stem: _dataset_summary(_read_records(p)) for p in sorted(out.glob("*.jsonl"))}}
+    (out / "summary.json").write_text(json.dumps(result, indent=2, default=str), encoding="utf-8")
+    return result
+
+
+def rescore_record(rec: dict[str, Any], task_type: str) -> dict[str, Any]:
+    """The record with its normalized score recomputed for ``\\boxed{...}`` answers.
+
+    The boxed rule sits directly after the strict one, so a record changes only when strict found nothing
+    and a box holds an answer. Every other normalized score is the recorded one. Strict never changes.
+    """
+    from llmlab.evals.extract import extract_boxed, outcome
+
+    if "scores" not in rec or rec["scores"]["strict"]["status"] != "no_answer":
+        return rec
+    boxed = extract_boxed(task_type, rec["raw_output"], "ABCDE")
+    if boxed is None:
+        return rec
+    normalized = {**boxed.as_dict(), "outcome": outcome(boxed, rec["gold"], task_type == "numeric")}
+    return {**rec, "scores": {**rec["scores"], "normalized": normalized}}
+
+
+def rescore_run(run_dir: Path, out_root: Path | None = None) -> dict[str, Any]:
+    """Write a corrected summary under ``pilot_rescored/<run>``. The recorded run is only read."""
+    from llmlab.evals.registry import load_dataset_registry
+
+    registry = load_dataset_registry()
+    out = (out_root or RESCORED_DIR) / run_dir.name
+    out.mkdir(parents=True, exist_ok=True)
+    result: dict[str, Any] = {
+        "run": json.loads((run_dir / "run.json").read_text(encoding="utf-8")),
+        "rescoring": {"post_hoc": True, "rule": "boxed answers accepted in normalized mode; strict unchanged",
+                      "spill_shared_mib": SPILL_SHARED_MIB, "source": run_dir.name, "source_sha256": {}},
+        "datasets": {}}
+    changes = []
+    for path in sorted(run_dir.glob("*.jsonl")):
+        result["rescoring"]["source_sha256"][path.name] = hashlib.sha256(path.read_bytes()).hexdigest()
+        old = _read_records(path)
+        new = [rescore_record(r, registry[path.stem]["task_type"]) for r in old]
+        result["datasets"][path.stem] = _dataset_summary(new)
+        for a, b in zip(old, new):
+            if "scores" in a and a["scores"]["normalized"]["outcome"] != b["scores"]["normalized"]["outcome"]:
+                changes.append({"dataset": path.stem, "item_id": a["item_id"], "gold": a["gold"],
+                                "recorded": a["scores"]["normalized"], "rescored": b["scores"]["normalized"]})
+    result["rescoring"]["n_outcomes_changed"] = len(changes)
+    (out / "changes.json").write_text(json.dumps(changes, indent=2), encoding="utf-8")
+    (out / "summary.json").write_text(json.dumps(result, indent=2, default=str), encoding="utf-8")
+    return result
+
+
+def _dataset_summary(recs: list[dict[str, Any]]) -> dict[str, Any]:
     import numpy as np
 
     from llmlab.evals.records import summarize
 
-    meta = json.loads((out / "run.json").read_text(encoding="utf-8"))
-    result: dict[str, Any] = {"run": meta, "datasets": {}}
-    for path in sorted(out.glob("*.jsonl")):
-        recs = [json.loads(x) for x in path.read_text(encoding="utf-8").splitlines() if x.strip()]
-        n = len(recs)
+    n = len(recs)
 
-        def mean(k: str) -> float | None:
-            v = [r[k] for r in recs if r.get(k) is not None]
-            return float(np.mean(v)) if v else None
+    def mean(k: str) -> float | None:
+        v = [r[k] for r in recs if r.get(k) is not None]
+        return float(np.mean(v)) if v else None
 
-        gen_tokens = sum(r["generated_tokens"] for r in recs)
-        energy = [r["energy_j"] for r in recs if r.get("energy_j") is not None]
-        result["datasets"][path.stem] = {
-            **summarize(recs),
-            "n_error": sum(r["status"] != "ok" for r in recs),
-            "invalid_response_rate": sum(r["empty_answer"] or r["hit_budget"] or r["status"] != "ok"
-                                         for r in recs) / n if n else None,
-            "empty_answer_rate": sum(r["empty_answer"] for r in recs) / n if n else None,
-            "hit_budget_rate": sum(r["hit_budget"] for r in recs) / n if n else None,
-            "thinking_truncated_rate": sum(bool(r["thinking_truncated"]) for r in recs) / n if n else None,
-            "prompt_tokens_mean": mean("prompt_tokens"), "generated_tokens_mean": mean("generated_tokens"),
-            "thinking_tokens_mean": mean("thinking_tokens"),
-            "latency_s_mean": mean("latency_s"),
-            "latency_s_median": float(np.median([r["latency_s"] for r in recs])) if recs else None,
-            "peak_vram_mib_max": max((r["peak_vram_mib"] for r in recs), default=None),
-            "energy_j_mean": float(np.mean(energy)) if energy else None,
-            "energy_j_per_generated_token": (sum(energy) / gen_tokens) if energy and gen_tokens
-            and len(energy) == n else None,
-            "energy_method": sorted({r.get("energy_method") for r in recs if r.get("energy_method")}),
-            "spill_items": sum((r.get("win_proc_shared_max_mib") or 0) > 64 for r in recs),
-        }
-    (out / "summary.json").write_text(json.dumps(result, indent=2, default=str), encoding="utf-8")
-    return result
+    gen_tokens = sum(r["generated_tokens"] for r in recs)
+    energy = [r["energy_j"] for r in recs if r.get("energy_j") is not None]
+    return {
+        **summarize(recs),
+        "n_error": sum(r["status"] != "ok" for r in recs),
+        "invalid_response_rate": sum(r["empty_answer"] or r["hit_budget"] or r["status"] != "ok"
+                                     for r in recs) / n if n else None,
+        "empty_answer_rate": sum(r["empty_answer"] for r in recs) / n if n else None,
+        "hit_budget_rate": sum(r["hit_budget"] for r in recs) / n if n else None,
+        "thinking_truncated_rate": sum(bool(r["thinking_truncated"]) for r in recs) / n if n else None,
+        "prompt_tokens_mean": mean("prompt_tokens"), "generated_tokens_mean": mean("generated_tokens"),
+        "thinking_tokens_mean": mean("thinking_tokens"),
+        "latency_s_mean": mean("latency_s"),
+        "latency_s_median": float(np.median([r["latency_s"] for r in recs])) if recs else None,
+        "peak_vram_mib_max": max((r["peak_vram_mib"] for r in recs), default=None),
+        "energy_j_mean": float(np.mean(energy)) if energy else None,
+        "energy_j_per_generated_token": (sum(energy) / gen_tokens) if energy and gen_tokens
+        and len(energy) == n else None,
+        "energy_method": sorted({r.get("energy_method") for r in recs if r.get("energy_method")}),
+        "spill_items": sum((r.get("win_proc_shared_max_mib") or 0) > SPILL_SHARED_MIB for r in recs),
+    }
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -235,12 +292,19 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--sdpa-backend", choices=("cudnn",), default=None)
     s = sub.add_parser("summarize")
     s.add_argument("run_dir", type=Path)
+    c = sub.add_parser("rescore")
+    c.add_argument("run_dirs", type=Path, nargs="+")
     args = ap.parse_args(argv)
     if args.cmd == "run":
         thinking = None if args.thinking is None else args.thinking == "on"
         out = run(args.model, args.datasets.split(","), args.n, thinking, quantization=args.quantization,
                   sdpa_backend=args.sdpa_backend, pool=args.pool)
         print(json.dumps(summarize_run(out)["datasets"], indent=2, default=str)[:6000])
+        return 0
+    if args.cmd == "rescore":
+        for run_dir in args.run_dirs:
+            r = rescore_run(run_dir)
+            print(f"{run_dir.name}: {r['rescoring']['n_outcomes_changed']} normalized outcomes changed")
         return 0
     print(json.dumps(summarize_run(args.run_dir), indent=2, default=str)[:8000])
     return 0

@@ -13,8 +13,8 @@ Two modes are scored side by side:
 * **strict**: the answer must appear in the format the prompt asked for
   (for example ``The answer is 42`` / ``#### 42`` for GSM8K, or a single letter for
   multiple choice).
-* **normalized**: a lenient but deterministic fallback (last number in the
-  text; a unique standalone choice letter; a unique yes/no).
+* **normalized**: a lenient but deterministic fallback (a LaTeX ``\\boxed{...}``
+  answer; last number in the text; a unique standalone choice letter; a unique yes/no).
 
 The pair (strict, normalized) shows how much of a score depends on format
 compliance rather than on the answer itself.
@@ -50,6 +50,59 @@ def _clean(text: str) -> str:
     text = unicodedata.normalize("NFKC", str(text))
     # Remove common markdown emphasis that wraps answers.
     return text.replace("**", "").replace("__", "")
+
+
+# ------------------------------------------------------------------ \boxed{...}
+def _boxed_contents(text: str) -> list[str]:
+    """Contents of every closed ``\\boxed{...}``, with nested braces balanced."""
+    out = []
+    for m in re.finditer(r"\\boxed\s*\{", text):
+        depth, i = 1, m.end()
+        while i < len(text) and depth:
+            depth += {"{": 1, "}": -1}.get(text[i], 0)
+            i += 1
+        if depth == 0:
+            out.append(text[m.end():i - 1])
+    return out
+
+
+def _plain_latex(text: str) -> str:
+    """Drop the LaTeX wrappers models put around a boxed answer."""
+    t = re.sub(r"\\[dt]?frac\s*\{(\d+)\}\s*\{(\d+)\}", r"\1/\2", text)
+    t = t.replace("{,}", ",").replace("\\$", "").replace("\\%", "")
+    t = re.sub(r"\\(?:text|textbf|mathbf|mathrm|boldsymbol)\s*(?=\{)", "", t)
+    t = re.sub(r"\\[,;:! ]", " ", t)
+    return t.replace("{", "").replace("}", "").strip()
+
+
+def extract_boxed(task_type: str, text: str, labels: Sequence[str] | None = None) -> Extraction | None:
+    """The answer stated in ``\\boxed{...}``, or None when no box holds a readable answer.
+
+    Used by the normalized mode only: a box is an explicit final answer, but it is not the format
+    the prompts ask for, so it never counts as strict. Boxes that disagree are ambiguous.
+    """
+    values: list[str] = []
+    for content in _boxed_contents(_clean(text)):
+        t = _plain_latex(content)
+        if task_type == "numeric":
+            found = [f for f in re.findall(_NUM, t) if parse_number(f) is not None]
+            if len(found) == 1:
+                values.append(found[0].replace(",", "").replace("$", "").strip())
+        elif task_type == "multiple_choice":
+            alt = "|".join(re.escape(label) for label in labels or ())
+            m = re.fullmatch(rf"(?:option\s+)?\(?({alt})\)?(?:[.):].*)?", t, flags=re.IGNORECASE | re.DOTALL)
+            if alt and m:
+                values.append(m.group(1).upper())
+        elif task_type == "yes_no":
+            m = re.fullmatch(r"(yes|no|true|false)[.!]?", t.casefold())
+            if m:
+                values.append("yes" if m.group(1) in _YES else "no")
+    if not values:
+        return None
+    distinct = {str(parse_number(v)) for v in values} if task_type == "numeric" else set(values)
+    if len(distinct) > 1:
+        return Extraction("normalized", None, "ambiguous", ", ".join(values))
+    return Extraction("normalized", values[-1], "ok", values[-1])
 
 
 # ------------------------------------------------------------------ numbers
@@ -99,10 +152,13 @@ def extract_number_strict(text: str) -> Extraction:
 
 
 def extract_number_normalized(text: str) -> Extraction:
-    """Strict match if present, else the last number in the text."""
+    """Strict match if present, else a boxed number, else the last number in the text."""
     strict = extract_number_strict(text)
     if strict.status != "no_answer":
         return Extraction("normalized", strict.value, strict.status, strict.span)
+    boxed = extract_boxed("numeric", text)
+    if boxed:
+        return boxed
     found = re.findall(_NUM, _clean(text))
     found = [f for f in found if parse_number(f) is not None]
     if not found:
@@ -136,10 +192,13 @@ def extract_choice_strict(text: str, labels: Sequence[str]) -> Extraction:
 
 
 def extract_choice_normalized(text: str, labels: Sequence[str], choices: Sequence[str] | None = None) -> Extraction:
-    """Strict, else 'answer is X' anywhere, else a unique standalone label, else a unique exact choice text."""
+    """Strict, else a boxed label, 'answer is X' anywhere, a unique standalone label, or a unique exact choice text."""
     strict = extract_choice_strict(text, labels)
     if strict.status == "ok":
         return Extraction("normalized", strict.value, "ok", strict.span)
+    boxed = extract_boxed("multiple_choice", text, labels)
+    if boxed:
+        return boxed
     t = _clean(text)
     alt = "|".join(re.escape(label) for label in labels)
     stated = re.findall(rf"answer\s*(?:is|:)\s*\(?({alt})\b\)?", t, flags=re.IGNORECASE)
@@ -187,6 +246,9 @@ def extract_yesno_normalized(text: str) -> Extraction:
     strict = extract_yesno_strict(text)
     if strict.status == "ok":
         return Extraction("normalized", strict.value, "ok", strict.span)
+    boxed = extract_boxed("yes_no", text)
+    if boxed:
+        return boxed
     words = re.findall(r"\b(yes|no|true|false)\b", _clean(text).casefold())
     values = {"yes" if w in _YES else "no" for w in words}
     if len(values) == 1:

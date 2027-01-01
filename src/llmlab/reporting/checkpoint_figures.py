@@ -215,12 +215,14 @@ def fig_kv(out: Path) -> dict[str, Any]:
 
 # ------------------------------------------------------------------ Phase 3 pilot
 def _pilot_points() -> list[dict[str, Any]]:
+    """One point per run and dataset. A rescored summary, when present, replaces the recorded one."""
     pts = []
     for summary in sorted((RESULTS_DIR / "evals" / "pilot").glob("*/summary.json")):
-        s = _load(summary)
+        rescored = RESULTS_DIR / "evals" / "pilot_rescored" / summary.parent.name / "summary.json"
+        s = _load(rescored) or _load(summary)
         run = s["run"]
         for ds, d in s["datasets"].items():
-            mode = "strict" if ds != "ifeval" else None
+            mode = "normalized" if ds != "ifeval" else None
             acc = d[mode]["accuracy"] if mode and d.get(mode) else (d.get("ifeval") or {}).get("prompt_strict")
             ci = d[mode]["accuracy_ci95"] if mode and d.get(mode) else None
             pts.append({"model": run["model"], "mode": run["mode"], "dataset": ds, "accuracy": acc, "ci": ci,
@@ -234,32 +236,47 @@ def fig_accuracy(out: Path, xkey: str, name: str, xlabel: str) -> dict[str, Any]
         return {"status": "skipped", "reason": "no Phase 3 pilot summary.json found"}
     plt = _style()
     datasets = sorted({p["dataset"] for p in pts})
+    # Color = model family, marker shape = model within the family, open marker = thinking mode. Three colors
+    # is the most that stay distinguishable pairwise in a scatter (validated), so more families are refused.
     series = sorted({(p["model"], p["mode"]) for p in pts})
-    if len(series) > len(SERIES):
-        return {"status": "skipped", "reason": f"{len(series)} model/mode series exceed the {len(SERIES)} palette "
-                                               "slots; split the figure"}
+    families: dict[str, list[str]] = {}
+    for model in sorted({p["model"] for p in pts}):
+        families.setdefault(model.split("-")[0], []).append(model)
+    if len(families) > 3 or max(map(len, families.values())) > len(MARKERS):
+        return {"status": "skipped", "reason": f"{len(families)} model families (limit 3) or more than "
+                                               f"{len(MARKERS)} models in one; split the figure"}
     fig, axes = plt.subplots(1, len(datasets), figsize=(3.1 * len(datasets), 3.2), sharey=True, squeeze=False)
     for ax, ds in zip(axes[0], datasets):
-        for i, s in enumerate(series):
+        for s in series:
+            family = s[0].split("-")[0]
+            color, marker = SERIES[list(families).index(family)], MARKERS[families[family].index(s[0])]
+            thinking = s[1] == "thinking"
             for p in (q for q in pts if q["dataset"] == ds and (q["model"], q["mode"]) == s):
                 yerr = None
                 if p["ci"]:
                     yerr = [[p["accuracy"] - p["ci"][0]], [p["ci"][1] - p["accuracy"]]]
-                ax.errorbar([p[xkey]], [p["accuracy"]], yerr=yerr, color=SERIES[i], marker=MARKERS[i],
-                            linestyle="none", capsize=2, elinewidth=1,
-                            label=f"{s[0]} ({s[1]})" if ds == datasets[0] else None)
+                ax.errorbar([p[xkey]], [p["accuracy"]], yerr=yerr, color=color, marker=marker,
+                            linestyle="none", capsize=2, elinewidth=1, markersize=8,
+                            markerfacecolor="white" if thinking else color, markeredgewidth=1.5,
+                            label=f"{s[0]}{' (thinking)' if thinking else ''}" if ds == datasets[0] else None)
         ax.set_title(ds, loc="left")
         ax.set_xlabel(xlabel)
-        ax.set_xscale("log")
+        if xkey == "latency":  # spans 0.1 s to over 60 s; the same decades in every panel
+            ax.set_xscale("log")
+            ax.set_xlim(0.08, 120)
+            ax.set_xticks([0.1, 1, 10, 100], ["0.1", "1", "10", "100"])
+        else:
+            ax.set_xlim(0, 1.1 * max(p[xkey] for p in pts))
         ax.set_ylim(0, 1)
-    axes[0][0].set_ylabel("strict accuracy (IFEval: prompt strict)")
-    fig.legend(loc="lower center", bbox_to_anchor=(0.5, -0.18), ncol=min(3, len(series)))
-    n = sorted({p["n"] for p in pts})
-    fig.text(0.01, -0.26, f"Pilot on the validation pool only (n = {n} per dataset); Wilson 95% CIs. Not "
+    axes[0][0].set_ylabel("normalized accuracy\n(IFEval: prompt strict)")
+    fig.legend(loc="upper center", bbox_to_anchor=(0.5, -0.05), ncol=min(4, len(series)))
+    n = ", ".join(str(x) for x in sorted({p["n"] for p in pts}))
+    fig.text(0.01, -0.28, f"Pilot on the validation pool only (n = {n} per dataset); Wilson 95% CIs. Not "
              f"benchmark claims. {HW_NOTE}.", fontsize=7, color=INK2)
     paths = _save(fig, out, name)
     plt.close(fig)
-    return {"status": "ok", "paths": paths, "source": "results/evals/pilot/*/summary.json"}
+    return {"status": "ok", "paths": paths,
+            "source": "results/evals/pilot_rescored/*/summary.json, else results/evals/pilot/*/summary.json"}
 
 
 FIGURES: dict[str, Callable[[Path], dict[str, Any]]] = {

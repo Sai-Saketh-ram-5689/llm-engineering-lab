@@ -1,0 +1,306 @@
+[
+  {
+    "dataset": "arc_easy",
+    "item_id": "LEAP_2006_8_10411",
+    "gold": "A",
+    "recorded": {
+      "mode": "normalized",
+      "value": null,
+      "status": "ambiguous",
+      "span": "A, B, C, D",
+      "outcome": "ambiguous"
+    },
+    "rescored": {
+      "mode": "normalized",
+      "value": "A",
+      "status": "ok",
+      "span": "A",
+      "outcome": "correct"
+    }
+  },
+  {
+    "dataset": "arc_easy",
+    "item_id": "Mercury_7033635",
+    "gold": "C",
+    "recorded": {
+      "mode": "normalized",
+      "value": null,
+      "status": "ambiguous",
+      "span": "A, B, C, D",
+      "outcome": "ambiguous"
+    },
+    "rescored": {
+      "mode": "normalized",
+      "value": "C",
+      "status": "ok",
+      "span": "C",
+      "outcome": "correct"
+    }
+  },
+  {
+    "dataset": "arc_easy",
+    "item_id": "Mercury_7026758",
+    "gold": "B",
+    "recorded": {
+      "mode": "normalized",
+      "value": null,
+      "status": "ambiguous",
+      "span": "A, B, C, D",
+      "outcome": "ambiguous"
+    },
+    "rescored": {
+      "mode": "normalized",
+      "value": "B",
+      "status": "ok",
+      "span": "B",
+      "outcome": "correct"
+    }
+  },
+  {
+    "dataset": "arc_easy",
+    "item_id": "MCAS_1999_8_23",
+    "gold": "C",
+    "recorded": {
+      "mode": "normalized",
+      "value": null,
+      "status": "ambiguous",
+      "span": "A, B, C, D",
+      "outcome": "ambiguous"
+    },
+    "rescored": {
+      "mode": "normalized",
+      "value": "C",
+      "status": "ok",
+      "span": "C",
+      "outcome": "correct"
+    }
+  },
+  {
+    "dataset": "arc_easy",
+    "item_id": "ACTAAP_2013_7_10",
+    "gold": "C",
+    "recorded": {
+      "mode": "normalized",
+      "value": null,
+      "status": "ambiguous",
+      "span": "A, B, C, D",
+      "outcome": "ambiguous"
+    },
+    "rescored": {
+      "mode": "normalized",
+      "value": "C",
+      "status": "ok",
+      "span": "C",
+      "outcome": "correct"
+    }
+  },
+  {
+    "dataset": "arc_easy",
+    "item_id": "AIMS_2009_4_25",
+    "gold": "C",
+    "recorded": {
+      "mode": "normalized",
+      "value": null,
+      "status": "ambiguous",
+      "span": "A, B, C, D",
+      "outcome": "ambiguous"
+    },
+    "rescored": {
+      "mode": "normalized",
+      "value": "C",
+      "status": "ok",
+      "span": "C",
+      "outcome": "correct"
+    }
+  },
+  {
+    "dataset": "arc_easy",
+    "item_id": "MCAS_2001_5_14",
+    "gold": "B",
+    "recorded": {
+      "mode": "normalized",
+      "value": null,
+      "status": "no_answer",
+      "span": null,
+      "outcome": "format_failure"
+    },
+    "rescored": {
+      "mode": "normalized",
+      "value": "B",
+      "status": "ok",
+      "span": "B",
+      "outcome": "correct"
+    }
+  },
+  {
+    "dataset": "arc_easy",
+    "item_id": "VASoL_2007_5_38",
+    "gold": "A",
+    "recorded": {
+      "mode": "normalized",
+      "value": null,
+      "status": "ambiguous",
+      "span": "A, B, C, D",
+      "outcome": "ambiguous"
+    },
+    "rescored": {
+      "mode": "normalized",
+      "value": "A",
+      "status": "ok",
+      "span": "A",
+      "outcome": "correct"
+    }
+  },
+  {
+    "dataset": "arc_easy",
+    "item_id": "MCAS_1999_4_4",
+    "gold": "C",
+    "recorded": {
+      "mode": "normalized",
+      "value": null,
+      "status": "ambiguous",
+      "span": "A, B, C, D",
+      "outcome": "ambiguous"
+    },
+    "rescored": {
+      "mode": "normalized",
+      "value": "C",
+      "status": "ok",
+      "span": "C",
+      "outcome": "correct"
+    }
+  },
+  {
+    "dataset": "arc_easy",
+    "item_id": "TIMSS_2003_8_pg33",
+    "gold": "C",
+    "recorded": {
+      "mode": "normalized",
+      "value": null,
+      "status": "ambiguous",
+      "span": "A, B",
+      "outcome": "ambiguous"
+    },
+    "rescored": {
+      "mode": "normalized",
+      "value": "C",
+      "status": "ok",
+      "span": "C",
+      "outcome": "correct"
+    }
+  },
+  {
+    "dataset": "arc_easy",
+    "item_id": "OHAT_2007_5_12",
+    "gold": "B",
+    "recorded": {
+      "mode": "normalized",
+      "value": null,
+      "status": "ambiguous",
+      "span": "A, C, D",
+      "outcome": "ambiguous"
+    },
+    "rescored": {
+      "mode": "normalized",
+      "value": "B",
+      "status": "ok",
+      "span": "B",
+      "outcome": "correct"
+    }
+  },
+  {
+    "dataset": "arc_easy",
+    "item_id": "Mercury_SC_408939",
+    "gold": "C",
+    "recorded": {
+      "mode": "normalized",
+      "value": null,
+      "status": "ambiguous",
+      "span": "A, B, D",
+      "outcome": "ambiguous"
+    },
+    "rescored": {
+      "mode": "normalized",
+      "value": "C",
+      "status": "ok",
+      "span": "C",
+      "outcome": "correct"
+    }
+  },
+  {
+    "dataset": "arc_easy",
+    "item_id": "Mercury_7239365",
+    "gold": "C",
+    "recorded": {
+      "mode": "normalized",
+      "value": null,
+      "status": "ambiguous",
+      "span": "A, B, C, D",
+      "outcome": "ambiguous"
+    },
+    "rescored": {
+      "mode": "normalized",
+      "value": "C",
+      "status": "ok",
+      "span": "C",
+      "outcome": "correct"
+    }
+  },
+  {
+    "dataset": "arc_easy",
+    "item_id": "NYSEDREGENTS_2015_8_35",
+    "gold": "B",
+    "recorded": {
+      "mode": "normalized",
+      "value": null,
+      "status": "ambiguous",
+      "span": "A, B, C, D",
+      "outcome": "ambiguous"
+    },
+    "rescored": {
+      "mode": "normalized",
+      "value": "B",
+      "status": "ok",
+      "span": "B",
+      "outcome": "correct"
+    }
+  },
+  {
+    "dataset": "arc_easy",
+    "item_id": "Mercury_SC_400118",
+    "gold": "A",
+    "recorded": {
+      "mode": "normalized",
+      "value": null,
+      "status": "ambiguous",
+      "span": "A, B, C",
+      "outcome": "ambiguous"
+    },
+    "rescored": {
+      "mode": "normalized",
+      "value": "A",
+      "status": "ok",
+      "span": "A",
+      "outcome": "correct"
+    }
+  },
+  {
+    "dataset": "arc_easy",
+    "item_id": "Mercury_7200060",
+    "gold": "D",
+    "recorded": {
+      "mode": "normalized",
+      "value": null,
+      "status": "ambiguous",
+      "span": "A, B, C, D",
+      "outcome": "ambiguous"
+    },
+    "rescored": {
+      "mode": "normalized",
+      "value": "D",
+      "status": "ok",
+      "span": "D",
+      "outcome": "correct"
+    }
+  }
+]

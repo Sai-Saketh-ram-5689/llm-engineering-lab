@@ -36,7 +36,7 @@ Each prediction is scored in two modes:
 
 * **Strict**: the answer must be in the format the prompt asked for (`The answer is <n>`, a
   bare or marked letter, `yes`/`no`).
-* **Normalized**: deterministic, lenient fallbacks (last number; "answer is X" anywhere; a unique
+* **Normalized**: deterministic, lenient fallbacks (a LaTeX `\boxed{...}` answer; last number; "answer is X" anywhere; a unique
   *marked* letter such as `(B)`, `B)` or `option B`; a unique exact choice text; a unique yes/no).
 
 The outcome taxonomy separates the failure types:
@@ -58,6 +58,20 @@ Design choices tested on synthetic cases:
 * Conflicting stated answers (`The answer is 4 … the answer is 5`) are `ambiguous`, not "last one wins".
 * Numbers: commas, `$`, trailing zeros, fractions and percentages are normalized with exact decimal arithmetic.
 * ARC items with numeric labels (`1`–`4`) are relabelled A–E in dataset order, and the original labels are kept.
+
+### Amendment 2027-01-01: boxed answers and the spill limit (post hoc)
+
+Made after looking at the seven pilots of 2026-12-31, before any confirmatory item was used.
+
+* Qwen3 in thinking mode often ends with `\boxed{B}`. The normalized scorer did not read boxes, so on ARC-Easy
+  it marked such answers `ambiguous` whenever the text also discussed other options. A box is now read directly
+  after the strict rule, for all task types. Boxes that disagree are `ambiguous`. Strict scoring is unchanged.
+* `llmlab.evals.pilot rescore` writes corrected summaries and a per-item change list to
+  `results/evals/pilot_rescored/`. The recorded runs are not modified. ARC-Easy normalized accuracy changes from
+  42% to 74% (qwen3-0.6b thinking) and from 22% to 68% (qwen3-1.7b thinking); no other accuracy changes.
+* `spill_items` now counts items above 128 MiB of shared GPU memory instead of 64. Every pilot reading was a
+  constant 78 MiB regardless of model size, which is fixed overhead.
+* The pilot figures show normalized accuracy, from the rescored summaries where they exist.
 
 ## IFEval coverage
 
