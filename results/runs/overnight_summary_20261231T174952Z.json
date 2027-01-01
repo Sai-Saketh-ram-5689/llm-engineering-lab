@@ -1,0 +1,53 @@
+{
+  "launch": "20261231T174952Z",
+  "deadline": "+480",
+  "verified": [
+    "verify_phase2",
+    "tests_cpu",
+    "tests_gpu",
+    "mon_2H_clean",
+    "an_2H_clean",
+    "deps_evals",
+    "tests_after_deps",
+    "fetch_datasets",
+    "freeze_pools",
+    "ifeval_reference",
+    "numerics_2df",
+    "numerics_2df_analyse",
+    "pilot_qwen2.5-0.5b-instruct_none",
+    "pilot_smollm2-360m-instruct_none",
+    "pilot_qwen3-0.6b_none_think-off",
+    "pilot_qwen2.5-1.5b-instruct_nf4",
+    "pilot_qwen3-1.7b_nf4_think-off",
+    "pilot_qwen3-0.6b_none_think-on",
+    "pilot_qwen3-1.7b_nf4_think-on"
+  ],
+  "failed": [],
+  "blocked": [],
+  "deferred": [],
+  "skipped": [
+    "reports"
+  ],
+  "states": {
+    "verify_phase2": "verified",
+    "tests_cpu": "verified",
+    "tests_gpu": "verified",
+    "mon_2H_clean": "verified",
+    "an_2H_clean": "verified",
+    "deps_evals": "verified",
+    "tests_after_deps": "verified",
+    "fetch_datasets": "verified",
+    "freeze_pools": "verified",
+    "ifeval_reference": "verified",
+    "numerics_2df": "verified",
+    "numerics_2df_analyse": "verified",
+    "pilot_qwen2.5-0.5b-instruct_none": "done",
+    "pilot_smollm2-360m-instruct_none": "done",
+    "pilot_qwen3-0.6b_none_think-off": "done",
+    "pilot_qwen2.5-1.5b-instruct_nf4": "done",
+    "pilot_qwen3-1.7b_nf4_think-off": "done",
+    "pilot_qwen3-0.6b_none_think-on": "done",
+    "pilot_qwen3-1.7b_nf4_think-on": "done",
+    "reports": "skipped_deadline"
+  }
+}
