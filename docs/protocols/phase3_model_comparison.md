@@ -93,4 +93,9 @@ these are likely to be missed.
 
 ## 8. Deviations
 
-None at registration.
+* **2027-01-01, during data collection, before any analysis.** The completeness check compared item IDs in two formats
+  (`gsm8k:970` in the frozen manifest, `gsm8k-970` in the records), so it reported "0 of 300" for a complete model and
+  blocked the analysis. `record_ids` now converts them. The run itself was not affected: every record was checked to be a
+  registered item, in the registered order. Hypotheses, items, n, prompts, scorer and tests are unchanged.
+* While this was being traced, the end of the runner's log showed three individual Qwen2.5-1.5B GSM8K outcomes. No accuracy,
+  count or comparison was computed or seen before both models were complete.

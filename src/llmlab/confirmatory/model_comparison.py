@@ -77,6 +77,19 @@ def registered_entries(key: str, samples_dir: Path = pools.SAMPLES_DIR) -> list[
     return items
 
 
+def record_ids(key: str) -> list[str]:
+    """Registered item IDs as the dataset adapters write them in the records.
+
+    The frozen manifest uses ``<key>:<source id or index>``; the adapters write the bare source id when the
+    dataset has one (ARC) and ``<key>-<index>`` otherwise.
+    """
+    out = []
+    for e in registered_entries(key):
+        source = e["item_id"].removeprefix(f"{key}:")
+        out.append(f"{key}-{source}" if source == str(e["index"]) else source)
+    return out
+
+
 def load_items(key: str) -> list[Any]:
     check_registered()
     from llmlab.evals.data import file_sha256s, load_split
@@ -131,7 +144,7 @@ def model_complete(model: str, out_dir: Path = OUT_DIR) -> tuple[bool, str]:
             got = [r["item_id"] for r in read_jsonl(out_dir / model / f"{key}.jsonl")]
         except ValueError:
             return False, f"{model}/{key}: unreadable record"
-        want = [e["item_id"] for e in registered_entries(key)]
+        want = record_ids(key)
         if sorted(got) != sorted(want):
             return False, f"{model}/{key}: {len(set(got) & set(want))} of {len(want)} registered items"
     return True, f"{out_dir / model}: all {sum(N_ITEMS.values())} registered items"

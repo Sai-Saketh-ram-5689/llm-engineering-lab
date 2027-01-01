@@ -65,6 +65,18 @@ class TestDesign(unittest.TestCase):
             other = pools.manifest(key)["pools"]
             self.assertFalse(ids & {e["item_id"] for p in ("dev", "pilot") for e in other[p]})
 
+    def test_record_ids_match_what_the_runner_writes(self):
+        """Regression: the completeness check compared manifest IDs with adapter IDs and never matched."""
+        from llmlab.evals.registry import ADAPTERS
+
+        rows = {"gsm8k": {"question": "q", "answer": "#### 1"},
+                "boolq": {"question": "q", "passage": "p", "answer": True},
+                "arc_easy": {"question": "q", "choices": {"label": ["A", "B"], "text": ["x", "y"]}, "answerKey": "A"}}
+        for key in mc.N_ITEMS:
+            e, want = mc.registered_entries(key)[0], mc.record_ids(key)[0]
+            row = {**rows[key], **({"id": e["item_id"].split(":", 1)[1]} if key == "arc_easy" else {})}
+            self.assertEqual(ADAPTERS[key](row, e["index"]).item_id, want)
+
     def test_launcher_stages(self):
         import run_model_comparison as launcher
 
@@ -101,7 +113,7 @@ class TestAnalysis(unittest.TestCase):
         """The first ``n_wrong[key]`` items are wrong; ``errors[key]`` further items are generation errors."""
         (out / model).mkdir(parents=True)
         for key in mc.N_ITEMS:
-            ids = [e["item_id"] for e in mc.registered_entries(key)]
+            ids = mc.record_ids(key)
             e = (errors or {}).get(key, 0)
             rows = [rec(i, k >= n_wrong[key], "error" if n_wrong[key] <= k < n_wrong[key] + e else "ok")
                     for k, i in enumerate(ids)]
