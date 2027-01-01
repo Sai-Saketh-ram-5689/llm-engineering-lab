@@ -1,0 +1,14 @@
+{
+  "run_id": "20261219T101150Z_oversub_context_2c_577d3a",
+  "conditions": [],
+  "loads": [],
+  "cold_vs_warm": [],
+  "capacity": [],
+  "dedicated_vram_mib": 4095.5,
+  "notes": [
+    "Pooled ITL percentiles pool tokens across repetitions; tokens are not independent.",
+    "p90/p95/CI fields are null where the sample size gate is not met (see llmlab.stats).",
+    "n_exceeds_dedicated_vram > 0 means the Windows driver backed CUDA memory with shared system RAM (sysmem fallback); latency in those trials is not comparable. This is an inferred spill signal and misses partial spill.",
+    "n_spill_direct counts trials whose Windows 'GPU Process Memory\\Shared Usage' rose by more than protocol.spill_threshold_mib during the trial (direct measurement); n_spill_measured is the number of trials where that counter was readable."
+  ]
+}

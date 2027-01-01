@@ -1,0 +1,54 @@
+{
+  "checked_at": "2026-12-30T17:20:40+00:00",
+  "deadline_utc": "2026-12-31T02:00:00+00:00",
+  "hours_available": 8.66,
+  "ac_power": true,
+  "battery_pct": 60,
+  "gpu": {
+    "temperature_c": 64.0,
+    "power_draw_w": 12.7,
+    "utilization_pct": 0.0,
+    "memory_used_mib": 0.0,
+    "default_power_limit_w": 60.0,
+    "max_power_limit_w": 75.0,
+    "ceiling_power_limit_w": {
+      "min": 53.92,
+      "max": 63.93,
+      "n_samples": 20
+    },
+    "registered_start_threshold_c": 60,
+    "temperature_gate_passes_now": false
+  },
+  "host": {
+    "ram_available_gib": 2.13,
+    "ram_total_gib": 15.7,
+    "ram_guard_gib": 3.0,
+    "ram_guard_passes_now": false,
+    "cpu_percent": 37.6,
+    "disk_free_gib": 54.3,
+    "disk_floor_gib": 10
+  },
+  "gpu_compute_processes": "none",
+  "benchmark_lock_owners": "none (no owner JSON present; lock files are released)",
+  "models_cached": {
+    "qwen2.5-0.5b-instruct": "7ae55760",
+    "smollm2-360m-instruct": "a10cc151",
+    "qwen3-0.6b": "c1899de2",
+    "qwen2.5-1.5b-instruct": "989aa798",
+    "qwen3-1.7b": "70d244cc"
+  },
+  "datasets_ok": true,
+  "eval_dependencies_ok": true,
+  "torch": "2.11.0+cu128",
+  "cuda": "12.8",
+  "cudnn": 91900,
+  "driver": "610.91",
+  "transformers": "4.57.6",
+  "power_ceiling_finding": "nvidia-smi reports a *moving* GPU ceiling power limit: 53.9-63.9 W over 20 samples (median 62.1 W), default 60 W, hardware max 75 W, with 'Requested Power Limit: N/A' and no SW/HW power-cap event active. The 56 W seen earlier is one sample of this moving ceiling, not a fixed cap. Measured telemetry from the earlier phases sustained 66-70 W (p95) with peaks of 83-89 W, i.e. above today's ceiling. The host is currently at ~45% CPU with OneDrive syncing (2.5 GiB RSS), and this laptop shares a power budget between CPU and GPU (Dynamic Boost), which is the most plausible explanation. It is not confirmed: no setting was changed and no controlled experiment was run.",
+  "comparability_warning": "Any timing, throughput or energy measured tonight under a ~54-64 W ceiling must NOT be compared with the Phase 2B / 2C / 2E / 2D-F numbers, which were measured at a sustained 66-70 W. Tonight's pilots are exploratory, so this does not invalidate them, but cross-session performance comparison is not supported until the ceiling difference is explained or controlled.",
+  "blockers_at_check_time": [
+    "GPU temperature 64 C exceeds the registered 60 C start threshold while the GPU is idle (0% util, 12.70 W). Each GPU stage waits up to 30 min for cooling, then fails its gate.",
+    "Free host RAM 2.13 GiB is below the 3 GiB guard added today."
+  ],
+  "no_settings_modified": true
+}

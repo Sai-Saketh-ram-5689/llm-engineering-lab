@@ -1,0 +1,7 @@
+{
+ "copied_from": "20261223T175208Z",
+ "sha256": "9d33bb46f08d8e0ab9e7a350cf77adf1012c36fb1dc1541d03683243e65569bf",
+ "reason": "Step-0 calibration reused unchanged (same host, same code path). Reliability is false on this host, so placement coefficients are not interpreted (protocol section 4).",
+ "clean_session": true,
+ "note": "Started with no agent session active; see docs/integrity/2026-12-23_phase2h_agent_activity.md"
+}

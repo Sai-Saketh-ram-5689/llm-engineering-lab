@@ -1,0 +1,52 @@
+{
+  "at": "2026-12-23T20:23:51Z",
+  "packages": [
+    "pyarrow",
+    "langdetect",
+    "nltk",
+    "absl-py",
+    "immutabledict"
+  ],
+  "method": "uv pip install into the existing .venv (no re-resolution; pyproject.toml and uv.lock untouched)",
+  "lock_sha256_before": "d552c2bdd6f11e918f3a43c58ff9a571ee63d00ddbc79cc878378a5447b81379",
+  "pyproject_sha256_before": "753000c39542c81e94f2c06f52b9ad4cc6335bc7f7c2314c677dede58615fb5a",
+  "torch_before": {
+    "torch": "2.11.0+cu128",
+    "cuda": "12.8",
+    "cudnn": 91900,
+    "cuda_available": true
+  },
+  "install_returncode": 0,
+  "install_tail": [
+    " + immutabledict==4.3.1",
+    " + joblib==1.6.0",
+    " + langdetect==1.0.9",
+    " + nltk==3.10.4",
+    " + pyarrow==27.0.0",
+    " + six==1.17.0"
+  ],
+  "nltk_data": {
+    "punkt": "True",
+    "punkt_tab": "True"
+  },
+  "versions": {
+    "pyarrow": "27.0.0",
+    "langdetect": "1.0.9",
+    "nltk": "3.10.4",
+    "absl-py": "2.5.1",
+    "immutabledict": "4.3.1",
+    "nltk_punkt": "present"
+  },
+  "torch_after": {
+    "torch": "2.11.0+cu128",
+    "cuda": "12.8",
+    "cudnn": 91900,
+    "cuda_available": true
+  },
+  "lock_sha256_after": "d552c2bdd6f11e918f3a43c58ff9a571ee63d00ddbc79cc878378a5447b81379",
+  "pyproject_sha256_after": "753000c39542c81e94f2c06f52b9ad4cc6335bc7f7c2314c677dede58615fb5a",
+  "lockfile_unchanged": true,
+  "pyproject_unchanged": true,
+  "torch_unchanged": true,
+  "all_importable": true
+}

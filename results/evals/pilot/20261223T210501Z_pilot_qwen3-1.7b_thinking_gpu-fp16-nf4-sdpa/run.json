@@ -1,0 +1,79 @@
+{
+  "model": "qwen3-1.7b",
+  "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+  "mode": "thinking",
+  "load_config": "gpu-fp16-nf4-sdpa",
+  "chat_template_kwargs": {
+    "enable_thinking": true
+  },
+  "budgets": {
+    "numeric": [
+      512,
+      2048
+    ],
+    "multiple_choice": [
+      32,
+      1024
+    ],
+    "yes_no": [
+      16,
+      1024
+    ],
+    "instruction_following": [
+      1024,
+      2048
+    ]
+  },
+  "n_requested": 50,
+  "pool": "pilot",
+  "decoding": "sampled (generation_config)",
+  "sampling": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "started_at": "20261223T210501Z",
+  "load_metadata": {
+    "load_time_s": 5.706881800000701,
+    "rss_before_load_mib": 731.68359375,
+    "rss_after_load_mib": 879.8359375,
+    "attn_implementation_actual": "sdpa",
+    "param_dtype_actual": "torch.float16",
+    "footprint_mib": 1265.736572265625,
+    "num_parameters_loaded": 1015931904,
+    "model_allocated_mib": 1350.34619140625,
+    "model_reserved_mib": 2964.0,
+    "loading_peak_allocated_mib": 2538.345703125,
+    "device_placement_module_counts": {
+      "0": 1
+    },
+    "int8_layers": 0,
+    "int4_layers": 196,
+    "vendor_generation_config": {
+      "do_sample": true,
+      "temperature": 0.6,
+      "top_p": 0.95,
+      "top_k": 20
+    }
+  },
+  "code_state": {
+    "commit": "865504fc96bc9ec6c4536f2790633c7ebd65bbcf",
+    "modified_or_untracked": [],
+    "uncommitted_diff_sha256": null,
+    "untracked_file_sha256": {},
+    "loaded_modules_sha256": {
+      "src/llmlab/__init__.py": "378768cd06338a66f0383337ffe26d9933a8d92641cb39722194a1be5b2cfa61",
+      "src/llmlab/evals/__init__.py": "b355ceab5697e6cf1f2e6f31ab7056dc57297c2699f02d0d60f920740b4d992b",
+      "src/llmlab/evals/extract.py": "c8683564467d10cd3eeac86a508bc23d38ae0bcd7da677f42e3da63c07d3a10f",
+      "src/llmlab/evals/ifeval.py": "1cdcc133db8e51992477fccb026c26d277176449d2172cff7be77fab3b3a8308",
+      "src/llmlab/evals/records.py": "366206f0ab2401f17c30c51ef99b429c95c02c16de4f4ed0960ee07607f0a9ca",
+      "src/llmlab/evals/registry.py": "93b7d1271e24c15d77940e373e75738f100e0730867d5214851789c2b7c31a0e",
+      "src/llmlab/loader.py": "4f757e7d74b03ede521412e48cfdf24f19b1e9f71e1d08ce964424388a9f94b9",
+      "src/llmlab/memory.py": "67471d6b643a27986434e706ff9207bd88dfaee663f7074017742f4301436ac4",
+      "src/llmlab/paths.py": "53f69be2cf0e179e362ae00c8aeea884e37c055a74fab8a505ed0fe92ff53f4c",
+      "src/llmlab/provenance.py": "19353215480eb885cd1c3e472912eeb90544c651521763077e3696db2a655e52",
+      "src/llmlab/registry.py": "007eb19f50a2cefb690d50c1de014a9e5c616820a8b0543dfa49769cfac9fdbb",
+      "src/llmlab/telemetry.py": "236239821a7ce7a7417b4f86e5d9e3584bf8351fe1d88909c9a3d91429b4a7c8"
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "n_sessions": 1,
+  "gap_rule_s": 600.0,
+  "note": "Exploratory and unregistered. The registered analysis is unchanged and reported separately.",
+  "sessions": {
+    "0": {
+      "start": "2026-12-21T23:58:05.809000+05:30",
+      "records": 182,
+      "measured": 160
+    }
+  },
+  "conclusion": "no interruption found in this run",
+  "run": "20261221T182801Z_kv_cache_2e_15b_nf4_bc5f80"
+}

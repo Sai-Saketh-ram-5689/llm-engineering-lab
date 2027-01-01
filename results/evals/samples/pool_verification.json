@@ -1,0 +1,63 @@
+{
+  "keys": {
+    "gsm8k": {
+      "split": "test",
+      "revision": "740312add88f781978c0658806c59bc2815b9866",
+      "n_rows": 1319,
+      "error": "PoolError: the confirmatory pool is reserved; it is not evaluated before its protocol is committed"
+    },
+    "arc_easy": {
+      "split": "test",
+      "revision": "210d026faf9955653af8916fad021475a3f00453",
+      "n_rows": 2376,
+      "error": "PoolError: the confirmatory pool is reserved; it is not evaluated before its protocol is committed"
+    },
+    "boolq": {
+      "split": "validation",
+      "revision": "35b264d03638db9f4ce671b711558bf7ff0f80d5",
+      "n_rows": 3270,
+      "error": "PoolError: the confirmatory pool is reserved; it is not evaluated before its protocol is committed"
+    },
+    "ifeval": {
+      "split": "train",
+      "revision": "966cd89545d6b6acfd7638bc708b98261ca58e84",
+      "n_rows": 541,
+      "error": "PoolError: the confirmatory pool is reserved; it is not evaluated before its protocol is committed"
+    }
+  },
+  "problems": [
+    "gsm8k: PoolError: the confirmatory pool is reserved; it is not evaluated before its protocol is committed",
+    "arc_easy: PoolError: the confirmatory pool is reserved; it is not evaluated before its protocol is committed",
+    "boolq: PoolError: the confirmatory pool is reserved; it is not evaluated before its protocol is committed",
+    "ifeval: PoolError: the confirmatory pool is reserved; it is not evaluated before its protocol is committed"
+  ],
+  "verify_all": {
+    "n_entries": 1480,
+    "counts": {
+      "arc_easy": {
+        "dev": 20,
+        "pilot": 50,
+        "confirmatory": 300
+      },
+      "boolq": {
+        "dev": 20,
+        "pilot": 50,
+        "confirmatory": 300
+      },
+      "gsm8k": {
+        "dev": 20,
+        "pilot": 50,
+        "confirmatory": 300
+      },
+      "ifeval": {
+        "dev": 20,
+        "pilot": 50,
+        "confirmatory": 300
+      }
+    },
+    "overlaps": [],
+    "ok": true
+  },
+  "cross_pool_overlaps": [],
+  "all_ok": false
+}

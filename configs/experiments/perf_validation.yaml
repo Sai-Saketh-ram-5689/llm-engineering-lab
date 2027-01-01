@@ -1,0 +1,28 @@
+# Phase 2 small end-to-end validation run (exploratory).
+# Purpose: verify the framework produces complete, internally consistent
+# records with a locally cached model. Not a confirmatory experiment; with
+# 3 repetitions per condition, no p90/p95 or bootstrap CI is reported.
+experiment: inference_performance
+name: perf_validation
+seed: 42
+models:
+  - qwen2.5-0.5b-instruct
+load_configs:
+  - {precision: fp16, quantization: none, device: gpu, attn_implementation: sdpa}
+  - {precision: fp16, quantization: nf4, device: gpu, attn_implementation: sdpa}
+workload:
+  input_tokens: [128, 512]
+  output_tokens: [32]
+  batch_sizes: [1]
+  use_cache: [true]
+  decoding: {do_sample: false}
+  force_output_length: true
+protocol:
+  repetitions: 3
+  warmup_runs: 2
+  cold_start_probe: true
+  randomize_trial_order: true
+  randomize_group_order: true
+telemetry:
+  enabled: true
+  interval_ms: 100

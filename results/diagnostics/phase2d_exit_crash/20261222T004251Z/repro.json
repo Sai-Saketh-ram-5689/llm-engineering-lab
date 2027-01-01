@@ -1,0 +1,77 @@
+{
+ "versions": {
+  "python": "3.12.12",
+  "torch": "2.11.0+cu128",
+  "torch_cuda": "12.8",
+  "cudnn": 91900,
+  "device": "NVIDIA GeForce RTX 3050 Laptop GPU"
+ },
+ "results": [
+  {
+   "variant": "collect_unpatched",
+   "rep": 0,
+   "exit_code": 3221225477,
+   "hex": "0xc0000005",
+   "seconds": 63.0,
+   "printed_done": false,
+   "stderr_tail": [
+    "C:\\Users\\gvsak\\ai-engineering-portfolio\\llm-engineering-lab\\.venv\\Lib\\site-packages\\torch\\profiler\\profiler.py:224: UserWarning: Warning: Profiler clears events at the end of each cycle.Only events from the current cycle will be reported.To keep events across cycles, set acc_events=True.",
+    "  _warn_once("
+   ]
+  },
+  {
+   "variant": "collect_unpatched",
+   "rep": 1,
+   "exit_code": 3221225477,
+   "hex": "0xc0000005",
+   "seconds": 66.0,
+   "printed_done": false,
+   "stderr_tail": [
+    "C:\\Users\\gvsak\\ai-engineering-portfolio\\llm-engineering-lab\\.venv\\Lib\\site-packages\\torch\\profiler\\profiler.py:224: UserWarning: Warning: Profiler clears events at the end of each cycle.Only events from the current cycle will be reported.To keep events across cycles, set acc_events=True.",
+    "  _warn_once("
+   ]
+  },
+  {
+   "variant": "collect_without_profile_stage",
+   "rep": 0,
+   "exit_code": 0,
+   "hex": "0x0",
+   "seconds": 48.8,
+   "printed_done": false,
+   "stderr_tail": []
+  },
+  {
+   "variant": "collect_without_profile_stage",
+   "rep": 1,
+   "exit_code": 0,
+   "hex": "0x0",
+   "seconds": 48.9,
+   "printed_done": false,
+   "stderr_tail": []
+  },
+  {
+   "variant": "collect_without_timing_blocks",
+   "rep": 0,
+   "exit_code": 3221225477,
+   "hex": "0xc0000005",
+   "seconds": 33.4,
+   "printed_done": false,
+   "stderr_tail": [
+    "C:\\Users\\gvsak\\ai-engineering-portfolio\\llm-engineering-lab\\.venv\\Lib\\site-packages\\torch\\profiler\\profiler.py:224: UserWarning: Warning: Profiler clears events at the end of each cycle.Only events from the current cycle will be reported.To keep events across cycles, set acc_events=True.",
+    "  _warn_once("
+   ]
+  },
+  {
+   "variant": "collect_without_timing_blocks",
+   "rep": 1,
+   "exit_code": 3221225477,
+   "hex": "0xc0000005",
+   "seconds": 30.3,
+   "printed_done": false,
+   "stderr_tail": [
+    "C:\\Users\\gvsak\\ai-engineering-portfolio\\llm-engineering-lab\\.venv\\Lib\\site-packages\\torch\\profiler\\profiler.py:224: UserWarning: Warning: Profiler clears events at the end of each cycle.Only events from the current cycle will be reported.To keep events across cycles, set acc_events=True.",
+    "  _warn_once("
+   ]
+  }
+ ]
+}

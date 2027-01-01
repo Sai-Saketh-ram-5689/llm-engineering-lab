@@ -109,6 +109,8 @@ Analysis: [docs/quantization_analysis.md](docs/quantization_analysis.md)
 The smaller model wins on AI/ML questions (80% vs 40%). Ten questions per category is too few to read much into a
 single category.
 
+> **Interpretation note (added in the audit).** Five of the six Qwen 1.5B AI/ML "failures" are the correct option letter followed by the option text, for example `C. Quantization`. A post-hoc lenient multiple-choice extraction gives Qwen 1.5B 90% on AI/ML and 80% overall. Qwen 0.5B is unchanged at 46%. The AI/ML contrast in this table therefore reflects formatting behaviour more than knowledge. The strict scores above remain the reported results. See [docs/repository_audit.md](docs/repository_audit.md) (finding A6).
+
 ![Model quality comparison](reports/figures/07_model_quality_comparison.png)
 ![Accuracy versus memory](reports/figures/08_accuracy_vs_memory.png)
 
@@ -173,13 +175,46 @@ speedup 1.06×, range 0.72× to 1.86×, and 4 of 20 runs were slower with the ca
 Files ending in `_summary.csv` hold per-category aggregates. Files ending in `_memory.csv` hold load-time memory.
 Files with `_validation` in the name come from short smoke runs (`--validation`), not the reported results.
 
+## Research platform (in progress)
+
+The repository is being extended into a reproducible, hardware-aware evaluation platform (`src/llmlab`). Status by phase, with implemented, tested and executed kept separate, is in [docs/implementation_status.md](docs/implementation_status.md). Live progress is in [RESEARCH_PROGRESS.md](RESEARCH_PROGRESS.md).
+
+| Component | What it provides |
+|---|---|
+| Model registry ([configs/models.yaml](configs/models.yaml)) | 19 Hub-verified models with pinned commit SHAs, licenses and architecture fields |
+| Loader | FP32/FP16/BF16, INT8/NF4/NF4-DQ, GPU/CPU/offload, offline loading at the pinned revision |
+| Memory estimator | Weight memory model validated against historical allocations (≤ 1.1% error in 6 of 7 configurations) |
+| Performance runner | TTFT, TPOT, raw ITL, prefill/decode/E2E throughput, peak VRAM, 100 ms NVML telemetry (clocks, power, clock-event reasons), GPU energy per token, cold/warm separation, capacity mode |
+| Tracking | Append-only run directories, immutable manifests (hardware, software, git commit), resume, automatic validation |
+| Statistics | Sample-size-gated percentiles, t and bootstrap CIs, McNemar, paired permutation tests, Holm correction |
+
+```bash
+uv sync
+uv run llmlab env                      # hardware / software / git snapshot
+uv run llmlab models list              # registry, cache state, weight estimates
+uv run llmlab models check qwen3-4b --quantization nf4 --context 4096
+uv run llmlab perf run --config configs/experiments/perf_validation.yaml
+uv run llmlab summarize results/runs/<run_id>
+uv run llmlab history verify           # historical evidence integrity
+```
+
+### Platform documentation
+
+- [Repository audit](docs/repository_audit.md)
+- [Research roadmap](docs/research_roadmap.md)
+- [Experimental protocol](docs/experimental_protocol.md)
+- [Research questions and hypotheses](docs/research_questions.md)
+- [Hardware constraints](docs/hardware_constraints.md)
+- [Implementation status](docs/implementation_status.md)
+
 ## Reproduce
 
 ### Without a GPU: check the analysis
 
 ```bash
-# 27 unit tests for the dataset and scorers (standard library only)
-python -m unittest discover -s tests -v
+# CPU-only unit tests. Tests that need a GPU or optional libraries skip themselves.
+pip install "numpy>=2" "pyyaml>=6" "psutil>=7"
+PYTHONPATH=src python -m unittest discover -s tests -v
 
 # Regenerate all 10 figures from the committed CSVs
 uv run --no-project --with pandas --with matplotlib python reports/generate_figures.py
@@ -244,13 +279,16 @@ nvidia-smi --query-gpu=timestamp,temperature.gpu,utilization.gpu,memory.used,pow
 
 ```text
 llm-engineering-lab/
+├── configs/        pinned model and dataset registries, YAML experiment definitions
 ├── src/            benchmark scripts (inference, throughput, KV cache, TTFT, context, quantization, comparison)
+│   └── llmlab/     research framework (registry, loader, telemetry, statistics, tracking, evaluation, CLI)
+├── scripts/        overnight driver, test runner and verification tools
 ├── evaluation/     dataset builder, deterministic scorers, evaluation runner
 ├── datasets/       50-question evaluation set (JSONL)
-├── results/        raw CSV results for every experiment
+├── results/        raw CSV results, append-only framework runs, evaluation records, historical checksums
 ├── reports/        figure generation script and the 10 figures
-├── docs/           written analysis per experiment
-├── tests/          unit tests for the dataset and scorers
+├── docs/           written analysis per experiment, protocols, audits
+├── tests/          unit tests for the scorers, framework, protocols and data integrity
 ├── run_profiled_benchmark.ps1   runs a benchmark with nvidia-smi GPU telemetry (Windows)
 └── .github/        CI: syntax check and unit tests on every push
 ```
@@ -266,6 +304,9 @@ llm-engineering-lab/
 - Strict scoring can reject correct answers that include extra explanation. Validation-mode questions overlap with
   the full dataset.
 - Python output prediction does not measure general code generation.
+- `results/randomized_fp16.csv` is byte-identical to the profiled session file, so the original randomized run was
+  overwritten (audit finding A1). Figure 1 therefore compares the sequential baseline with the profiled session.
+- Historical runs did not record AC power state, Windows power mode or model revisions.
 
 ## Roadmap
 

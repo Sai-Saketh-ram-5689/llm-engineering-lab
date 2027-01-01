@@ -1,0 +1,14 @@
+{
+  "quarantined": {
+    "20261221T174655Z_kv_cache_2e_05b_fp16_e0e8a1": {
+      "reason": "Overlapped in time with another identical Phase 2E process on the same GPU (launched 2026-12-21T17:46:47Z and 17:47:25Z; both terminated by hand). Timing is contaminated by GPU contention; status never finalized. See docs/integrity/2026-12-21_phase2e_concurrent_launch.md",
+      "excluded_from": ["resume", "confirmatory analysis"],
+      "registered": "2026-12-21"
+    },
+    "20261221T174730Z_kv_cache_2e_05b_fp16_64e827": {
+      "reason": "Overlapped in time with another identical Phase 2E process on the same GPU, including one warm-up timeout caused by the contention. Timing is contaminated; status never finalized. See docs/integrity/2026-12-21_phase2e_concurrent_launch.md",
+      "excluded_from": ["resume", "confirmatory analysis"],
+      "registered": "2026-12-21"
+    }
+  }
+}

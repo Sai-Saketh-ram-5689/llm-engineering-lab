@@ -1,0 +1,18 @@
+{
+  "planned_trials": 180,
+  "measured_records": 180,
+  "completed_trials": 180,
+  "missing_trials": 0,
+  "missing_trial_keys": [],
+  "not_run_after_capacity_oom": 0,
+  "duplicate_trial_keys": [],
+  "load_failures": 0,
+  "issues": [],
+  "valid": true,
+  "complete": true,
+  "raw_checksums": {
+    "manifest.json": "20a044e49f670b6b6bb851dd0079296a3bf7d3643e798208ca5da6bc2969d2fb",
+    "trials.jsonl": "b4b79ee42971d04eb6737366e00ff73b28511f4b1107949f7bd504dbe4dcab00",
+    "telemetry.csv": "746d86513c1b6aff506fb992189239f3837aa237c5b26c97c72283f917e5463d"
+  }
+}

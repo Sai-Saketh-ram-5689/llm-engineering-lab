@@ -1,0 +1,83 @@
+{"t": "2026-12-19T08:43:46Z", "event": "sequence_start", "phases": ["2B", "2B-profile", "2C", "2E"]}
+{"t": "2026-12-19T08:43:48Z", "event": "gate_passed", "phase": "2B", "start_temp_limit_c": 60, "disk_free_gib": 25.36, "ram_available_gib": 2.58, "gpu_temp_c": 47, "ac_power": true}
+{"t": "2026-12-19T08:43:48Z", "event": "step_start", "phase": "2B", "cmd": "uv run llmlab perf run --config configs/experiments/confirm_batch_scaling_s1.yaml --manual vendor_performance_mode=HP OMEN Command Center running; profile not inspected --manual background_workload=VS Code, Chrome (idle), Claude Code session; no other GPU compute"}
+{"t": "2026-12-19T08:56:47Z", "event": "step_end", "phase": "2B", "target": "configs/experiments/confirm_batch_scaling_s1.yaml", "exit_code": 0, "minutes": 13.0, "disk_free_gib": 24.95, "ram_available_gib": 3.32, "gpu_temp_c": 70, "ac_power": true}
+{"t": "2026-12-19T08:56:47Z", "event": "idle_gap_wait", "phase": "2B", "seconds": 600}
+{"t": "2026-12-19T09:06:48Z", "event": "gate_passed", "phase": "2B", "start_temp_limit_c": 60, "disk_free_gib": 25.35, "ram_available_gib": 3.18, "gpu_temp_c": 43, "ac_power": true}
+{"t": "2026-12-19T09:06:48Z", "event": "step_start", "phase": "2B", "cmd": "uv run llmlab perf run --config configs/experiments/confirm_batch_scaling_s2.yaml --manual vendor_performance_mode=HP OMEN Command Center running; profile not inspected --manual background_workload=VS Code, Chrome (idle), Claude Code session; no other GPU compute"}
+{"t": "2026-12-19T09:24:32Z", "event": "step_end", "phase": "2B", "target": "configs/experiments/confirm_batch_scaling_s2.yaml", "exit_code": 0, "minutes": 17.7, "disk_free_gib": 23.62, "ram_available_gib": 3.2, "gpu_temp_c": 60, "ac_power": true}
+{"t": "2026-12-19T09:24:32Z", "event": "idle_gap_wait", "phase": "2B", "seconds": 600}
+{"t": "2026-12-19T09:34:34Z", "event": "gate_passed", "phase": "2B", "start_temp_limit_c": 60, "disk_free_gib": 24.59, "ram_available_gib": 3.43, "gpu_temp_c": 48, "ac_power": true}
+{"t": "2026-12-19T09:34:34Z", "event": "step_start", "phase": "2B", "cmd": "uv run llmlab perf run --config configs/experiments/confirm_batch_scaling_s3.yaml --manual vendor_performance_mode=HP OMEN Command Center running; profile not inspected --manual background_workload=VS Code, Chrome (idle), Claude Code session; no other GPU compute"}
+{"t": "2026-12-19T09:51:06Z", "event": "step_end", "phase": "2B", "target": "configs/experiments/confirm_batch_scaling_s3.yaml", "exit_code": 0, "minutes": 16.5, "disk_free_gib": 24.64, "ram_available_gib": 3.56, "gpu_temp_c": 67, "ac_power": true}
+{"t": "2026-12-19T09:51:06Z", "event": "idle_gap_wait", "phase": "2B-profile", "seconds": 300}
+{"t": "2026-12-19T09:56:08Z", "event": "gate_passed", "phase": "2B-profile", "start_temp_limit_c": 60, "disk_free_gib": 24.93, "ram_available_gib": 2.94, "gpu_temp_c": 41, "ac_power": true}
+{"t": "2026-12-19T09:56:08Z", "event": "step_start", "phase": "2B-profile", "cmd": "uv run python -m llmlab.diagnostics.decode_profile --out C:\\Users\\gvsak\\ai-engineering-portfolio\\llm-engineering-lab\\results\\diagnostics\\phase2b_profile_20261219T095608Z"}
+{"t": "2026-12-19T10:06:40Z", "event": "step_end", "phase": "2B-profile", "target": "phase2b_profile", "exit_code": 0, "minutes": 10.5, "disk_free_gib": 25.13, "ram_available_gib": 4.28, "gpu_temp_c": 49, "ac_power": true}
+{"t": "2026-12-19T10:06:40Z", "event": "idle_gap_wait", "phase": "2C", "seconds": 300}
+{"t": "2026-12-19T10:11:41Z", "event": "gate_passed", "phase": "2C", "start_temp_limit_c": 60, "disk_free_gib": 25.19, "ram_available_gib": 2.58, "gpu_temp_c": 46, "ac_power": true}
+{"t": "2026-12-19T10:11:41Z", "event": "step_start", "phase": "2C", "cmd": "uv run llmlab perf run --config configs/experiments/oversub_context_2c.yaml --manual vendor_performance_mode=HP OMEN Command Center running; profile not inspected --manual background_workload=VS Code, Chrome (idle), Claude Code session; no other GPU compute"}
+{"t": "2026-12-19T10:11:54Z", "event": "step_end", "phase": "2C", "target": "configs/experiments/oversub_context_2c.yaml", "exit_code": 6, "minutes": 0.2, "disk_free_gib": 25.19, "ram_available_gib": 2.76, "gpu_temp_c": 48, "ac_power": false}
+{"t": "2026-12-19T10:11:54Z", "event": "sequence_stopped", "phase": "2C", "exit_code": 6}
+{"t": "2026-12-21T16:31:50Z", "event": "sequence_start", "phases": ["2C", "2E"]}
+{"t": "2026-12-21T16:31:52Z", "event": "gate_passed", "phase": "2C", "start_temp_limit_c": 60, "disk_free_gib": 42.25, "ram_available_gib": 2.85, "gpu_temp_c": 49, "ac_power": true}
+{"t": "2026-12-21T16:31:52Z", "event": "step_start", "phase": "2C", "cmd": "uv run llmlab perf run --config configs/experiments/oversub_context_2c.yaml --manual vendor_performance_mode=HP OMEN Command Center running; profile not inspected --manual background_workload=VS Code, Chrome (idle), Claude Code session; no other GPU compute"}
+{"t": "2026-12-21T17:07:54Z", "event": "step_end", "phase": "2C", "target": "configs/experiments/oversub_context_2c.yaml", "exit_code": 0, "minutes": 36.0, "disk_free_gib": 41.38, "ram_available_gib": 7.11, "gpu_temp_c": 56, "ac_power": true}
+{"t": "2026-12-21T17:07:54Z", "event": "idle_gap_wait", "phase": "2E", "seconds": 300}
+{"t": "2026-12-21T17:12:55Z", "event": "gate_passed", "phase": "2E", "start_temp_limit_c": 60, "disk_free_gib": 41.17, "ram_available_gib": 6.54, "gpu_temp_c": 43, "ac_power": true}
+{"t": "2026-12-21T17:12:55Z", "event": "step_start", "phase": "2E", "cmd": "uv run llmlab perf run --config configs/experiments/kv_cache_2e_05b_fp16.yaml --manual vendor_performance_mode=HP OMEN Command Center running; profile not inspected --manual background_workload=VS Code, Chrome (idle), Claude Code session; no other GPU compute"}
+{"t": "2026-12-21T17:24:44Z", "event": "step_end", "phase": "2E", "target": "configs/experiments/kv_cache_2e_05b_fp16.yaml", "exit_code": 6, "minutes": 11.8, "disk_free_gib": 41.14, "ram_available_gib": 6.06, "gpu_temp_c": 66, "ac_power": false}
+{"t": "2026-12-21T17:24:44Z", "event": "sequence_stopped", "phase": "2E", "exit_code": 6}
+{"t": "2026-12-21T17:46:47Z", "event": "sequence_start", "phases": ["2E"]}
+{"t": "2026-12-21T17:46:48Z", "event": "gate_passed", "phase": "2E", "start_temp_limit_c": 60, "disk_free_gib": 41.08, "ram_available_gib": 3.62, "gpu_temp_c": 45, "ac_power": true}
+{"t": "2026-12-21T17:46:48Z", "event": "step_start", "phase": "2E", "cmd": "uv run llmlab perf run --config configs/experiments/kv_cache_2e_05b_fp16.yaml --manual vendor_performance_mode=HP OMEN Command Center running; profile not inspected --manual background_workload=VS Code, Chrome (idle), Claude Code session; no other GPU compute"}
+{"t": "2026-12-21T17:47:25Z", "event": "sequence_start", "phases": ["2E"]}
+{"t": "2026-12-21T17:47:25Z", "event": "gate_passed", "phase": "2E", "start_temp_limit_c": 60, "disk_free_gib": 41.08, "ram_available_gib": 2.66, "gpu_temp_c": 60, "ac_power": true}
+{"t": "2026-12-21T17:47:25Z", "event": "step_start", "phase": "2E", "cmd": "uv run llmlab perf run --config configs/experiments/kv_cache_2e_05b_fp16.yaml --manual vendor_performance_mode=HP OMEN Command Center running; profile not inspected --manual background_workload=VS Code, Chrome (idle), Claude Code session; no other GPU compute"}
+{"t": "2026-12-21T18:06:39Z", "event": "sequence_start", "phases": ["2E"]}
+{"t": "2026-12-21T18:06:40Z", "event": "gate_passed", "phase": "2E", "start_temp_limit_c": 60, "disk_free_gib": 40.83, "ram_available_gib": 3.5, "gpu_temp_c": 47, "ac_power": true}
+{"t": "2026-12-21T18:06:40Z", "event": "step_start", "phase": "2E", "cmd": "uv run llmlab perf run --config configs/experiments/kv_cache_2e_05b_fp16.yaml --resume C:\\Users\\gvsak\\ai-engineering-portfolio\\llm-engineering-lab\\results\\runs\\20261221T171306Z_kv_cache_2e_05b_fp16_723a5a --manual vendor_performance_mode=HP OMEN Command Center running; profile not inspected --manual background_workload=VS Code, Chrome (idle), Claude Code session; no other GPU compute"}
+{"t": "2026-12-21T18:22:54Z", "event": "step_end", "phase": "2E", "target": "configs/experiments/kv_cache_2e_05b_fp16.yaml", "exit_code": 0, "minutes": 16.2, "disk_free_gib": 40.75, "ram_available_gib": 3.65, "gpu_temp_c": 69, "ac_power": true}
+{"t": "2026-12-21T18:22:54Z", "event": "idle_gap_wait", "phase": "2E", "seconds": 300}
+{"t": "2026-12-21T18:27:54Z", "event": "gate_passed", "phase": "2E", "start_temp_limit_c": 60, "disk_free_gib": 38.43, "ram_available_gib": 4.22, "gpu_temp_c": 44, "ac_power": true}
+{"t": "2026-12-21T18:27:54Z", "event": "step_start", "phase": "2E", "cmd": "uv run llmlab perf run --config configs/experiments/kv_cache_2e_15b_nf4.yaml --manual vendor_performance_mode=HP OMEN Command Center running; profile not inspected --manual background_workload=VS Code, Chrome (idle), Claude Code session; no other GPU compute"}
+{"t": "2026-12-21T19:17:06Z", "event": "step_end", "phase": "2E", "target": "configs/experiments/kv_cache_2e_15b_nf4.yaml", "exit_code": 0, "minutes": 49.2, "disk_free_gib": 37.57, "ram_available_gib": 4.21, "gpu_temp_c": 73, "ac_power": true}
+{"t": "2026-12-21T19:17:06Z", "event": "sequence_end"}
+{"t": "2026-12-21T19:17:49Z", "event": "gate_passed", "phase": "collect_2DF", "start_temp_limit_c": 60, "disk_free_gib": 37.57, "ram_available_gib": 4.23, "gpu_temp_c": 56, "ac_power": true}
+{"t": "2026-12-22T01:27:29Z", "event": "gate_passed", "phase": "cal_2H", "start_temp_limit_c": 60, "disk_free_gib": 36.05, "ram_available_gib": 4.38, "gpu_temp_c": 44, "ac_power": true}
+{"t": "2026-12-22T01:29:26Z", "event": "idle_gap_wait", "phase": "mon_2H", "seconds": 183}
+{"t": "2026-12-22T01:32:30Z", "event": "gate_passed", "phase": "mon_2H", "start_temp_limit_c": 60, "disk_free_gib": 36.05, "ram_available_gib": 4.55, "gpu_temp_c": 41, "ac_power": true}
+{"t": "2026-12-23T17:52:46Z", "event": "gate_passed", "phase": "mon_2H", "start_temp_limit_c": 60, "disk_free_gib": 22.89, "ram_available_gib": 3.45, "gpu_temp_c": 50, "ac_power": true}
+{"t": "2026-12-23T19:00:56Z", "event": "gate_passed", "phase": "smoke_qwen3-0.6b", "start_temp_limit_c": 60, "disk_free_gib": 20.48, "ram_available_gib": 5.48, "gpu_temp_c": 50, "ac_power": true}
+{"t": "2026-12-23T19:01:52Z", "event": "idle_gap_wait", "phase": "smoke_smollm2-360m-instruct", "seconds": 244}
+{"t": "2026-12-23T19:05:57Z", "event": "gate_passed", "phase": "smoke_smollm2-360m-instruct", "start_temp_limit_c": 60, "disk_free_gib": 23.62, "ram_available_gib": 5.56, "gpu_temp_c": 41, "ac_power": true}
+{"t": "2026-12-23T19:10:11Z", "event": "idle_gap_wait", "phase": "smoke_qwen3-1.7b", "seconds": 46}
+{"t": "2026-12-23T19:10:59Z", "event": "gate_passed", "phase": "smoke_qwen3-1.7b", "start_temp_limit_c": 60, "disk_free_gib": 19.83, "ram_available_gib": 5.37, "gpu_temp_c": 46, "ac_power": true}
+{"t": "2026-12-23T19:12:03Z", "event": "gate_passed", "phase": "tests_gpu", "start_temp_limit_c": 60, "disk_free_gib": 19.82, "ram_available_gib": 5.82, "gpu_temp_c": 48, "ac_power": true}
+{"t": "2026-12-23T19:12:25Z", "event": "idle_gap_wait", "phase": "mon_2H_clean", "seconds": 300}
+{"t": "2026-12-23T19:17:27Z", "event": "gate_passed", "phase": "mon_2H_clean", "start_temp_limit_c": 60, "disk_free_gib": 19.82, "ram_available_gib": 5.59, "gpu_temp_c": 40, "ac_power": true}
+{"t": "2026-12-23T20:24:23Z", "event": "idle_gap_wait", "phase": "numerics_2df", "seconds": 265}
+{"t": "2026-12-23T20:28:50Z", "event": "gate_passed", "phase": "numerics_2df", "start_temp_limit_c": 60, "disk_free_gib": 19.65, "ram_available_gib": 5.59, "gpu_temp_c": 42, "ac_power": true}
+{"t": "2026-12-23T20:28:53Z", "event": "idle_gap_wait", "phase": "pilot_qwen2.5-0.5b-instruct_none", "seconds": 299}
+{"t": "2026-12-23T20:33:54Z", "event": "gate_passed", "phase": "pilot_qwen2.5-0.5b-instruct_none", "start_temp_limit_c": 60, "disk_free_gib": 19.64, "ram_available_gib": 5.16, "gpu_temp_c": 41, "ac_power": true}
+{"t": "2026-12-23T20:34:03Z", "event": "idle_gap_wait", "phase": "pilot_smollm2-360m-instruct_none", "seconds": 300}
+{"t": "2026-12-23T20:39:04Z", "event": "gate_passed", "phase": "pilot_smollm2-360m-instruct_none", "start_temp_limit_c": 60, "disk_free_gib": 19.63, "ram_available_gib": 5.21, "gpu_temp_c": 38, "ac_power": true}
+{"t": "2026-12-23T20:39:11Z", "event": "idle_gap_wait", "phase": "pilot_qwen3-0.6b_none_think-off", "seconds": 300}
+{"t": "2026-12-23T20:44:13Z", "event": "gate_passed", "phase": "pilot_qwen3-0.6b_none_think-off", "start_temp_limit_c": 60, "disk_free_gib": 19.63, "ram_available_gib": 5.26, "gpu_temp_c": 38, "ac_power": true}
+{"t": "2026-12-23T20:44:21Z", "event": "idle_gap_wait", "phase": "pilot_qwen2.5-1.5b-instruct_nf4", "seconds": 300}
+{"t": "2026-12-23T20:49:22Z", "event": "gate_passed", "phase": "pilot_qwen2.5-1.5b-instruct_nf4", "start_temp_limit_c": 60, "disk_free_gib": 19.63, "ram_available_gib": 5.11, "gpu_temp_c": 38, "ac_power": true}
+{"t": "2026-12-23T20:49:34Z", "event": "idle_gap_wait", "phase": "pilot_qwen3-1.7b_nf4_think-off", "seconds": 300}
+{"t": "2026-12-23T20:54:35Z", "event": "gate_passed", "phase": "pilot_qwen3-1.7b_nf4_think-off", "start_temp_limit_c": 60, "disk_free_gib": 19.62, "ram_available_gib": 5.57, "gpu_temp_c": 38, "ac_power": true}
+{"t": "2026-12-23T20:54:48Z", "event": "idle_gap_wait", "phase": "pilot_qwen3-0.6b_none_think-on", "seconds": 300}
+{"t": "2026-12-23T20:59:49Z", "event": "gate_passed", "phase": "pilot_qwen3-0.6b_none_think-on", "start_temp_limit_c": 60, "disk_free_gib": 19.61, "ram_available_gib": 5.62, "gpu_temp_c": 37, "ac_power": true}
+{"t": "2026-12-23T20:59:57Z", "event": "idle_gap_wait", "phase": "pilot_qwen3-1.7b_nf4_think-on", "seconds": 300}
+{"t": "2026-12-23T21:04:59Z", "event": "gate_passed", "phase": "pilot_qwen3-1.7b_nf4_think-on", "start_temp_limit_c": 60, "disk_free_gib": 19.61, "ram_available_gib": 5.6, "gpu_temp_c": 37, "ac_power": true}
+{"t": "2026-12-30T17:27:34Z", "event": "gate_passed", "phase": "numerics_2df", "start_temp_limit_c": 60, "disk_free_gib": 54.35, "ram_available_gib": 1.11, "gpu_temp_c": 60, "ac_power": true}
+{"t": "2026-12-30T18:30:01Z", "event": "idle_gap_wait", "phase": "pilot_qwen2.5-0.5b-instruct_none", "seconds": 300}
+{"t": "2026-12-30T18:35:03Z", "event": "gate_passed", "phase": "pilot_qwen2.5-0.5b-instruct_none", "start_temp_limit_c": 60, "disk_free_gib": 48.56, "ram_available_gib": 1.94, "gpu_temp_c": 45, "ac_power": true}
+{"t": "2026-12-30T19:20:05Z", "event": "gate_passed", "phase": "pilot_smollm2-360m-instruct_none", "start_temp_limit_c": 60, "disk_free_gib": 48.33, "ram_available_gib": 2.37, "gpu_temp_c": 44, "ac_power": true}
+{"t": "2026-12-30T20:05:06Z", "event": "gate_passed", "phase": "pilot_qwen3-0.6b_none_think-off", "start_temp_limit_c": 60, "disk_free_gib": 49.96, "ram_available_gib": 0.88, "gpu_temp_c": 46, "ac_power": true}
+{"t": "2026-12-30T20:50:08Z", "event": "gate_passed", "phase": "pilot_qwen2.5-1.5b-instruct_nf4", "start_temp_limit_c": 60, "disk_free_gib": 47.77, "ram_available_gib": 2.51, "gpu_temp_c": 44, "ac_power": true}
+{"t": "2026-12-30T21:35:10Z", "event": "gate_passed", "phase": "pilot_qwen3-1.7b_nf4_think-off", "start_temp_limit_c": 60, "disk_free_gib": 47.86, "ram_available_gib": 1.95, "gpu_temp_c": 46, "ac_power": true}
+{"t": "2026-12-30T22:20:11Z", "event": "gate_passed", "phase": "pilot_qwen3-0.6b_none_think-on", "start_temp_limit_c": 60, "disk_free_gib": 48.95, "ram_available_gib": 1.72, "gpu_temp_c": 45, "ac_power": true}
+{"t": "2026-12-30T23:05:13Z", "event": "gate_passed", "phase": "pilot_qwen3-1.7b_nf4_think-on", "start_temp_limit_c": 60, "disk_free_gib": 48.33, "ram_available_gib": 0.87, "gpu_temp_c": 52, "ac_power": true}

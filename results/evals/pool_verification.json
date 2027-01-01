@@ -1,0 +1,119 @@
+{
+  "seed": 2026121950,
+  "pool_sizes_registered": {
+    "dev": 20,
+    "pilot": 50,
+    "confirmatory": 300
+  },
+  "datasets": {
+    "gsm8k": {
+      "split": "test",
+      "revision": "740312add88f781978c0658806c59bc2815b9866",
+      "n_total": 1319,
+      "rows_sha256": "048b3d633c9dbc9092b811621176a17a998b112684f6baff9a819f80bb726373",
+      "file_sha256": [
+        "main/test-00000-of-00001.parquet:ee7b8da9e381df27b9e3f7758a159ab2bdaa4dbaa910546cbbc47e0cb44e4f59"
+      ],
+      "created_at": "2026-12-23T20:24:22+00:00",
+      "pool_counts": {
+        "dev": 20,
+        "pilot": 50,
+        "confirmatory": 300
+      },
+      "pool_digests": {
+        "dev": "7e2115ad28233b267304",
+        "pilot": "93e79663df34f7c55d80",
+        "confirmatory": "a1baefffcee3122528de"
+      },
+      "within_key_overlap": [],
+      "confirmatory_reserved": true
+    },
+    "arc_easy": {
+      "split": "test",
+      "revision": "210d026faf9955653af8916fad021475a3f00453",
+      "n_total": 2376,
+      "rows_sha256": "aa02cfe33f57059a675c72e81addac0d374c8942cee48b850de44c21114451eb",
+      "file_sha256": [
+        "ARC-Easy/test-00000-of-00001.parquet:4160597d618ae851c7eb04e281574f3f654776216ac6b6641588d64527b47177"
+      ],
+      "created_at": "2026-12-23T20:24:22+00:00",
+      "pool_counts": {
+        "dev": 20,
+        "pilot": 50,
+        "confirmatory": 300
+      },
+      "pool_digests": {
+        "dev": "fd7f3de676129fc83f5b",
+        "pilot": "ba7a7879d81529d8f337",
+        "confirmatory": "3e73f9e0ea88bca7fcc4"
+      },
+      "within_key_overlap": [],
+      "confirmatory_reserved": true
+    },
+    "boolq": {
+      "split": "validation",
+      "revision": "35b264d03638db9f4ce671b711558bf7ff0f80d5",
+      "n_total": 3270,
+      "rows_sha256": "3f0c6f81397e8409271fae13bec3be5cce20f4bca46aa04cb01a54b8a662b6a3",
+      "file_sha256": [
+        "data/validation-00000-of-00001.parquet:52355d11524b4b874a9b9dcc278feb10f672d52c4f4eff9872e695ede59820f8"
+      ],
+      "created_at": "2026-12-23T20:24:22+00:00",
+      "pool_counts": {
+        "dev": 20,
+        "pilot": 50,
+        "confirmatory": 300
+      },
+      "pool_digests": {
+        "dev": "e138a74d6a8b9f019b24",
+        "pilot": "bd60bd408b3d645a5268",
+        "confirmatory": "470da8066725091276c3"
+      },
+      "within_key_overlap": [],
+      "confirmatory_reserved": true
+    },
+    "ifeval": {
+      "split": "train",
+      "revision": "966cd89545d6b6acfd7638bc708b98261ca58e84",
+      "n_total": 541,
+      "rows_sha256": "c26389b891ea7e3fea8334158b93da808745b47208d73f4cb944ecb9419d7d16",
+      "file_sha256": [
+        "ifeval_input_data.jsonl:6a85310ca8ce15eff755aa08a3a4ff931c7e273e7515ebb3c492ea85fd8288f2"
+      ],
+      "created_at": "2026-12-23T20:24:22+00:00",
+      "pool_counts": {
+        "dev": 20,
+        "pilot": 50,
+        "confirmatory": 300
+      },
+      "pool_digests": {
+        "dev": "9794a8f5e4f9933a3167",
+        "pilot": "7c7007b32f966212a8fd",
+        "confirmatory": "c2c1192eda6dc0d8e979"
+      },
+      "within_key_overlap": [],
+      "confirmatory_reserved": true
+    }
+  },
+  "files_ignored": [
+    "pool_verification.json"
+  ],
+  "manifest_files": [
+    "arc_easy.json",
+    "boolq.json",
+    "gsm8k.json",
+    "ifeval.json"
+  ],
+  "attention_backend": null,
+  "n_entries": 1480,
+  "cross_pool_overlaps": [],
+  "problems": [],
+  "all_ok": true,
+  "freeze": {
+    "gsm8k": "already frozen",
+    "arc_easy": "already frozen",
+    "boolq": "already frozen",
+    "ifeval": "already frozen"
+  },
+  "confirmatory_items_evaluated": {}
+}

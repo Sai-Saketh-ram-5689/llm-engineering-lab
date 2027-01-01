@@ -1,0 +1,2246 @@
+{
+ "dataset": "boolq",
+ "split": "validation",
+ "revision": "35b264d03638db9f4ce671b711558bf7ff0f80d5",
+ "n_total": 3270,
+ "rows_sha256": "3f0c6f81397e8409271fae13bec3be5cce20f4bca46aa04cb01a54b8a662b6a3",
+ "file_sha256": [
+  "data/validation-00000-of-00001.parquet:52355d11524b4b874a9b9dcc278feb10f672d52c4f4eff9872e695ede59820f8"
+ ],
+ "seed": 2026121950,
+ "seed_rule": "SEED + crc32(dataset key)",
+ "pool_sizes": {
+  "dev": 20,
+  "pilot": 50,
+  "confirmatory": 300
+ },
+ "created_at": "2026-12-23T20:24:22+00:00",
+ "pools": {
+  "dev": [
+   {
+    "index": 2519,
+    "item_id": "boolq:2519",
+    "fingerprint": "3ebcca4733e1c2ccd7fc",
+    "passage": "a1c8882c81dd9651ab42"
+   },
+   {
+    "index": 1811,
+    "item_id": "boolq:1811",
+    "fingerprint": "8a39a7165408230c586c",
+    "passage": "6263b74754825389e7d0"
+   },
+   {
+    "index": 1348,
+    "item_id": "boolq:1348",
+    "fingerprint": "a913e9d629ff81e7833a",
+    "passage": "9e3520eec1e8d484974b"
+   },
+   {
+    "index": 2171,
+    "item_id": "boolq:2171",
+    "fingerprint": "25a840adab950cf32f48",
+    "passage": "ceb5d66a6ee912c67335"
+   },
+   {
+    "index": 2079,
+    "item_id": "boolq:2079",
+    "fingerprint": "eb9cf867a92f8d867b57",
+    "passage": "8a803f47b45474221ebb"
+   },
+   {
+    "index": 3262,
+    "item_id": "boolq:3262",
+    "fingerprint": "730d8b54d3b192180600",
+    "passage": "02818dfe756f2c4cd2c9"
+   },
+   {
+    "index": 3123,
+    "item_id": "boolq:3123",
+    "fingerprint": "7b678e340040fa54bcd1",
+    "passage": "db683184783b2eb64633"
+   },
+   {
+    "index": 1258,
+    "item_id": "boolq:1258",
+    "fingerprint": "9c069fce4f03e26b15b0",
+    "passage": "6715aa879394ce4a8bae"
+   },
+   {
+    "index": 59,
+    "item_id": "boolq:59",
+    "fingerprint": "0f6fe1810da72ccf9e69",
+    "passage": "f7398ac58fca47f4176c"
+   },
+   {
+    "index": 833,
+    "item_id": "boolq:833",
+    "fingerprint": "2be30f7aef0e39df03db",
+    "passage": "b6c1cbec9a22b1e6f3fa"
+   },
+   {
+    "index": 906,
+    "item_id": "boolq:906",
+    "fingerprint": "e45a296f6723c992dd6a",
+    "passage": "607a941f92f5999753d7"
+   },
+   {
+    "index": 920,
+    "item_id": "boolq:920",
+    "fingerprint": "6b3e9364e9fc44610d76",
+    "passage": "44b0cb4e896e684e16f9"
+   },
+   {
+    "index": 2587,
+    "item_id": "boolq:2587",
+    "fingerprint": "73f370bb882f535238d2",
+    "passage": "cfb394ad3b9ad1f5ba5b"
+   },
+   {
+    "index": 2732,
+    "item_id": "boolq:2732",
+    "fingerprint": "f31956376fe88d9cf349",
+    "passage": "369cd51652cc48b81f66"
+   },
+   {
+    "index": 2511,
+    "item_id": "boolq:2511",
+    "fingerprint": "35e346110e5cc0d1d0b9",
+    "passage": "ad81c1b2e241bcf16e65"
+   },
+   {
+    "index": 666,
+    "item_id": "boolq:666",
+    "fingerprint": "aa3d74a6dd47c2b152a9",
+    "passage": "a612fa332e6c8a0a03ce"
+   },
+   {
+    "index": 127,
+    "item_id": "boolq:127",
+    "fingerprint": "73b4d01534f5ea7eb396",
+    "passage": "adaac0fbded75c4e435f"
+   },
+   {
+    "index": 702,
+    "item_id": "boolq:702",
+    "fingerprint": "e8efdb793b162463f352",
+    "passage": "6f2b68e1fb6684b1ff58"
+   },
+   {
+    "index": 2283,
+    "item_id": "boolq:2283",
+    "fingerprint": "6c9052b85a02469a3d74",
+    "passage": "b0147524a9df63b5a20b"
+   },
+   {
+    "index": 422,
+    "item_id": "boolq:422",
+    "fingerprint": "bb07d573849dc5037238",
+    "passage": "d824a0f9821f6071941e"
+   }
+  ],
+  "pilot": [
+   {
+    "index": 2611,
+    "item_id": "boolq:2611",
+    "fingerprint": "22760700d9beb71d78ef",
+    "passage": "2ab4a1ab9884605388eb"
+   },
+   {
+    "index": 2261,
+    "item_id": "boolq:2261",
+    "fingerprint": "4af2dab008d9da7a8aea",
+    "passage": "ec0c3abb33fc076c9045"
+   },
+   {
+    "index": 1203,
+    "item_id": "boolq:1203",
+    "fingerprint": "66730b7961fcfb790113",
+    "passage": "e5c7d0a02af07be0155e"
+   },
+   {
+    "index": 2031,
+    "item_id": "boolq:2031",
+    "fingerprint": "7961bdc2ddfd5bee3add",
+    "passage": "f012caae0f6b100d0070"
+   },
+   {
+    "index": 2985,
+    "item_id": "boolq:2985",
+    "fingerprint": "c72dfa47516e09d38b18",
+    "passage": "eb1be5a968b7f2c86d83"
+   },
+   {
+    "index": 1010,
+    "item_id": "boolq:1010",
+    "fingerprint": "440a333df66991e3a7b6",
+    "passage": "a35220f7e49b5325d3a5"
+   },
+   {
+    "index": 1412,
+    "item_id": "boolq:1412",
+    "fingerprint": "5a41bf558272a4191858",
+    "passage": "a95f7091759b8ea5444f"
+   },
+   {
+    "index": 200,
+    "item_id": "boolq:200",
+    "fingerprint": "1ee80828cc89bb4680ef",
+    "passage": "613984661150461e8a23"
+   },
+   {
+    "index": 925,
+    "item_id": "boolq:925",
+    "fingerprint": "ade6f958a20cb4e97568",
+    "passage": "307942b7f57dafaa9434"
+   },
+   {
+    "index": 245,
+    "item_id": "boolq:245",
+    "fingerprint": "76805d11846914e58749",
+    "passage": "25a68881682f0985af89"
+   },
+   {
+    "index": 2711,
+    "item_id": "boolq:2711",
+    "fingerprint": "bc19318609f2ba66e2a2",
+    "passage": "ee71f062cfa160d86a3a"
+   },
+   {
+    "index": 636,
+    "item_id": "boolq:636",
+    "fingerprint": "d76a9ab3f7b8d899ba0f",
+    "passage": "c1713fc0f845f121df90"
+   },
+   {
+    "index": 3257,
+    "item_id": "boolq:3257",
+    "fingerprint": "79e0b0766e7347d58a21",
+    "passage": "e290af8e241c18d5e50d"
+   },
+   {
+    "index": 1322,
+    "item_id": "boolq:1322",
+    "fingerprint": "8c6c2b54f92663d55b6a",
+    "passage": "968243503ea51479b2d1"
+   },
+   {
+    "index": 2333,
+    "item_id": "boolq:2333",
+    "fingerprint": "81be89b2e7e4944c078c",
+    "passage": "36a2f8d9774a51665146"
+   },
+   {
+    "index": 1747,
+    "item_id": "boolq:1747",
+    "fingerprint": "654a11cdcd0d1bd646a2",
+    "passage": "70cba455496b94975434"
+   },
+   {
+    "index": 1428,
+    "item_id": "boolq:1428",
+    "fingerprint": "6d19c44dc86810ce3aa4",
+    "passage": "145509ebbbc9a83cbe9d"
+   },
+   {
+    "index": 2882,
+    "item_id": "boolq:2882",
+    "fingerprint": "fe4a42b060e78858fa9d",
+    "passage": "c6e340829599232f7203"
+   },
+   {
+    "index": 2010,
+    "item_id": "boolq:2010",
+    "fingerprint": "9e6520521d8473ba9e6e",
+    "passage": "c2c967535673655d5a79"
+   },
+   {
+    "index": 1796,
+    "item_id": "boolq:1796",
+    "fingerprint": "426431f6179c767139e7",
+    "passage": "e6ebb7d2ee437140a8c3"
+   },
+   {
+    "index": 1784,
+    "item_id": "boolq:1784",
+    "fingerprint": "d449831a7fe82e90f760",
+    "passage": "3a1edea2c4085e0f5e97"
+   },
+   {
+    "index": 312,
+    "item_id": "boolq:312",
+    "fingerprint": "167f2378536a3ba56e5b",
+    "passage": "84957aa71ac449047f9d"
+   },
+   {
+    "index": 2196,
+    "item_id": "boolq:2196",
+    "fingerprint": "8759f1cb27e1601d1f13",
+    "passage": "87b424c05b47fb52db1f"
+   },
+   {
+    "index": 332,
+    "item_id": "boolq:332",
+    "fingerprint": "c638c81ec93d430ed986",
+    "passage": "fd89f2fbd21094d49c2b"
+   },
+   {
+    "index": 3061,
+    "item_id": "boolq:3061",
+    "fingerprint": "2ddfe9480a65ac120713",
+    "passage": "7f8619d695b6b74fb190"
+   },
+   {
+    "index": 1334,
+    "item_id": "boolq:1334",
+    "fingerprint": "850778dbe9103e233eee",
+    "passage": "0cefd03399ac7090a7af"
+   },
+   {
+    "index": 1085,
+    "item_id": "boolq:1085",
+    "fingerprint": "df4e3530d593983fd59e",
+    "passage": "72ce3943c0b10a8fb63b"
+   },
+   {
+    "index": 902,
+    "item_id": "boolq:902",
+    "fingerprint": "6ef33fe3bdf8f975a64b",
+    "passage": "054c4f600899d4243d7f"
+   },
+   {
+    "index": 3245,
+    "item_id": "boolq:3245",
+    "fingerprint": "024ad5f84991a6a2b2a5",
+    "passage": "c9fce2be927a516249bd"
+   },
+   {
+    "index": 1025,
+    "item_id": "boolq:1025",
+    "fingerprint": "2d4bb1700d13bfc28dfe",
+    "passage": "b6b1054bd3c6a255be44"
+   },
+   {
+    "index": 2023,
+    "item_id": "boolq:2023",
+    "fingerprint": "a5853eccfdde731e47e2",
+    "passage": "7768ffc5753765aa2661"
+   },
+   {
+    "index": 122,
+    "item_id": "boolq:122",
+    "fingerprint": "14695cb3c3c2954a2b4c",
+    "passage": "689c46db538ab5374923"
+   },
+   {
+    "index": 1087,
+    "item_id": "boolq:1087",
+    "fingerprint": "fe652a19f00aba29408b",
+    "passage": "f2b2dc3d40e497d249a1"
+   },
+   {
+    "index": 699,
+    "item_id": "boolq:699",
+    "fingerprint": "4de4b5ee6b7505d9f794",
+    "passage": "1006d544c78d7f5c5fba"
+   },
+   {
+    "index": 2520,
+    "item_id": "boolq:2520",
+    "fingerprint": "f1b5b7cee693f2ba913f",
+    "passage": "d02fef7175aa66482d2b"
+   },
+   {
+    "index": 2162,
+    "item_id": "boolq:2162",
+    "fingerprint": "6e58eefac8ab14016446",
+    "passage": "aa0d4be627892dbaf07f"
+   },
+   {
+    "index": 2042,
+    "item_id": "boolq:2042",
+    "fingerprint": "ea9013f979a91969cdea",
+    "passage": "bf49478b13a23c864805"
+   },
+   {
+    "index": 207,
+    "item_id": "boolq:207",
+    "fingerprint": "d34a7bc1ac2b9bd08103",
+    "passage": "55ecbc67d5a1fe9096b7"
+   },
+   {
+    "index": 2106,
+    "item_id": "boolq:2106",
+    "fingerprint": "6c26a8c69ea6d768cab8",
+    "passage": "e0d6aca9895e28a264da"
+   },
+   {
+    "index": 1718,
+    "item_id": "boolq:1718",
+    "fingerprint": "afab46f505582c66f4e7",
+    "passage": "5d6276a921f01df34311"
+   },
+   {
+    "index": 2083,
+    "item_id": "boolq:2083",
+    "fingerprint": "4b88a1f44f389dac3fba",
+    "passage": "13c212a1712052994345"
+   },
+   {
+    "index": 3003,
+    "item_id": "boolq:3003",
+    "fingerprint": "b3beb5b4a3f754ec9b35",
+    "passage": "e96b72d6ee10b9c4234e"
+   },
+   {
+    "index": 1723,
+    "item_id": "boolq:1723",
+    "fingerprint": "535e060da532f3e9cc83",
+    "passage": "de1f91074c906b22ee98"
+   },
+   {
+    "index": 1360,
+    "item_id": "boolq:1360",
+    "fingerprint": "675c3828fd0a789d2c42",
+    "passage": "c7a2b21f522efa302714"
+   },
+   {
+    "index": 2334,
+    "item_id": "boolq:2334",
+    "fingerprint": "97121b96a47bfda18845",
+    "passage": "384faa5095c330568d69"
+   },
+   {
+    "index": 805,
+    "item_id": "boolq:805",
+    "fingerprint": "06b956d769057f15ba78",
+    "passage": "23a5d6fa6b8ce8f1a6a8"
+   },
+   {
+    "index": 468,
+    "item_id": "boolq:468",
+    "fingerprint": "43b86b0a8f30a900e5dd",
+    "passage": "cfb394ad3b9ad1f5ba5b"
+   },
+   {
+    "index": 1661,
+    "item_id": "boolq:1661",
+    "fingerprint": "a3c75cd6b3380d63d735",
+    "passage": "7684e32d294941cba236"
+   },
+   {
+    "index": 2236,
+    "item_id": "boolq:2236",
+    "fingerprint": "1c278100f5c03d3e7c7c",
+    "passage": "ee3df6c5a284d7df1592"
+   },
+   {
+    "index": 2344,
+    "item_id": "boolq:2344",
+    "fingerprint": "e8d0237805078baeca83",
+    "passage": "9f8630f7923bc3cef18c"
+   }
+  ],
+  "confirmatory": [
+   {
+    "index": 1540,
+    "item_id": "boolq:1540",
+    "fingerprint": "c2dcd9c5b32c03eccfe5",
+    "passage": "56f5a76fb0ff329dec63"
+   },
+   {
+    "index": 1574,
+    "item_id": "boolq:1574",
+    "fingerprint": "e23b4f6ff6bd10bfff2d",
+    "passage": "90229adca1e2809f43d9"
+   },
+   {
+    "index": 1442,
+    "item_id": "boolq:1442",
+    "fingerprint": "c460d86911df7ff80fdf",
+    "passage": "7835b1ed862f6289b688"
+   },
+   {
+    "index": 1050,
+    "item_id": "boolq:1050",
+    "fingerprint": "fd11c237c60bc3716b72",
+    "passage": "2c77f4ab1458156418e5"
+   },
+   {
+    "index": 143,
+    "item_id": "boolq:143",
+    "fingerprint": "1ac513b52ff639b4612d",
+    "passage": "f0e0209cdb139c9b0c9f"
+   },
+   {
+    "index": 2386,
+    "item_id": "boolq:2386",
+    "fingerprint": "60b14611e29ef141feac",
+    "passage": "b32df2f4bb3a3aedf7e7"
+   },
+   {
+    "index": 2701,
+    "item_id": "boolq:2701",
+    "fingerprint": "0d012453415773b5554e",
+    "passage": "b9e15ee85c9e4d00968e"
+   },
+   {
+    "index": 963,
+    "item_id": "boolq:963",
+    "fingerprint": "a63d80db0e032df51f66",
+    "passage": "a5c8b0450ede4a6764b1"
+   },
+   {
+    "index": 2272,
+    "item_id": "boolq:2272",
+    "fingerprint": "64bf1cbae89c0464e505",
+    "passage": "1df851fd8a2677d9b18e"
+   },
+   {
+    "index": 2686,
+    "item_id": "boolq:2686",
+    "fingerprint": "d10555b5f6fd9e4614df",
+    "passage": "0e29c88bcf7d4c3e1930"
+   },
+   {
+    "index": 1270,
+    "item_id": "boolq:1270",
+    "fingerprint": "9d48e81f5ff1b78d5421",
+    "passage": "5ceba8dfffc63271c784"
+   },
+   {
+    "index": 1829,
+    "item_id": "boolq:1829",
+    "fingerprint": "6ef53668d5566450323f",
+    "passage": "d691427fdd1fe65bba17"
+   },
+   {
+    "index": 2821,
+    "item_id": "boolq:2821",
+    "fingerprint": "e5c4320b3ef8053147b0",
+    "passage": "d8c76c3dd7a96b4c9e00"
+   },
+   {
+    "index": 1497,
+    "item_id": "boolq:1497",
+    "fingerprint": "e578b48cc491cc238cd5",
+    "passage": "9d75af471d9d6061c00d"
+   },
+   {
+    "index": 2588,
+    "item_id": "boolq:2588",
+    "fingerprint": "16e81d3da791d77528d7",
+    "passage": "898d1e484a7a01aeae2c"
+   },
+   {
+    "index": 1219,
+    "item_id": "boolq:1219",
+    "fingerprint": "852469ada239a66cfdf3",
+    "passage": "37f4e56ee6b8449a612f"
+   },
+   {
+    "index": 622,
+    "item_id": "boolq:622",
+    "fingerprint": "1b7cea3d8a4a6f06961f",
+    "passage": "7043a72e58e3d7153ad2"
+   },
+   {
+    "index": 1685,
+    "item_id": "boolq:1685",
+    "fingerprint": "bc34175a4dc23dce3a0b",
+    "passage": "8e254717aac1651fe6fc"
+   },
+   {
+    "index": 1937,
+    "item_id": "boolq:1937",
+    "fingerprint": "890361246674620b0649",
+    "passage": "b922afe9a3d99535ea33"
+   },
+   {
+    "index": 356,
+    "item_id": "boolq:356",
+    "fingerprint": "bb280a7aa5670546044c",
+    "passage": "80568dddce81a882a229"
+   },
+   {
+    "index": 1786,
+    "item_id": "boolq:1786",
+    "fingerprint": "d4bf6ea04f6204de4d73",
+    "passage": "0c839bc5df8022e613a4"
+   },
+   {
+    "index": 2781,
+    "item_id": "boolq:2781",
+    "fingerprint": "5f25a6aa36bb40bb3ed4",
+    "passage": "90d8be4271249c5cefc8"
+   },
+   {
+    "index": 2540,
+    "item_id": "boolq:2540",
+    "fingerprint": "5cea1b7f2c358ddfbcc6",
+    "passage": "756349bdfe70379985fe"
+   },
+   {
+    "index": 2756,
+    "item_id": "boolq:2756",
+    "fingerprint": "1654ff59409e130ec02c",
+    "passage": "fa135109d25165ade290"
+   },
+   {
+    "index": 731,
+    "item_id": "boolq:731",
+    "fingerprint": "899f2b7aa829bfb632a9",
+    "passage": "8778dd8deefed2768159"
+   },
+   {
+    "index": 1401,
+    "item_id": "boolq:1401",
+    "fingerprint": "1fcd13a181c3239107d0",
+    "passage": "5b788bf2bd868da9d884"
+   },
+   {
+    "index": 2244,
+    "item_id": "boolq:2244",
+    "fingerprint": "4750fb3447017ee829cc",
+    "passage": "d4be6840929639ea2f99"
+   },
+   {
+    "index": 2239,
+    "item_id": "boolq:2239",
+    "fingerprint": "7234e705364ad4927c54",
+    "passage": "7cd7d2be2cb76ebb8b2a"
+   },
+   {
+    "index": 2467,
+    "item_id": "boolq:2467",
+    "fingerprint": "ea921fed29484436fe67",
+    "passage": "8c4ade36e1817130459a"
+   },
+   {
+    "index": 1310,
+    "item_id": "boolq:1310",
+    "fingerprint": "548c067386a0df56e415",
+    "passage": "dd52f0f76df884942ca4"
+   },
+   {
+    "index": 912,
+    "item_id": "boolq:912",
+    "fingerprint": "cc578232e70e39a446d7",
+    "passage": "1a3249d03c209d0831c4"
+   },
+   {
+    "index": 1541,
+    "item_id": "boolq:1541",
+    "fingerprint": "bec5189cea505fe720f7",
+    "passage": "1c1036bab37ce28a840b"
+   },
+   {
+    "index": 3207,
+    "item_id": "boolq:3207",
+    "fingerprint": "a194e6ac1b746edd722a",
+    "passage": "5c906026a451523e3d13"
+   },
+   {
+    "index": 1912,
+    "item_id": "boolq:1912",
+    "fingerprint": "2a42282fd04525f21677",
+    "passage": "d8c76c3dd7a96b4c9e00"
+   },
+   {
+    "index": 2555,
+    "item_id": "boolq:2555",
+    "fingerprint": "157dddf01abe5ac17350",
+    "passage": "9e2d5b5f18d78fd669a7"
+   },
+   {
+    "index": 872,
+    "item_id": "boolq:872",
+    "fingerprint": "fcc6a6108e941f0d8206",
+    "passage": "ffba660b4fcad06f7f53"
+   },
+   {
+    "index": 976,
+    "item_id": "boolq:976",
+    "fingerprint": "b6c751852e66ce9b8e73",
+    "passage": "303836541b080e549eb4"
+   },
+   {
+    "index": 2445,
+    "item_id": "boolq:2445",
+    "fingerprint": "2fd5decf9fd7b1f1fe04",
+    "passage": "46d47ed9a284d981d186"
+   },
+   {
+    "index": 2926,
+    "item_id": "boolq:2926",
+    "fingerprint": "2d8046ce360f888456f9",
+    "passage": "ef3ab45186722c34214f"
+   },
+   {
+    "index": 1921,
+    "item_id": "boolq:1921",
+    "fingerprint": "42e9505bf680208e17e1",
+    "passage": "0ca0c5caf217844138e3"
+   },
+   {
+    "index": 1341,
+    "item_id": "boolq:1341",
+    "fingerprint": "e10559acd6289bab1bc8",
+    "passage": "17e015d797cb6404cb00"
+   },
+   {
+    "index": 1731,
+    "item_id": "boolq:1731",
+    "fingerprint": "1a80d475d5638e38f7f2",
+    "passage": "b298fc1b2de774b7559e"
+   },
+   {
+    "index": 1834,
+    "item_id": "boolq:1834",
+    "fingerprint": "f5bfe194a1abd870dfba",
+    "passage": "af15372a7f62c37dfa4a"
+   },
+   {
+    "index": 2602,
+    "item_id": "boolq:2602",
+    "fingerprint": "0c8d928fd5a8f51b0c8c",
+    "passage": "c2277f484d59ef9c91c2"
+   },
+   {
+    "index": 1727,
+    "item_id": "boolq:1727",
+    "fingerprint": "79f1fe8c2f5a3418920a",
+    "passage": "7bed4b756cdd396313f8"
+   },
+   {
+    "index": 423,
+    "item_id": "boolq:423",
+    "fingerprint": "fb585be6e17254c0e1ee",
+    "passage": "fc2f9dc507c4eb0c1a56"
+   },
+   {
+    "index": 1078,
+    "item_id": "boolq:1078",
+    "fingerprint": "5ed3e04b6c3ffcdd9277",
+    "passage": "d716b0bf88186a3b421a"
+   },
+   {
+    "index": 2506,
+    "item_id": "boolq:2506",
+    "fingerprint": "8a63377b0b9fb7be4e6a",
+    "passage": "b2f218e763e507b3b5f3"
+   },
+   {
+    "index": 477,
+    "item_id": "boolq:477",
+    "fingerprint": "69360ccfeb00e42d4f79",
+    "passage": "0412f343ab9bda480f98"
+   },
+   {
+    "index": 2666,
+    "item_id": "boolq:2666",
+    "fingerprint": "c61ebc10c8e20ed2768f",
+    "passage": "4ed18d99e2793544a6d4"
+   },
+   {
+    "index": 2996,
+    "item_id": "boolq:2996",
+    "fingerprint": "3ec1b059755561e90a8d",
+    "passage": "219d88a726439935f65d"
+   },
+   {
+    "index": 695,
+    "item_id": "boolq:695",
+    "fingerprint": "98f752443ce7826480bb",
+    "passage": "a676bdc24807c61d632f"
+   },
+   {
+    "index": 2142,
+    "item_id": "boolq:2142",
+    "fingerprint": "16aaaee7f46bc12d691d",
+    "passage": "fbb43a783a4362ec4f46"
+   },
+   {
+    "index": 665,
+    "item_id": "boolq:665",
+    "fingerprint": "8f26cbcd1d04c9e4c999",
+    "passage": "856a1849ecdd1b67ae13"
+   },
+   {
+    "index": 90,
+    "item_id": "boolq:90",
+    "fingerprint": "45189549492a40a45724",
+    "passage": "fc6e350086f2c58fa580"
+   },
+   {
+    "index": 526,
+    "item_id": "boolq:526",
+    "fingerprint": "451cfdb44c2268f38504",
+    "passage": "d82efa8fcfc166b74f9e"
+   },
+   {
+    "index": 2457,
+    "item_id": "boolq:2457",
+    "fingerprint": "7c8a2f433d29ed121585",
+    "passage": "5087e4e5a0d4362907be"
+   },
+   {
+    "index": 633,
+    "item_id": "boolq:633",
+    "fingerprint": "20067e717974b3baf6da",
+    "passage": "900e529b33c9cac08247"
+   },
+   {
+    "index": 1527,
+    "item_id": "boolq:1527",
+    "fingerprint": "49302df1da94439bd895",
+    "passage": "20ad65866464972130ec"
+   },
+   {
+    "index": 405,
+    "item_id": "boolq:405",
+    "fingerprint": "3cdb2d347ab7e9c59b14",
+    "passage": "d4c82c06cdecb27ea090"
+   },
+   {
+    "index": 1363,
+    "item_id": "boolq:1363",
+    "fingerprint": "84e6a77bcae711ce3409",
+    "passage": "6da9758781622fe32541"
+   },
+   {
+    "index": 1528,
+    "item_id": "boolq:1528",
+    "fingerprint": "75c7240e67bd0a52d8ed",
+    "passage": "2665878c14966176d5cb"
+   },
+   {
+    "index": 16,
+    "item_id": "boolq:16",
+    "fingerprint": "9fbb4ef76e9aa26efc79",
+    "passage": "0385f1d87b1a439fb963"
+   },
+   {
+    "index": 1016,
+    "item_id": "boolq:1016",
+    "fingerprint": "1e9b1975053fc76111d0",
+    "passage": "c8fc4d92e7e45ae2a695"
+   },
+   {
+    "index": 1167,
+    "item_id": "boolq:1167",
+    "fingerprint": "31f3f827f6beec926a56",
+    "passage": "0cfbc3a05f962ae35116"
+   },
+   {
+    "index": 2601,
+    "item_id": "boolq:2601",
+    "fingerprint": "fc4e4955a866fa0ab045",
+    "passage": "6c1b5a2fe8d9aabc0927"
+   },
+   {
+    "index": 2217,
+    "item_id": "boolq:2217",
+    "fingerprint": "a78bf0f36dc8ae48ea87",
+    "passage": "bedbb78257f2004033fb"
+   },
+   {
+    "index": 1320,
+    "item_id": "boolq:1320",
+    "fingerprint": "1b05b8286ec9f42ac74b",
+    "passage": "8cf971721fa06a917475"
+   },
+   {
+    "index": 1455,
+    "item_id": "boolq:1455",
+    "fingerprint": "45fe73a402a14799fde9",
+    "passage": "42ef2cc618a9ca373024"
+   },
+   {
+    "index": 2924,
+    "item_id": "boolq:2924",
+    "fingerprint": "3696f9a99464b467cc5b",
+    "passage": "461e6c1f6d9f095c2785"
+   },
+   {
+    "index": 563,
+    "item_id": "boolq:563",
+    "fingerprint": "f3253484a47afbc4865c",
+    "passage": "cc932d5582bc4b1a0b19"
+   },
+   {
+    "index": 1748,
+    "item_id": "boolq:1748",
+    "fingerprint": "8c9d4e42aa9e1ad70df0",
+    "passage": "b3daf411769b42dce21a"
+   },
+   {
+    "index": 1763,
+    "item_id": "boolq:1763",
+    "fingerprint": "9f0edbecff4f4f130e3c",
+    "passage": "351ed53728903b9bdf2e"
+   },
+   {
+    "index": 2025,
+    "item_id": "boolq:2025",
+    "fingerprint": "cd201767dd2fb3b846be",
+    "passage": "397719c8c287f25eef94"
+   },
+   {
+    "index": 2498,
+    "item_id": "boolq:2498",
+    "fingerprint": "6614f0441988acef341c",
+    "passage": "36f89eb1567c5cfefe79"
+   },
+   {
+    "index": 2726,
+    "item_id": "boolq:2726",
+    "fingerprint": "9f176e62630bbfa83445",
+    "passage": "82d86d01061e17019078"
+   },
+   {
+    "index": 1486,
+    "item_id": "boolq:1486",
+    "fingerprint": "313c84581b0f686aceba",
+    "passage": "3d519a8512f433df9314"
+   },
+   {
+    "index": 1767,
+    "item_id": "boolq:1767",
+    "fingerprint": "86db48911e512a7d7d7b",
+    "passage": "1b158b5a3f33a749f47f"
+   },
+   {
+    "index": 2880,
+    "item_id": "boolq:2880",
+    "fingerprint": "934797cac74c57a82227",
+    "passage": "7193f6ff0f5a6221b43a"
+   },
+   {
+    "index": 2086,
+    "item_id": "boolq:2086",
+    "fingerprint": "382525cdba786c4834aa",
+    "passage": "67d1ee078bd246f8b7b1"
+   },
+   {
+    "index": 490,
+    "item_id": "boolq:490",
+    "fingerprint": "47c31ae5e6e81b9276ce",
+    "passage": "fd60853ddab8124b8ec0"
+   },
+   {
+    "index": 2243,
+    "item_id": "boolq:2243",
+    "fingerprint": "fabee674e99d55c86a11",
+    "passage": "cfd1df0a56bd1fdf44c1"
+   },
+   {
+    "index": 1745,
+    "item_id": "boolq:1745",
+    "fingerprint": "3d40585e0970be4dab50",
+    "passage": "3417b980f00476bd9571"
+   },
+   {
+    "index": 1953,
+    "item_id": "boolq:1953",
+    "fingerprint": "55e09e1b1ad9a16d516e",
+    "passage": "5ba95621983419e37cb1"
+   },
+   {
+    "index": 104,
+    "item_id": "boolq:104",
+    "fingerprint": "f5184e9482de1c78676f",
+    "passage": "1056e4b61ec764e7116b"
+   },
+   {
+    "index": 1602,
+    "item_id": "boolq:1602",
+    "fingerprint": "26d74c2d9bdb7ee9b428",
+    "passage": "a948d02f49e1b474444c"
+   },
+   {
+    "index": 3075,
+    "item_id": "boolq:3075",
+    "fingerprint": "998afdc43a4353ffe7e7",
+    "passage": "febf15528e254a834da7"
+   },
+   {
+    "index": 1044,
+    "item_id": "boolq:1044",
+    "fingerprint": "13a5607ebc4b4f4ab60e",
+    "passage": "febf15528e254a834da7"
+   },
+   {
+    "index": 2355,
+    "item_id": "boolq:2355",
+    "fingerprint": "65d7a5c6499c3b93f3fc",
+    "passage": "e355d61af2defa26d664"
+   },
+   {
+    "index": 331,
+    "item_id": "boolq:331",
+    "fingerprint": "b034c00314f02df3d400",
+    "passage": "5be652483d035995e3c8"
+   },
+   {
+    "index": 2014,
+    "item_id": "boolq:2014",
+    "fingerprint": "7ead4b6a1f96e7e6cc49",
+    "passage": "037afd9bfac52661ab46"
+   },
+   {
+    "index": 474,
+    "item_id": "boolq:474",
+    "fingerprint": "d1117c28e881711bc148",
+    "passage": "9cc70d8d7890175a9a1f"
+   },
+   {
+    "index": 1928,
+    "item_id": "boolq:1928",
+    "fingerprint": "3e2dc5e3ac785b72cf86",
+    "passage": "17bee730c0da2a8e6950"
+   },
+   {
+    "index": 1036,
+    "item_id": "boolq:1036",
+    "fingerprint": "bd1cd29d072f2e7b8e04",
+    "passage": "ff001159108f32cd5da7"
+   },
+   {
+    "index": 1987,
+    "item_id": "boolq:1987",
+    "fingerprint": "2b08b5478235a454f34f",
+    "passage": "7620c0d7799c09cd8b39"
+   },
+   {
+    "index": 1017,
+    "item_id": "boolq:1017",
+    "fingerprint": "63b44523b60bf4093eb1",
+    "passage": "22b1f0061fd2dfc2b677"
+   },
+   {
+    "index": 483,
+    "item_id": "boolq:483",
+    "fingerprint": "0e43ab7ace5e188194f1",
+    "passage": "d071f9a3c0d5b5b3f1f6"
+   },
+   {
+    "index": 679,
+    "item_id": "boolq:679",
+    "fingerprint": "ccd4cfb5f42ed50ef407",
+    "passage": "025c2a3e423191e33597"
+   },
+   {
+    "index": 2922,
+    "item_id": "boolq:2922",
+    "fingerprint": "e701532e585115721132",
+    "passage": "9977a8ee07e078cce3a3"
+   },
+   {
+    "index": 201,
+    "item_id": "boolq:201",
+    "fingerprint": "eee5c4d1c6c84f99fa72",
+    "passage": "5747ec1ad73cabe0f0e6"
+   },
+   {
+    "index": 324,
+    "item_id": "boolq:324",
+    "fingerprint": "590acebf3f57d200e0a5",
+    "passage": "e5071b534c7131987877"
+   },
+   {
+    "index": 1798,
+    "item_id": "boolq:1798",
+    "fingerprint": "b557d69881f9acaa94e1",
+    "passage": "2b22432e555924dcd314"
+   },
+   {
+    "index": 1821,
+    "item_id": "boolq:1821",
+    "fingerprint": "c5f82f9e61c483765320",
+    "passage": "6add0f2c72b375f76d44"
+   },
+   {
+    "index": 1266,
+    "item_id": "boolq:1266",
+    "fingerprint": "a7906c6d2750daab98af",
+    "passage": "ceb5d66a6ee912c67335"
+   },
+   {
+    "index": 255,
+    "item_id": "boolq:255",
+    "fingerprint": "756d9c758edbf4c3f7d7",
+    "passage": "8a380b3e61bafa5b787e"
+   },
+   {
+    "index": 1872,
+    "item_id": "boolq:1872",
+    "fingerprint": "762cbe03f3bc4f59d9db",
+    "passage": "42dada1aa9e800b6ddb6"
+   },
+   {
+    "index": 596,
+    "item_id": "boolq:596",
+    "fingerprint": "2fdb11c79add4a54d8e9",
+    "passage": "39a76f8496a5bcc28cfe"
+   },
+   {
+    "index": 1405,
+    "item_id": "boolq:1405",
+    "fingerprint": "7034075025ebc8e4c95a",
+    "passage": "643823f3657369af0fdb"
+   },
+   {
+    "index": 2906,
+    "item_id": "boolq:2906",
+    "fingerprint": "aa57346a6b02b1ab1452",
+    "passage": "8d32f0e95ccbaab6fd85"
+   },
+   {
+    "index": 169,
+    "item_id": "boolq:169",
+    "fingerprint": "ef55c252f3f7703d9c6b",
+    "passage": "9075bf081c113091ee61"
+   },
+   {
+    "index": 2517,
+    "item_id": "boolq:2517",
+    "fingerprint": "b26d63287785b4fb3c41",
+    "passage": "d999489b47bcd52b6131"
+   },
+   {
+    "index": 2466,
+    "item_id": "boolq:2466",
+    "fingerprint": "8d176472ac147eebf29e",
+    "passage": "63e41222086c8096a265"
+   },
+   {
+    "index": 1766,
+    "item_id": "boolq:1766",
+    "fingerprint": "3680ec082a43837b8706",
+    "passage": "5f95dfd54e33d06b3917"
+   },
+   {
+    "index": 2443,
+    "item_id": "boolq:2443",
+    "fingerprint": "3eeb4449ddc23c062f2f",
+    "passage": "00c54e0a9cda66e11183"
+   },
+   {
+    "index": 1004,
+    "item_id": "boolq:1004",
+    "fingerprint": "58e31ac3e4da995ee8bd",
+    "passage": "b222c0d4eeba68633979"
+   },
+   {
+    "index": 1484,
+    "item_id": "boolq:1484",
+    "fingerprint": "bc0b4f0895838aff9cae",
+    "passage": "e985cafe5cfbb3978fca"
+   },
+   {
+    "index": 3202,
+    "item_id": "boolq:3202",
+    "fingerprint": "36b3ebb40e040e564936",
+    "passage": "ab31c9190e1b228e4047"
+   },
+   {
+    "index": 1807,
+    "item_id": "boolq:1807",
+    "fingerprint": "a04eb817da99e5e27d22",
+    "passage": "950c020f3e1f49d937f1"
+   },
+   {
+    "index": 403,
+    "item_id": "boolq:403",
+    "fingerprint": "9745a487fbeb3352594b",
+    "passage": "e2662166cd17d666d659"
+   },
+   {
+    "index": 2936,
+    "item_id": "boolq:2936",
+    "fingerprint": "f9844ad83f4e864ff0c1",
+    "passage": "26fe47835d14478cbdab"
+   },
+   {
+    "index": 3184,
+    "item_id": "boolq:3184",
+    "fingerprint": "9c7c6481d57a26ae5085",
+    "passage": "f4335f480786787ed3f7"
+   },
+   {
+    "index": 2953,
+    "item_id": "boolq:2953",
+    "fingerprint": "832b490fa6a1d21b68d5",
+    "passage": "e58ad235630d8a2e5f0f"
+   },
+   {
+    "index": 2139,
+    "item_id": "boolq:2139",
+    "fingerprint": "ec3a0e78a163528c47a6",
+    "passage": "3de29983f1afdb47f129"
+   },
+   {
+    "index": 3191,
+    "item_id": "boolq:3191",
+    "fingerprint": "fa62ddda5acfdca73ea5",
+    "passage": "59e18e5eef0e620cb315"
+   },
+   {
+    "index": 281,
+    "item_id": "boolq:281",
+    "fingerprint": "bad7695392d6773dd73c",
+    "passage": "c8d029980addf9a20ce5"
+   },
+   {
+    "index": 3208,
+    "item_id": "boolq:3208",
+    "fingerprint": "adde73fccc22d55153f2",
+    "passage": "2168c3adf1448fb52db1"
+   },
+   {
+    "index": 2621,
+    "item_id": "boolq:2621",
+    "fingerprint": "d2f72f118062ab14afa3",
+    "passage": "c49dcaeefd1445779fdd"
+   },
+   {
+    "index": 1976,
+    "item_id": "boolq:1976",
+    "fingerprint": "cd232b0c94ac7486db3c",
+    "passage": "273f4fd63f516897daca"
+   },
+   {
+    "index": 2276,
+    "item_id": "boolq:2276",
+    "fingerprint": "452b6c351dc9456cda91",
+    "passage": "3e948ff4a2323d91361e"
+   },
+   {
+    "index": 34,
+    "item_id": "boolq:34",
+    "fingerprint": "cddced948459fc10c182",
+    "passage": "a709ba70272dab6536a5"
+   },
+   {
+    "index": 1664,
+    "item_id": "boolq:1664",
+    "fingerprint": "a7b72df3ba9c9617af1e",
+    "passage": "ab2397ae94f653bdaa17"
+   },
+   {
+    "index": 1547,
+    "item_id": "boolq:1547",
+    "fingerprint": "1189f8fc15b854ee6456",
+    "passage": "4c713f63ccf0b344ea33"
+   },
+   {
+    "index": 2927,
+    "item_id": "boolq:2927",
+    "fingerprint": "7f416ca8bf0f6ce09027",
+    "passage": "d66487f78215f4a62f01"
+   },
+   {
+    "index": 2562,
+    "item_id": "boolq:2562",
+    "fingerprint": "241fda50bbec57f9b40a",
+    "passage": "c282b0b5b3de5867068b"
+   },
+   {
+    "index": 552,
+    "item_id": "boolq:552",
+    "fingerprint": "07ec918fa9150da388d7",
+    "passage": "d4353f43b4d915401b10"
+   },
+   {
+    "index": 3043,
+    "item_id": "boolq:3043",
+    "fingerprint": "165291f5991187b14909",
+    "passage": "c5efe72dd84d5bd60491"
+   },
+   {
+    "index": 2589,
+    "item_id": "boolq:2589",
+    "fingerprint": "90fbb06f2a2bea430874",
+    "passage": "8279254029d97a4b145a"
+   },
+   {
+    "index": 1988,
+    "item_id": "boolq:1988",
+    "fingerprint": "2359a6cc443c76773f01",
+    "passage": "3dbff5b86be4523f7493"
+   },
+   {
+    "index": 1511,
+    "item_id": "boolq:1511",
+    "fingerprint": "96711641bc24cd675cd8",
+    "passage": "0ca0c5caf217844138e3"
+   },
+   {
+    "index": 500,
+    "item_id": "boolq:500",
+    "fingerprint": "4d9868e85c11b72766bf",
+    "passage": "da1204b77533b2e2f487"
+   },
+   {
+    "index": 1637,
+    "item_id": "boolq:1637",
+    "fingerprint": "e17dba14082d3ea5df20",
+    "passage": "c33737c1bbfa8b07ac22"
+   },
+   {
+    "index": 525,
+    "item_id": "boolq:525",
+    "fingerprint": "d015931d512722c15125",
+    "passage": "019f0e3bb464de504d9d"
+   },
+   {
+    "index": 3220,
+    "item_id": "boolq:3220",
+    "fingerprint": "ae358ee722644799cb79",
+    "passage": "a811926a52f7dc65bfc2"
+   },
+   {
+    "index": 2582,
+    "item_id": "boolq:2582",
+    "fingerprint": "03021f230a06c659dc44",
+    "passage": "c68cc6574bca65009d60"
+   },
+   {
+    "index": 3153,
+    "item_id": "boolq:3153",
+    "fingerprint": "ec1707c4d85927260e6c",
+    "passage": "439ecd4dfc55194d2e1d"
+   },
+   {
+    "index": 611,
+    "item_id": "boolq:611",
+    "fingerprint": "b57ba234f9c5ccd92702",
+    "passage": "521ee1d9959ba574353b"
+   },
+   {
+    "index": 2303,
+    "item_id": "boolq:2303",
+    "fingerprint": "aa321cce39e0257d2609",
+    "passage": "68beb34c34265dec04be"
+   },
+   {
+    "index": 1283,
+    "item_id": "boolq:1283",
+    "fingerprint": "4331efbc53882c0849ab",
+    "passage": "84ed6ebb1aeaca419dad"
+   },
+   {
+    "index": 954,
+    "item_id": "boolq:954",
+    "fingerprint": "55c3e4a888105232a27c",
+    "passage": "0b178f8c1bbfa99215cc"
+   },
+   {
+    "index": 1791,
+    "item_id": "boolq:1791",
+    "fingerprint": "d587e33a2707ad14074c",
+    "passage": "a53e87ac8f0d06a4f71f"
+   },
+   {
+    "index": 399,
+    "item_id": "boolq:399",
+    "fingerprint": "5590616df0d96f129213",
+    "passage": "0349d8cc7a2affcec981"
+   },
+   {
+    "index": 2110,
+    "item_id": "boolq:2110",
+    "fingerprint": "3779f59248345e5a5030",
+    "passage": "4f73d04e14653f37c447"
+   },
+   {
+    "index": 3062,
+    "item_id": "boolq:3062",
+    "fingerprint": "e95d1dbaf01ad954f0b7",
+    "passage": "9df82f2487fc3fdbbce5"
+   },
+   {
+    "index": 1040,
+    "item_id": "boolq:1040",
+    "fingerprint": "7aa23bd2ea911d2583f0",
+    "passage": "88532f221524f7db5122"
+   },
+   {
+    "index": 591,
+    "item_id": "boolq:591",
+    "fingerprint": "08bed552214185cca544",
+    "passage": "1554a369781160403021"
+   },
+   {
+    "index": 2328,
+    "item_id": "boolq:2328",
+    "fingerprint": "093b46571327a0593e28",
+    "passage": "0909581e0ecdb787d6de"
+   },
+   {
+    "index": 1606,
+    "item_id": "boolq:1606",
+    "fingerprint": "68e423c1880b6f785bf0",
+    "passage": "6d859f1df28e8d365cbe"
+   },
+   {
+    "index": 573,
+    "item_id": "boolq:573",
+    "fingerprint": "10408e1509c432d92e07",
+    "passage": "8c5ac41bdf0091891618"
+   },
+   {
+    "index": 371,
+    "item_id": "boolq:371",
+    "fingerprint": "a7ab4b4e941a036ea94c",
+    "passage": "d93d0f6f4239ac779b93"
+   },
+   {
+    "index": 1286,
+    "item_id": "boolq:1286",
+    "fingerprint": "1c6c1cd6a3b5c40f0c07",
+    "passage": "b544f41742567a74e7e1"
+   },
+   {
+    "index": 32,
+    "item_id": "boolq:32",
+    "fingerprint": "5fe5fac0d1789232a207",
+    "passage": "b7ae4054950ee6b4e20c"
+   },
+   {
+    "index": 1809,
+    "item_id": "boolq:1809",
+    "fingerprint": "31f261621cec4e0bc3a8",
+    "passage": "7f2bcc4fb6b8daeab86c"
+   },
+   {
+    "index": 2748,
+    "item_id": "boolq:2748",
+    "fingerprint": "5d7782250a5966a0396f",
+    "passage": "55ecbc67d5a1fe9096b7"
+   },
+   {
+    "index": 388,
+    "item_id": "boolq:388",
+    "fingerprint": "e46f2e15596b745b0b5c",
+    "passage": "46d47ed9a284d981d186"
+   },
+   {
+    "index": 2510,
+    "item_id": "boolq:2510",
+    "fingerprint": "f413b5175bb4491a5e5c",
+    "passage": "8ef82978bf5acd5b4b8b"
+   },
+   {
+    "index": 391,
+    "item_id": "boolq:391",
+    "fingerprint": "7148396309bff9defe83",
+    "passage": "23d3b9d40d9a6825735a"
+   },
+   {
+    "index": 663,
+    "item_id": "boolq:663",
+    "fingerprint": "48b3a9f7f72972b6a491",
+    "passage": "c3ef7d9c9e6965d8ef3a"
+   },
+   {
+    "index": 2531,
+    "item_id": "boolq:2531",
+    "fingerprint": "fe146ab9fdfdf605f167",
+    "passage": "e5158585f7a9249b5209"
+   },
+   {
+    "index": 3085,
+    "item_id": "boolq:3085",
+    "fingerprint": "c2fffabcb37f9692a623",
+    "passage": "834cda589773cdbe561b"
+   },
+   {
+    "index": 936,
+    "item_id": "boolq:936",
+    "fingerprint": "a6abf38f7b1c445a5be2",
+    "passage": "e5c8ddc82685c8c04509"
+   },
+   {
+    "index": 1271,
+    "item_id": "boolq:1271",
+    "fingerprint": "03d3badfe3bbc5e06593",
+    "passage": "61c8f5cb70e5e3a6facf"
+   },
+   {
+    "index": 2583,
+    "item_id": "boolq:2583",
+    "fingerprint": "a8d65e2ba6eb8ee197d5",
+    "passage": "efa62240faa4878a325b"
+   },
+   {
+    "index": 532,
+    "item_id": "boolq:532",
+    "fingerprint": "4d79aeac618d357d6893",
+    "passage": "7a5542405ecabcb0acd7"
+   },
+   {
+    "index": 2287,
+    "item_id": "boolq:2287",
+    "fingerprint": "5554edc75d83851249a8",
+    "passage": "04147a0e160794bf1466"
+   },
+   {
+    "index": 1844,
+    "item_id": "boolq:1844",
+    "fingerprint": "a6765450b12925e8f579",
+    "passage": "3d3840de791d17ce7576"
+   },
+   {
+    "index": 2075,
+    "item_id": "boolq:2075",
+    "fingerprint": "0d1358888994cceaca68",
+    "passage": "4e1c63fcde3e79e10e1d"
+   },
+   {
+    "index": 2718,
+    "item_id": "boolq:2718",
+    "fingerprint": "f3abc27791625169e408",
+    "passage": "d0da74cbc4c585c203ac"
+   },
+   {
+    "index": 384,
+    "item_id": "boolq:384",
+    "fingerprint": "586eacbbebef38bbac18",
+    "passage": "519afb29718a1064c1c0"
+   },
+   {
+    "index": 2108,
+    "item_id": "boolq:2108",
+    "fingerprint": "a037a8f5a930b7989248",
+    "passage": "3adfb7458605aeb9581b"
+   },
+   {
+    "index": 340,
+    "item_id": "boolq:340",
+    "fingerprint": "00236e493eeb96e932a1",
+    "passage": "a412ddec46997851daae"
+   },
+   {
+    "index": 742,
+    "item_id": "boolq:742",
+    "fingerprint": "c756d8ff741896effe71",
+    "passage": "28dcf6de5398769704de"
+   },
+   {
+    "index": 772,
+    "item_id": "boolq:772",
+    "fingerprint": "d6944823e481091a3e3b",
+    "passage": "45319f77a50e3fc01644"
+   },
+   {
+    "index": 2665,
+    "item_id": "boolq:2665",
+    "fingerprint": "1c83658cfe965b15872e",
+    "passage": "e86eead059d6bcfff9f6"
+   },
+   {
+    "index": 3196,
+    "item_id": "boolq:3196",
+    "fingerprint": "20c1920ff19bf7bff428",
+    "passage": "328bdf0d7a77f5d81ad4"
+   },
+   {
+    "index": 3185,
+    "item_id": "boolq:3185",
+    "fingerprint": "501fcb69c88f91434cad",
+    "passage": "8e5ef8faf672c206c837"
+   },
+   {
+    "index": 147,
+    "item_id": "boolq:147",
+    "fingerprint": "711960c551bd7b8fe197",
+    "passage": "ec6534ef1619cc107c41"
+   },
+   {
+    "index": 2525,
+    "item_id": "boolq:2525",
+    "fingerprint": "4aeeef5b3102eb5213c2",
+    "passage": "d3701da30415accf9188"
+   },
+   {
+    "index": 406,
+    "item_id": "boolq:406",
+    "fingerprint": "3e0b475ec1aa350f40a9",
+    "passage": "caf127692eb4508908d3"
+   },
+   {
+    "index": 634,
+    "item_id": "boolq:634",
+    "fingerprint": "b03f257aaa04cd321acf",
+    "passage": "3ef34a3b787eb70ccb77"
+   },
+   {
+    "index": 300,
+    "item_id": "boolq:300",
+    "fingerprint": "ed83264d4f91ca7de602",
+    "passage": "b2c3756b89632d401444"
+   },
+   {
+    "index": 263,
+    "item_id": "boolq:263",
+    "fingerprint": "0370f05248dfaa574eae",
+    "passage": "26219c415e9c2d013c25"
+   },
+   {
+    "index": 18,
+    "item_id": "boolq:18",
+    "fingerprint": "25c9fa032f14c8ebcef8",
+    "passage": "29158800a36e12f20801"
+   },
+   {
+    "index": 1754,
+    "item_id": "boolq:1754",
+    "fingerprint": "49ea2bb1e9a6ab4a16e2",
+    "passage": "37371f3cfe7b0dd5e370"
+   },
+   {
+    "index": 554,
+    "item_id": "boolq:554",
+    "fingerprint": "55694d986bdc977a22a2",
+    "passage": "dc45c4290fe7c5f5c522"
+   },
+   {
+    "index": 1336,
+    "item_id": "boolq:1336",
+    "fingerprint": "c8ab9387cf15d5dc07e6",
+    "passage": "aa4706b133cc61dcef3a"
+   },
+   {
+    "index": 2543,
+    "item_id": "boolq:2543",
+    "fingerprint": "78125d54991354fcfea1",
+    "passage": "3a2bb88a6e9153c65a9e"
+   },
+   {
+    "index": 3078,
+    "item_id": "boolq:3078",
+    "fingerprint": "86994641c3bd3b55cd60",
+    "passage": "bee2df1f952ae4d258c6"
+   },
+   {
+    "index": 1567,
+    "item_id": "boolq:1567",
+    "fingerprint": "543faa6788080334c435",
+    "passage": "8c0f3808f1db61cc6d66"
+   },
+   {
+    "index": 1518,
+    "item_id": "boolq:1518",
+    "fingerprint": "2debd2cc1816a5336f14",
+    "passage": "e4ffccf02d866f5146f2"
+   },
+   {
+    "index": 1822,
+    "item_id": "boolq:1822",
+    "fingerprint": "fece529ac8ec4d8a50be",
+    "passage": "b32b88a8d63c1435b36a"
+   },
+   {
+    "index": 257,
+    "item_id": "boolq:257",
+    "fingerprint": "43e6b39c6a22f9c73abd",
+    "passage": "7cffc202db617cb24b4a"
+   },
+   {
+    "index": 2867,
+    "item_id": "boolq:2867",
+    "fingerprint": "fa5a9f179357e9171d17",
+    "passage": "ef4afd57841565e46792"
+   },
+   {
+    "index": 2955,
+    "item_id": "boolq:2955",
+    "fingerprint": "8ad4eada24a82ccb1086",
+    "passage": "0c0e276443521a46ecad"
+   },
+   {
+    "index": 1462,
+    "item_id": "boolq:1462",
+    "fingerprint": "827a5fcb8d318489e22c",
+    "passage": "9c92b555ec98ded16af7"
+   },
+   {
+    "index": 1404,
+    "item_id": "boolq:1404",
+    "fingerprint": "f97081f60e3c1d3eb1ae",
+    "passage": "c271532dc04bac74a601"
+   },
+   {
+    "index": 970,
+    "item_id": "boolq:970",
+    "fingerprint": "b24364efc443a9703445",
+    "passage": "5fbb3c84dee84f4a6e37"
+   },
+   {
+    "index": 1426,
+    "item_id": "boolq:1426",
+    "fingerprint": "c3c199f121dffa099e7c",
+    "passage": "497662a569b5293ba984"
+   },
+   {
+    "index": 2836,
+    "item_id": "boolq:2836",
+    "fingerprint": "e43649d4b8b978796437",
+    "passage": "0b15d4b08f9d374f4851"
+   },
+   {
+    "index": 441,
+    "item_id": "boolq:441",
+    "fingerprint": "aefa95873cbd03610c0b",
+    "passage": "9fff46c4cf12a18920d2"
+   },
+   {
+    "index": 1305,
+    "item_id": "boolq:1305",
+    "fingerprint": "21369f664c46c8fcfc88",
+    "passage": "7fa4e98c766d8ee38029"
+   },
+   {
+    "index": 1662,
+    "item_id": "boolq:1662",
+    "fingerprint": "7a169b75083fd88d8e73",
+    "passage": "4496bb9e8366eccee006"
+   },
+   {
+    "index": 1510,
+    "item_id": "boolq:1510",
+    "fingerprint": "06ccb6baa0daefc19661",
+    "passage": "8d29c0556e26152727cd"
+   },
+   {
+    "index": 394,
+    "item_id": "boolq:394",
+    "fingerprint": "aaa00c46d2b5dbc59438",
+    "passage": "85915bdd5e0f51a56e2e"
+   },
+   {
+    "index": 330,
+    "item_id": "boolq:330",
+    "fingerprint": "c8a8e2d804e9f2607f8b",
+    "passage": "a4cf88e4255305b23b3c"
+   },
+   {
+    "index": 1408,
+    "item_id": "boolq:1408",
+    "fingerprint": "b62f20e96920cebdb6d0",
+    "passage": "077ca3a8cce1d6523b62"
+   },
+   {
+    "index": 2759,
+    "item_id": "boolq:2759",
+    "fingerprint": "00b6149ff9a6f8e2b083",
+    "passage": "d5dfb8c75b192774dc75"
+   },
+   {
+    "index": 1054,
+    "item_id": "boolq:1054",
+    "fingerprint": "3e826f3403a7bbcdf06b",
+    "passage": "cdeabab0263187891323"
+   },
+   {
+    "index": 514,
+    "item_id": "boolq:514",
+    "fingerprint": "830f5c0039e01dd21af6",
+    "passage": "7bbceaa203bdbc73f781"
+   },
+   {
+    "index": 698,
+    "item_id": "boolq:698",
+    "fingerprint": "b37b59104731a100b3d7",
+    "passage": "03638671432e8c452b6b"
+   },
+   {
+    "index": 1144,
+    "item_id": "boolq:1144",
+    "fingerprint": "b45cf729f37c58de7c3b",
+    "passage": "3fe8dbe64e10f9e3eefc"
+   },
+   {
+    "index": 2069,
+    "item_id": "boolq:2069",
+    "fingerprint": "4cab660e6c924cf1dbc2",
+    "passage": "af9b132ab786fc93a340"
+   },
+   {
+    "index": 1188,
+    "item_id": "boolq:1188",
+    "fingerprint": "f86e6351600211a9d698",
+    "passage": "e8eb21c2ec5e84b5ec67"
+   },
+   {
+    "index": 1394,
+    "item_id": "boolq:1394",
+    "fingerprint": "aba69940e3984163bf72",
+    "passage": "10c38a60c747c1060165"
+   },
+   {
+    "index": 777,
+    "item_id": "boolq:777",
+    "fingerprint": "c4146eaf1b3c8554eeb4",
+    "passage": "60cfee5707a26bd20d35"
+   },
+   {
+    "index": 583,
+    "item_id": "boolq:583",
+    "fingerprint": "f685bda13eb0dc3792df",
+    "passage": "aedc0fc4ca9515ca54c8"
+   },
+   {
+    "index": 1636,
+    "item_id": "boolq:1636",
+    "fingerprint": "da1672d11cd617081faf",
+    "passage": "26759cdc35bd9f6d459d"
+   },
+   {
+    "index": 579,
+    "item_id": "boolq:579",
+    "fingerprint": "2c350dfb20c4d17e7bda",
+    "passage": "0fff4f242f510d8ec4cf"
+   },
+   {
+    "index": 1392,
+    "item_id": "boolq:1392",
+    "fingerprint": "290235da42b91e6b5f2a",
+    "passage": "4aaccb35b0e38978234d"
+   },
+   {
+    "index": 1908,
+    "item_id": "boolq:1908",
+    "fingerprint": "55120a96834320a5a7d6",
+    "passage": "46c9c1276199ee2ecc16"
+   },
+   {
+    "index": 3082,
+    "item_id": "boolq:3082",
+    "fingerprint": "651002acb91552665c42",
+    "passage": "babd282ad931e9f31c7b"
+   },
+   {
+    "index": 2111,
+    "item_id": "boolq:2111",
+    "fingerprint": "d6969e73e67e0964f66e",
+    "passage": "88b5a15c676b941e0e54"
+   },
+   {
+    "index": 1228,
+    "item_id": "boolq:1228",
+    "fingerprint": "996589cb73a72c185eea",
+    "passage": "a463d321a03b860b87a1"
+   },
+   {
+    "index": 3098,
+    "item_id": "boolq:3098",
+    "fingerprint": "dfe179a3e97b70f9bf49",
+    "passage": "0979471646e74142b926"
+   },
+   {
+    "index": 2708,
+    "item_id": "boolq:2708",
+    "fingerprint": "b5d97c045efa3e6d93fb",
+    "passage": "12c8ec5811fe4726a181"
+   },
+   {
+    "index": 346,
+    "item_id": "boolq:346",
+    "fingerprint": "e7fe3a79a6066eca1554",
+    "passage": "f672834386b50aac3b3d"
+   },
+   {
+    "index": 2207,
+    "item_id": "boolq:2207",
+    "fingerprint": "acc6ea923418302d1369",
+    "passage": "5a1cf2cab91f3fd31cb3"
+   },
+   {
+    "index": 42,
+    "item_id": "boolq:42",
+    "fingerprint": "a630b8e8fc62b2798e66",
+    "passage": "872cbb45c33bc4e37149"
+   },
+   {
+    "index": 256,
+    "item_id": "boolq:256",
+    "fingerprint": "1d99a2fa4943c0e6d223",
+    "passage": "7c3eafb0f433f6c6e009"
+   },
+   {
+    "index": 2205,
+    "item_id": "boolq:2205",
+    "fingerprint": "b7fce2199376523f9f78",
+    "passage": "012c07f1676e6ccc6a26"
+   },
+   {
+    "index": 1513,
+    "item_id": "boolq:1513",
+    "fingerprint": "54a5a53cb566bed76474",
+    "passage": "28de74519ee0d56c9e2a"
+   },
+   {
+    "index": 1492,
+    "item_id": "boolq:1492",
+    "fingerprint": "0cb72368c0061c9b5976",
+    "passage": "033a662895208cfec10d"
+   },
+   {
+    "index": 0,
+    "item_id": "boolq:0",
+    "fingerprint": "e5ca7d32eea52b571e37",
+    "passage": "e4c26dd7e6545d7bc194"
+   },
+   {
+    "index": 273,
+    "item_id": "boolq:273",
+    "fingerprint": "307f652f00bedf61d346",
+    "passage": "90ffb2c65e0421f59b30"
+   },
+   {
+    "index": 1357,
+    "item_id": "boolq:1357",
+    "fingerprint": "58802c0312783e26ee1a",
+    "passage": "efb66efbaaf4ddc5a850"
+   },
+   {
+    "index": 2493,
+    "item_id": "boolq:2493",
+    "fingerprint": "f9a4354fa4255ab9f103",
+    "passage": "50c67d8a0b87090654db"
+   },
+   {
+    "index": 3019,
+    "item_id": "boolq:3019",
+    "fingerprint": "8ec6e450eaae2c93d51f",
+    "passage": "20018e0e9bd06390c919"
+   },
+   {
+    "index": 2036,
+    "item_id": "boolq:2036",
+    "fingerprint": "1c55f1a8c4d8553edf62",
+    "passage": "0b0efcdfaac8e8809116"
+   },
+   {
+    "index": 484,
+    "item_id": "boolq:484",
+    "fingerprint": "b09515dba43825e1a2e8",
+    "passage": "e1feea3cce0a7522524f"
+   },
+   {
+    "index": 2972,
+    "item_id": "boolq:2972",
+    "fingerprint": "b0992730d2eff65fc088",
+    "passage": "219d88a726439935f65d"
+   },
+   {
+    "index": 1215,
+    "item_id": "boolq:1215",
+    "fingerprint": "67c73cbeaf3a91214a4d",
+    "passage": "17b0f21e8b2a08de8901"
+   },
+   {
+    "index": 697,
+    "item_id": "boolq:697",
+    "fingerprint": "db4d7ab064275ac91c2a",
+    "passage": "bca1dd6d0703ba2495bc"
+   },
+   {
+    "index": 674,
+    "item_id": "boolq:674",
+    "fingerprint": "580d6ecd738e82b2c0ca",
+    "passage": "a048e29c009a3360579b"
+   },
+   {
+    "index": 2994,
+    "item_id": "boolq:2994",
+    "fingerprint": "de2cb30e9ab01023bd11",
+    "passage": "8c864b9e3e979fc48dc5"
+   },
+   {
+    "index": 2869,
+    "item_id": "boolq:2869",
+    "fingerprint": "c37856bc21cbc6dfe79e",
+    "passage": "5c9c6315d1c8fbe480ec"
+   },
+   {
+    "index": 1104,
+    "item_id": "boolq:1104",
+    "fingerprint": "25efe1a1c4c46b0d2d23",
+    "passage": "a95f7091759b8ea5444f"
+   },
+   {
+    "index": 2766,
+    "item_id": "boolq:2766",
+    "fingerprint": "1bdd89fe8dcff2a13f37",
+    "passage": "1d03e71c996438d9f84a"
+   },
+   {
+    "index": 290,
+    "item_id": "boolq:290",
+    "fingerprint": "92d9bdd1caf310f5384b",
+    "passage": "280bc683b19dd6843a1f"
+   },
+   {
+    "index": 110,
+    "item_id": "boolq:110",
+    "fingerprint": "3c4dfe6dfffca8b6bcf0",
+    "passage": "07df7edf5bd5b953766a"
+   },
+   {
+    "index": 3236,
+    "item_id": "boolq:3236",
+    "fingerprint": "e64c517850e6b863981b",
+    "passage": "560367578ecf12b6d59a"
+   },
+   {
+    "index": 887,
+    "item_id": "boolq:887",
+    "fingerprint": "be34be747a3d77a3a4ea",
+    "passage": "3436acc9d66ee1e3d448"
+   },
+   {
+    "index": 3069,
+    "item_id": "boolq:3069",
+    "fingerprint": "66d68eb417773e064067",
+    "passage": "114bace16d3e12247118"
+   },
+   {
+    "index": 617,
+    "item_id": "boolq:617",
+    "fingerprint": "4681397d47988ae9fef7",
+    "passage": "d6ccac2f1cae45e12d79"
+   },
+   {
+    "index": 345,
+    "item_id": "boolq:345",
+    "fingerprint": "f3f4f38ecd278b874518",
+    "passage": "56dbd8a90cfd620dbd44"
+   },
+   {
+    "index": 2384,
+    "item_id": "boolq:2384",
+    "fingerprint": "f7df27a9bc590dbd85e5",
+    "passage": "2d46c58249b29f523523"
+   },
+   {
+    "index": 413,
+    "item_id": "boolq:413",
+    "fingerprint": "eb0e253af0fb406154ce",
+    "passage": "0a9a15a0d325b2034f31"
+   },
+   {
+    "index": 1124,
+    "item_id": "boolq:1124",
+    "fingerprint": "0e48499a8e8251e79ef6",
+    "passage": "0d6cd81ef964141b54bc"
+   },
+   {
+    "index": 2982,
+    "item_id": "boolq:2982",
+    "fingerprint": "d5fbb28993cbaaa62a4e",
+    "passage": "126f07d6fa505dcfa9bc"
+   },
+   {
+    "index": 2363,
+    "item_id": "boolq:2363",
+    "fingerprint": "e34516106a584e80b1bf",
+    "passage": "ba8cd9e028c0c59e14a7"
+   },
+   {
+    "index": 2887,
+    "item_id": "boolq:2887",
+    "fingerprint": "2ee3f983acf18bde9e6c",
+    "passage": "0d3eb115a79e4d539621"
+   },
+   {
+    "index": 1006,
+    "item_id": "boolq:1006",
+    "fingerprint": "c258dba04c78a475d330",
+    "passage": "b325143c897460809136"
+   },
+   {
+    "index": 794,
+    "item_id": "boolq:794",
+    "fingerprint": "78fd057f902f89b6e89a",
+    "passage": "9134c823ebcdbddc7395"
+   },
+   {
+    "index": 2938,
+    "item_id": "boolq:2938",
+    "fingerprint": "a3934611aa2b64402d00",
+    "passage": "b03788c68a1decec9b4e"
+   },
+   {
+    "index": 103,
+    "item_id": "boolq:103",
+    "fingerprint": "f3bfd3d280f40a4da222",
+    "passage": "c9b04718bdcc61cdad62"
+   },
+   {
+    "index": 945,
+    "item_id": "boolq:945",
+    "fingerprint": "d35e7bc9c2a207ccd3c6",
+    "passage": "a676bdc24807c61d632f"
+   },
+   {
+    "index": 1250,
+    "item_id": "boolq:1250",
+    "fingerprint": "9862ca443236054256d4",
+    "passage": "21e015b8b2cdb6bc0870"
+   },
+   {
+    "index": 2218,
+    "item_id": "boolq:2218",
+    "fingerprint": "f68d03dd879eb50a04a7",
+    "passage": "30e5c00453cbf3962244"
+   },
+   {
+    "index": 328,
+    "item_id": "boolq:328",
+    "fingerprint": "79ffcd35ffd1ecc85903",
+    "passage": "a0001030078f381b8c8c"
+   },
+   {
+    "index": 2347,
+    "item_id": "boolq:2347",
+    "fingerprint": "26e8b52b9e8349396379",
+    "passage": "c7e94f29ee3e166f80aa"
+   },
+   {
+    "index": 2620,
+    "item_id": "boolq:2620",
+    "fingerprint": "9b60768e6bcc54561f99",
+    "passage": "67bee59c3871bf3c12ce"
+   },
+   {
+    "index": 517,
+    "item_id": "boolq:517",
+    "fingerprint": "4c09b152648aa409e120",
+    "passage": "10dfbf6d1365c9bf74a1"
+   },
+   {
+    "index": 2529,
+    "item_id": "boolq:2529",
+    "fingerprint": "51397659411292275f17",
+    "passage": "1a2c3aaeba66c606e8c2"
+   },
+   {
+    "index": 219,
+    "item_id": "boolq:219",
+    "fingerprint": "5e5c5edd82df2ddd83f9",
+    "passage": "255c5ec37e07a6d35880"
+   },
+   {
+    "index": 2812,
+    "item_id": "boolq:2812",
+    "fingerprint": "64647aebe11c64b374ac",
+    "passage": "46c9c1276199ee2ecc16"
+   },
+   {
+    "index": 92,
+    "item_id": "boolq:92",
+    "fingerprint": "3650a9140329a19a8f6b",
+    "passage": "cc81b0aee4fa8b4f3892"
+   },
+   {
+    "index": 53,
+    "item_id": "boolq:53",
+    "fingerprint": "45dfba0d1b4ea497972d",
+    "passage": "1a5e659bde10b7b7559a"
+   },
+   {
+    "index": 1771,
+    "item_id": "boolq:1771",
+    "fingerprint": "eb24433d42569e0381f7",
+    "passage": "6cc1374c0a60f633b147"
+   },
+   {
+    "index": 1823,
+    "item_id": "boolq:1823",
+    "fingerprint": "0df75a4db0c23f516ddf",
+    "passage": "7d17e3dfd1505c3291f0"
+   },
+   {
+    "index": 3037,
+    "item_id": "boolq:3037",
+    "fingerprint": "267fe0f85f2ab2720145",
+    "passage": "342c3df75ebe85863c60"
+   },
+   {
+    "index": 1866,
+    "item_id": "boolq:1866",
+    "fingerprint": "00f159e6e49006e762b6",
+    "passage": "1780f32712d1b7fa773f"
+   },
+   {
+    "index": 159,
+    "item_id": "boolq:159",
+    "fingerprint": "c8407be83198730edc45",
+    "passage": "097edcc3cefb96b29f49"
+   },
+   {
+    "index": 915,
+    "item_id": "boolq:915",
+    "fingerprint": "721bd1ae16b3e864117b",
+    "passage": "80bff977e7b2d54fc873"
+   },
+   {
+    "index": 1645,
+    "item_id": "boolq:1645",
+    "fingerprint": "588d5954af9ba74e7e05",
+    "passage": "bde7a262bd1e3c6dedcc"
+   },
+   {
+    "index": 3160,
+    "item_id": "boolq:3160",
+    "fingerprint": "69ce9d597868153f6484",
+    "passage": "6f0b378e16fbb35a226c"
+   },
+   {
+    "index": 2764,
+    "item_id": "boolq:2764",
+    "fingerprint": "c9c2ff9e34ef47ea4c46",
+    "passage": "0dd43d1094bff825d749"
+   },
+   {
+    "index": 1156,
+    "item_id": "boolq:1156",
+    "fingerprint": "df70a715da3c322313cd",
+    "passage": "d4602d001552f6b19bd4"
+   },
+   {
+    "index": 1299,
+    "item_id": "boolq:1299",
+    "fingerprint": "94e64b61b7c8ec596505",
+    "passage": "3951f50d6185ee1eda05"
+   },
+   {
+    "index": 1052,
+    "item_id": "boolq:1052",
+    "fingerprint": "273872c284bd72f9f957",
+    "passage": "019b59b2201614266e12"
+   },
+   {
+    "index": 840,
+    "item_id": "boolq:840",
+    "fingerprint": "5287921c9c5501e6c429",
+    "passage": "4eeeca87ff66da5eb313"
+   },
+   {
+    "index": 153,
+    "item_id": "boolq:153",
+    "fingerprint": "a4f20ac6b3fc726ce0d2",
+    "passage": "df42b11eb7897e885b07"
+   },
+   {
+    "index": 522,
+    "item_id": "boolq:522",
+    "fingerprint": "45a8baefd912cb6ea26b",
+    "passage": "85bf0f75fc4a27ed39d5"
+   }
+  ]
+ }
+}

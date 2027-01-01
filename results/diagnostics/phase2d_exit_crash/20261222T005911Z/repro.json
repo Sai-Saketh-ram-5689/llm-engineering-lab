@@ -1,0 +1,199 @@
+{
+ "versions": {
+  "python": "3.12.12",
+  "torch": "2.11.0+cu128",
+  "torch_cuda": "12.8",
+  "cudnn": 91900,
+  "device": "NVIDIA GeForce RTX 3050 Laptop GPU"
+ },
+ "results": [
+  {
+   "variant": "A_noblocks_unpatched",
+   "rep": 0,
+   "exit_code": 3221225477,
+   "hex": "0xc0000005",
+   "seconds": 33.0,
+   "printed_done": false,
+   "stderr_tail": [
+    "C:\\Users\\gvsak\\ai-engineering-portfolio\\llm-engineering-lab\\.venv\\Lib\\site-packages\\torch\\profiler\\profiler.py:224: UserWarning: Warning: Profiler clears events at the end of each cycle.Only events from the current cycle will be reported.To keep events across cycles, set acc_events=True.",
+    "  _warn_once("
+   ]
+  },
+  {
+   "variant": "A_noblocks_unpatched",
+   "rep": 1,
+   "exit_code": 3221225477,
+   "hex": "0xc0000005",
+   "seconds": 27.8,
+   "printed_done": false,
+   "stderr_tail": [
+    "C:\\Users\\gvsak\\ai-engineering-portfolio\\llm-engineering-lab\\.venv\\Lib\\site-packages\\torch\\profiler\\profiler.py:224: UserWarning: Warning: Profiler clears events at the end of each cycle.Only events from the current cycle will be reported.To keep events across cycles, set acc_events=True.",
+    "  _warn_once("
+   ]
+  },
+  {
+   "variant": "A_noblocks_unpatched",
+   "rep": 2,
+   "exit_code": 3221225477,
+   "hex": "0xc0000005",
+   "seconds": 26.8,
+   "printed_done": false,
+   "stderr_tail": [
+    "C:\\Users\\gvsak\\ai-engineering-portfolio\\llm-engineering-lab\\.venv\\Lib\\site-packages\\torch\\profiler\\profiler.py:224: UserWarning: Warning: Profiler clears events at the end of each cycle.Only events from the current cycle will be reported.To keep events across cycles, set acc_events=True.",
+    "  _warn_once("
+   ]
+  },
+  {
+   "variant": "A_noblocks_unpatched",
+   "rep": 3,
+   "exit_code": 3221225477,
+   "hex": "0xc0000005",
+   "seconds": 28.6,
+   "printed_done": false,
+   "stderr_tail": [
+    "C:\\Users\\gvsak\\ai-engineering-portfolio\\llm-engineering-lab\\.venv\\Lib\\site-packages\\torch\\profiler\\profiler.py:224: UserWarning: Warning: Profiler clears events at the end of each cycle.Only events from the current cycle will be reported.To keep events across cycles, set acc_events=True.",
+    "  _warn_once("
+   ]
+  },
+  {
+   "variant": "A_noblocks_unpatched",
+   "rep": 4,
+   "exit_code": 3221225477,
+   "hex": "0xc0000005",
+   "seconds": 28.4,
+   "printed_done": false,
+   "stderr_tail": [
+    "C:\\Users\\gvsak\\ai-engineering-portfolio\\llm-engineering-lab\\.venv\\Lib\\site-packages\\torch\\profiler\\profiler.py:224: UserWarning: Warning: Profiler clears events at the end of each cycle.Only events from the current cycle will be reported.To keep events across cycles, set acc_events=True.",
+    "  _warn_once("
+   ]
+  },
+  {
+   "variant": "B_noblocks_capture_patched",
+   "rep": 0,
+   "exit_code": 0,
+   "hex": "0x0",
+   "seconds": 23.3,
+   "printed_done": false,
+   "stderr_tail": [
+    "C:\\Users\\gvsak\\ai-engineering-portfolio\\llm-engineering-lab\\.venv\\Lib\\site-packages\\torch\\profiler\\profiler.py:224: UserWarning: Warning: Profiler clears events at the end of each cycle.Only events from the current cycle will be reported.To keep events across cycles, set acc_events=True.",
+    "  _warn_once("
+   ]
+  },
+  {
+   "variant": "B_noblocks_capture_patched",
+   "rep": 1,
+   "exit_code": 0,
+   "hex": "0x0",
+   "seconds": 25.1,
+   "printed_done": false,
+   "stderr_tail": [
+    "C:\\Users\\gvsak\\ai-engineering-portfolio\\llm-engineering-lab\\.venv\\Lib\\site-packages\\torch\\profiler\\profiler.py:224: UserWarning: Warning: Profiler clears events at the end of each cycle.Only events from the current cycle will be reported.To keep events across cycles, set acc_events=True.",
+    "  _warn_once("
+   ]
+  },
+  {
+   "variant": "B_noblocks_capture_patched",
+   "rep": 2,
+   "exit_code": 0,
+   "hex": "0x0",
+   "seconds": 24.8,
+   "printed_done": false,
+   "stderr_tail": [
+    "C:\\Users\\gvsak\\ai-engineering-portfolio\\llm-engineering-lab\\.venv\\Lib\\site-packages\\torch\\profiler\\profiler.py:224: UserWarning: Warning: Profiler clears events at the end of each cycle.Only events from the current cycle will be reported.To keep events across cycles, set acc_events=True.",
+    "  _warn_once("
+   ]
+  },
+  {
+   "variant": "B_noblocks_capture_patched",
+   "rep": 3,
+   "exit_code": 0,
+   "hex": "0x0",
+   "seconds": 25.3,
+   "printed_done": false,
+   "stderr_tail": [
+    "C:\\Users\\gvsak\\ai-engineering-portfolio\\llm-engineering-lab\\.venv\\Lib\\site-packages\\torch\\profiler\\profiler.py:224: UserWarning: Warning: Profiler clears events at the end of each cycle.Only events from the current cycle will be reported.To keep events across cycles, set acc_events=True.",
+    "  _warn_once("
+   ]
+  },
+  {
+   "variant": "B_noblocks_capture_patched",
+   "rep": 4,
+   "exit_code": 0,
+   "hex": "0x0",
+   "seconds": 23.3,
+   "printed_done": false,
+   "stderr_tail": [
+    "C:\\Users\\gvsak\\ai-engineering-portfolio\\llm-engineering-lab\\.venv\\Lib\\site-packages\\torch\\profiler\\profiler.py:224: UserWarning: Warning: Profiler clears events at the end of each cycle.Only events from the current cycle will be reported.To keep events across cycles, set acc_events=True.",
+    "  _warn_once("
+   ]
+  },
+  {
+   "variant": "C_noblocks_unpatched_os_exit_after_flush",
+   "rep": 0,
+   "exit_code": 3221225477,
+   "hex": "0xc0000005",
+   "seconds": 27.8,
+   "printed_done": false,
+   "stderr_tail": [
+    "Windows fatal exception: access violation",
+    "",
+    "Current thread 0x0000228c (most recent call first):",
+    "  File \"<string>\", line 7 in <module>"
+   ]
+  },
+  {
+   "variant": "C_noblocks_unpatched_os_exit_after_flush",
+   "rep": 1,
+   "exit_code": 3221225477,
+   "hex": "0xc0000005",
+   "seconds": 27.8,
+   "printed_done": false,
+   "stderr_tail": [
+    "Windows fatal exception: access violation",
+    "",
+    "Current thread 0x00007c0c (most recent call first):",
+    "  File \"<string>\", line 7 in <module>"
+   ]
+  },
+  {
+   "variant": "C_noblocks_unpatched_os_exit_after_flush",
+   "rep": 2,
+   "exit_code": 3221225477,
+   "hex": "0xc0000005",
+   "seconds": 24.3,
+   "printed_done": false,
+   "stderr_tail": [
+    "Windows fatal exception: access violation",
+    "",
+    "Current thread 0x00003cb0 (most recent call first):",
+    "  File \"<string>\", line 7 in <module>"
+   ]
+  },
+  {
+   "variant": "C_noblocks_unpatched_os_exit_after_flush",
+   "rep": 3,
+   "exit_code": 0,
+   "hex": "0x0",
+   "seconds": 24.3,
+   "printed_done": false,
+   "stderr_tail": [
+    "C:\\Users\\gvsak\\ai-engineering-portfolio\\llm-engineering-lab\\.venv\\Lib\\site-packages\\torch\\profiler\\profiler.py:224: UserWarning: Warning: Profiler clears events at the end of each cycle.Only events from the current cycle will be reported.To keep events across cycles, set acc_events=True.",
+    "  _warn_once("
+   ]
+  },
+  {
+   "variant": "C_noblocks_unpatched_os_exit_after_flush",
+   "rep": 4,
+   "exit_code": 3221225477,
+   "hex": "0xc0000005",
+   "seconds": 22.0,
+   "printed_done": false,
+   "stderr_tail": [
+    "Windows fatal exception: access violation",
+    "",
+    "Current thread 0x00004f30 (most recent call first):",
+    "  File \"<string>\", line 7 in <module>"
+   ]
+  }
+ ]
+}

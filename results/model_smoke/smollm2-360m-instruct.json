@@ -1,0 +1,17 @@
+{
+ "model": "smollm2-360m-instruct",
+ "repo_id": "HuggingFaceTB/SmolLM2-360M-Instruct",
+ "revision": "a10cc1512eabd3dde888204e902eca88bddb4951",
+ "precision": "fp16",
+ "quantization": "none",
+ "snapshot": "C:\\Users\\gvsak\\.cache\\huggingface\\hub\\models--HuggingFaceTB--SmolLM2-360M-Instruct\\snapshots\\a10cc1512eabd3dde888204e902eca88bddb4951",
+ "checks": {
+  "logits_finite": true,
+  "generated_12_tokens": true,
+  "text_nonempty": true
+ },
+ "ok": true,
+ "load_s": 4.0,
+ "generated_text": " Paris.\n\nParis is the capital of France.\n",
+ "peak_alloc_mib": 700.2
+}

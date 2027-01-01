@@ -1,0 +1,116 @@
+{
+  "run_id": "20261221T182801Z_kv_cache_2e_15b_nf4_bc5f80",
+  "experiment_type": "inference_performance",
+  "created_at": "2026-12-21T18:28:01.984+00:00",
+  "config": {
+    "experiment": "inference_performance",
+    "name": "kv_cache_2e_15b_nf4",
+    "seed": 2026121932,
+    "models": [
+      "qwen2.5-1.5b-instruct"
+    ],
+    "load_configs": [
+      {
+        "precision": "fp16",
+        "quantization": "nf4",
+        "device": "gpu",
+        "attn_implementation": "sdpa"
+      }
+    ],
+    "workload": {
+      "input_tokens": [
+        32,
+        512
+      ],
+      "output_tokens": [
+        32,
+        128
+      ],
+      "batch_sizes": [
+        1,
+        4
+      ],
+      "use_cache": [
+        true,
+        false
+      ],
+      "decoding": {
+        "do_sample": false
+      },
+      "force_output_length": true
+    },
+    "protocol": {
+      "repetitions": 10,
+      "block_on": [
+        "use_cache"
+      ],
+      "warmup_runs": 2,
+      "warmup_all_conditions": true,
+      "cold_start_probe": true,
+      "require_ac_power": true,
+      "max_gpu_temp_c": 80,
+      "cooldown_target_c": 70,
+      "max_cooldown_s": 300,
+      "trial_timeout_s": 300,
+      "memory_preflight": "skip_exceeding",
+      "max_consecutive_errors": 3
+    },
+    "telemetry": {
+      "enabled": true,
+      "interval_ms": 100
+    },
+    "manual_environment": {
+      "nvidia_sysmem_fallback_policy": "driver default (fallback enabled); user decision 2026-12-19"
+    }
+  },
+  "config_hash": "fc6a28bbd280e847ab549e305019ecf6000851a668563d7eae9527c1d7d731be",
+  "environment": {
+    "hardware": {
+      "os": "Windows-11-10.0.26300-SP0",
+      "machine": "AMD64",
+      "cpu": "12th Gen Intel(R) Core(TM) i5-12450H",
+      "cpu_physical_cores": 8,
+      "cpu_logical_cores": 12,
+      "ram_total_gib": 15.68,
+      "ram_available_gib": 4.18,
+      "disk_free_gib": 38.21,
+      "nvidia_driver": "610.91",
+      "gpus": [
+        {
+          "index": 0,
+          "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+          "compute_capability": "8.6",
+          "total_memory_mib": 4095.5,
+          "free_memory_mib": 3305.7,
+          "multiprocessors": 16,
+          "bf16_supported": true
+        }
+      ],
+      "power_plugged": true
+    },
+    "software": {
+      "python": "3.12.12",
+      "python_implementation": "CPython",
+      "torch": "2.11.0+cu128",
+      "transformers": "4.57.6",
+      "accelerate": "1.16.0",
+      "bitsandbytes": "0.50.2",
+      "huggingface-hub": "0.36.2",
+      "safetensors": "0.8.0",
+      "tokenizers": "0.22.2",
+      "numpy": "2.5.4",
+      "pandas": "3.1.1",
+      "psutil": "7.2.2",
+      "pyyaml": "6.0.4",
+      "nvidia-ml-py": "13.620.70",
+      "torch_cuda": "12.8",
+      "cudnn": 91900
+    },
+    "git": {
+      "commit": "0581a8c7326737a3d207a93f3433136e488f32e3",
+      "dirty": true,
+      "branch": "main"
+    }
+  },
+  "schema_version": 1
+}

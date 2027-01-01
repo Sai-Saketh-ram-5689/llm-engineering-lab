@@ -1,0 +1,25 @@
+{
+ "annotated": {
+  "20261223T175208Z": {
+   "classification": "exploratory_only",
+   "reason": "Agent tool calls occurred during monitoring, which protocol section 5 forbids (the agent must be idle apart from a sleep-based wait). Host activity is a measured factor in this study, so the session cannot support the registered analysis.",
+   "agent_activity_window": {
+    "from": "2026-12-23T17:53:00Z",
+    "to": "2026-12-23T18:20:00Z",
+    "activity": "agent prepared the overnight automation: reading source files and writing new scripts (scripts/overnight_driver.py, fetch_datasets.py, freeze_pools.py, run_tests.py, install_eval_deps.py, verify_phase2_artifacts.py, write_overnight_checkpoint.py)"
+   },
+   "excluded_from": [
+    "registered analysis"
+   ],
+   "kept_for": [
+    "exploratory comparison with the clean session"
+   ],
+   "files_sha256": {
+    "monitor.jsonl": "59b5215bf51da1ff83833fff7f084f2c6564aa92da2d1acc2d6bcc54f6125a40",
+    "calibration.json": "9d33bb46f08d8e0ab9e7a350cf77adf1012c36fb1dc1541d03683243e65569bf",
+    "analysis.json": "f70ba858b5715934f77551dc2e3b0f20deb17346bd58a837b845e8dd9e3397dd"
+   },
+   "registered": "2026-12-23"
+  }
+ }
+}

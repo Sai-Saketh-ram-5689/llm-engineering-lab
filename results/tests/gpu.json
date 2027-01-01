@@ -1,0 +1,14 @@
+{
+  "tag": "gpu",
+  "at": "2026-12-23T19:12:25Z",
+  "gpu_tests_enabled": true,
+  "ok": true,
+  "returncode": 0,
+  "minutes": 0.36,
+  "tests_run": 221,
+  "skipped": 0,
+  "failures": 0,
+  "errors": 0,
+  "failed_tests": [],
+  "skipped_tests": []
+}

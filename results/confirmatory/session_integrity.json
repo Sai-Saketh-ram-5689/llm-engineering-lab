@@ -1,0 +1,186 @@
+{
+  "reference_commit": "3e9de8ac3fe1a9c22e3ac1054c88ce8c198abba6",
+  "implementation_files": [
+    "configs/experiments/capacity_context_qwen25_05b.yaml",
+    "configs/experiments/confirm_batch_scaling_s1.yaml",
+    "configs/experiments/confirm_batch_scaling_s2.yaml",
+    "configs/experiments/confirm_batch_scaling_s3.yaml",
+    "configs/experiments/explore_batch_scaling_qwen25_05b.yaml",
+    "configs/experiments/kv_cache_2e_05b_fp16.yaml",
+    "configs/experiments/kv_cache_2e_15b_nf4.yaml",
+    "configs/experiments/oversub_context_2c.yaml",
+    "configs/experiments/perf_baseline_qwen25.yaml",
+    "configs/experiments/perf_validation.yaml",
+    "configs/models.yaml",
+    "pyproject.toml",
+    "scripts/run_confirmatory_sequence.py",
+    "src/llmlab/__init__.py",
+    "src/llmlab/cli.py",
+    "src/llmlab/confirmatory/__init__.py",
+    "src/llmlab/confirmatory/batch_scaling.py",
+    "src/llmlab/confirmatory/capacity.py",
+    "src/llmlab/confirmatory/kv_cache.py",
+    "src/llmlab/diagnostics/__init__.py",
+    "src/llmlab/diagnostics/decode_profile.py",
+    "src/llmlab/experiments/__init__.py",
+    "src/llmlab/experiments/perf.py",
+    "src/llmlab/loader.py",
+    "src/llmlab/memory.py",
+    "src/llmlab/paths.py",
+    "src/llmlab/registry.py",
+    "src/llmlab/stats.py",
+    "src/llmlab/telemetry.py",
+    "src/llmlab/timing.py",
+    "src/llmlab/tracking.py",
+    "src/llmlab/workloads.py",
+    "uv.lock"
+  ],
+  "entry_modules": [
+    "llmlab.cli",
+    "llmlab.experiments.perf",
+    "llmlab.confirmatory.batch_scaling",
+    "llmlab.confirmatory.capacity",
+    "llmlab.confirmatory.kv_cache",
+    "llmlab.diagnostics.decode_profile"
+  ],
+  "runs": [
+    {
+      "run": "20261219T084353Z_confirm_batch_scaling_s1_f3c162",
+      "created_at": "2026-12-19T08:43:53.381+00:00",
+      "commit": "3e9de8ac3fe1a9c22e3ac1054c88ce8c198abba6",
+      "dirty": true,
+      "config_hash": "02da5a65a886855e4fe106e1e3d05a8b921900e2f48f2276775e910808e19a21",
+      "config_path": null,
+      "software": {
+        "python": "3.12.12",
+        "python_implementation": "CPython",
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6",
+        "accelerate": "1.16.0",
+        "bitsandbytes": "0.50.2",
+        "huggingface-hub": "0.36.2",
+        "safetensors": "0.8.0",
+        "tokenizers": "0.22.2",
+        "numpy": "2.5.4",
+        "pandas": "3.1.1",
+        "psutil": "7.2.2",
+        "pyyaml": "6.0.4",
+        "nvidia-ml-py": "13.620.70",
+        "torch_cuda": "12.8",
+        "cudnn": 91900
+      },
+      "changed_files": [],
+      "registered_implementation_unchanged": true
+    },
+    {
+      "run": "20261219T090656Z_confirm_batch_scaling_s2_a2cea1",
+      "created_at": "2026-12-19T09:06:56.205+00:00",
+      "commit": "52e48ad41f8b438551c2b8de5e823d63b23d253b",
+      "dirty": true,
+      "config_hash": "88c516b9f4d2f6a8d646c3dabbc9c74e7b10b99b954870250953c44815018312",
+      "config_path": null,
+      "software": {
+        "python": "3.12.12",
+        "python_implementation": "CPython",
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6",
+        "accelerate": "1.16.0",
+        "bitsandbytes": "0.50.2",
+        "huggingface-hub": "0.36.2",
+        "safetensors": "0.8.0",
+        "tokenizers": "0.22.2",
+        "numpy": "2.5.4",
+        "pandas": "3.1.1",
+        "psutil": "7.2.2",
+        "pyyaml": "6.0.4",
+        "nvidia-ml-py": "13.620.70",
+        "torch_cuda": "12.8",
+        "cudnn": 91900
+      },
+      "changed_files": [],
+      "registered_implementation_unchanged": true
+    },
+    {
+      "run": "20261219T093443Z_confirm_batch_scaling_s3_172f4a",
+      "created_at": "2026-12-19T09:34:43.157+00:00",
+      "commit": "a42315f47fa58f0dc0e81e46df428b3aa4947eef",
+      "dirty": true,
+      "config_hash": "35bf9476e829007db9f07e055587ac654ae7e1cec3e27b52231e1eb11bfa63a1",
+      "config_path": null,
+      "software": {
+        "python": "3.12.12",
+        "python_implementation": "CPython",
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6",
+        "accelerate": "1.16.0",
+        "bitsandbytes": "0.50.2",
+        "huggingface-hub": "0.36.2",
+        "safetensors": "0.8.0",
+        "tokenizers": "0.22.2",
+        "numpy": "2.5.4",
+        "pandas": "3.1.1",
+        "psutil": "7.2.2",
+        "pyyaml": "6.0.4",
+        "nvidia-ml-py": "13.620.70",
+        "torch_cuda": "12.8",
+        "cudnn": 91900
+      },
+      "changed_files": [
+        {
+          "file": "src/llmlab/cli.py",
+          "sha_reference": "c1a7f5a455ecf41b751eaf0e7b3843e561b02d734d21b777f597e252c40110a2",
+          "sha_run": "174751be7c56fc280b68c8142a822a2798e8b13b01723a89d705563492a414eb",
+          "functions_touched": [
+            "def cmd_models_download(args: argparse.Namespace) -> int:"
+          ],
+          "commits": [
+            "689d5f8590b63328a17cda6e5e91742f8e1cc19a 2026-12-19T14:37:40+05:30 feat(cli): download plan with remaining size, temporary overhead and free-space floor"
+          ]
+        }
+      ],
+      "registered_implementation_unchanged": false
+    },
+    {
+      "run": "20261219T101150Z_oversub_context_2c_577d3a",
+      "created_at": "2026-12-19T10:11:50.667+00:00",
+      "commit": "7b10f5d851e616a4dd8b1d55e93804e78f7a4a3b",
+      "dirty": true,
+      "config_hash": "4858641059ca5a8f6219df87fab82f3860f92b0ac1bee21a9f047bed92f5fbda",
+      "config_path": null,
+      "software": {
+        "python": "3.12.12",
+        "python_implementation": "CPython",
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6",
+        "accelerate": "1.16.0",
+        "bitsandbytes": "0.50.2",
+        "huggingface-hub": "0.36.2",
+        "safetensors": "0.8.0",
+        "tokenizers": "0.22.2",
+        "numpy": "2.5.4",
+        "pandas": "3.1.1",
+        "psutil": "7.2.2",
+        "pyyaml": "6.0.4",
+        "nvidia-ml-py": "13.620.70",
+        "torch_cuda": "12.8",
+        "cudnn": 91900
+      },
+      "changed_files": [
+        {
+          "file": "src/llmlab/cli.py",
+          "sha_reference": "c1a7f5a455ecf41b751eaf0e7b3843e561b02d734d21b777f597e252c40110a2",
+          "sha_run": "174751be7c56fc280b68c8142a822a2798e8b13b01723a89d705563492a414eb",
+          "functions_touched": [
+            "def cmd_models_download(args: argparse.Namespace) -> int:"
+          ],
+          "commits": [
+            "689d5f8590b63328a17cda6e5e91742f8e1cc19a 2026-12-19T14:37:40+05:30 feat(cli): download plan with remaining size, temporary overhead and free-space floor"
+          ]
+        }
+      ],
+      "registered_implementation_unchanged": false
+    }
+  ],
+  "software_identical_across_runs": true,
+  "all_runs_unchanged": false
+}

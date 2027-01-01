@@ -1,0 +1,272 @@
+{
+  "run": {
+    "model": "qwen3-1.7b",
+    "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "mode": "thinking",
+    "load_config": "gpu-fp16-nf4-sdpa",
+    "chat_template_kwargs": {
+      "enable_thinking": true
+    },
+    "budgets": {
+      "numeric": [
+        512,
+        2048
+      ],
+      "multiple_choice": [
+        32,
+        1024
+      ],
+      "yes_no": [
+        16,
+        1024
+      ],
+      "instruction_following": [
+        1024,
+        2048
+      ]
+    },
+    "n_requested": 50,
+    "pool": "pilot",
+    "decoding": "sampled (generation_config)",
+    "sampling": {
+      "temperature": 0.6,
+      "top_p": 0.95,
+      "top_k": 20
+    },
+    "started_at": "20261231T230108Z",
+    "load_metadata": {
+      "load_time_s": 8.516893199994229,
+      "rss_before_load_mib": 733.0546875,
+      "rss_after_load_mib": 879.57421875,
+      "attn_implementation_actual": "sdpa",
+      "param_dtype_actual": "torch.float16",
+      "footprint_mib": 1265.736572265625,
+      "num_parameters_loaded": 1015931904,
+      "model_allocated_mib": 1350.34619140625,
+      "model_reserved_mib": 2964.0,
+      "loading_peak_allocated_mib": 2538.345703125,
+      "device_placement_module_counts": {
+        "0": 1
+      },
+      "int8_layers": 0,
+      "int4_layers": 196,
+      "vendor_generation_config": {
+        "do_sample": true,
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "top_k": 20
+      }
+    },
+    "code_state": {
+      "commit": "870b393104e69e6a42afed2c82fa57a8d65955d8",
+      "modified_or_untracked": [],
+      "uncommitted_diff_sha256": null,
+      "untracked_file_sha256": {},
+      "loaded_modules_sha256": {
+        "src/llmlab/__init__.py": "378768cd06338a66f0383337ffe26d9933a8d92641cb39722194a1be5b2cfa61",
+        "src/llmlab/evals/__init__.py": "b355ceab5697e6cf1f2e6f31ab7056dc57297c2699f02d0d60f920740b4d992b",
+        "src/llmlab/evals/extract.py": "c8683564467d10cd3eeac86a508bc23d38ae0bcd7da677f42e3da63c07d3a10f",
+        "src/llmlab/evals/ifeval.py": "f7335d7496e7468cef9d81c4fb976d2ae9ad8ac77c54e1bc062290e126535802",
+        "src/llmlab/evals/records.py": "366206f0ab2401f17c30c51ef99b429c95c02c16de4f4ed0960ee07607f0a9ca",
+        "src/llmlab/evals/registry.py": "93b7d1271e24c15d77940e373e75738f100e0730867d5214851789c2b7c31a0e",
+        "src/llmlab/loader.py": "4f757e7d74b03ede521412e48cfdf24f19b1e9f71e1d08ce964424388a9f94b9",
+        "src/llmlab/memory.py": "67471d6b643a27986434e706ff9207bd88dfaee663f7074017742f4301436ac4",
+        "src/llmlab/paths.py": "53f69be2cf0e179e362ae00c8aeea884e37c055a74fab8a505ed0fe92ff53f4c",
+        "src/llmlab/provenance.py": "19353215480eb885cd1c3e472912eeb90544c651521763077e3696db2a655e52",
+        "src/llmlab/registry.py": "007eb19f50a2cefb690d50c1de014a9e5c616820a8b0543dfa49769cfac9fdbb",
+        "src/llmlab/telemetry.py": "236239821a7ce7a7417b4f86e5d9e3584bf8351fe1d88909c9a3d91429b4a7c8"
+      }
+    }
+  },
+  "datasets": {
+    "arc_easy": {
+      "n": 50,
+      "strict": {
+        "n": 50,
+        "accuracy": 0.0,
+        "accuracy_ci95": [
+          0.0,
+          0.07134760017861413
+        ],
+        "correct": 0,
+        "incorrect": 0,
+        "format_failure": 50,
+        "ambiguous": 0,
+        "accuracy_given_answer": null
+      },
+      "normalized": {
+        "n": 50,
+        "accuracy": 0.22,
+        "accuracy_ci95": [
+          0.1275391591451957,
+          0.35241549695482816
+        ],
+        "correct": 11,
+        "incorrect": 5,
+        "format_failure": 8,
+        "ambiguous": 26,
+        "accuracy_given_answer": 0.6875
+      },
+      "n_error": 0,
+      "invalid_response_rate": 0.32,
+      "empty_answer_rate": 0.12,
+      "hit_budget_rate": 0.32,
+      "thinking_truncated_rate": 0.1,
+      "prompt_tokens_mean": 70.32,
+      "generated_tokens_mean": 797.26,
+      "thinking_tokens_mean": 610.36,
+      "latency_s_mean": 55.037855740000374,
+      "latency_s_median": 56.69279835000634,
+      "peak_vram_mib_max": 1523.77880859375,
+      "energy_j_mean": null,
+      "energy_j_per_generated_token": null,
+      "energy_method": [
+        "nvml_energy_counter"
+      ],
+      "spill_items": 50
+    },
+    "boolq": {
+      "n": 50,
+      "strict": {
+        "n": 50,
+        "accuracy": 0.76,
+        "accuracy_ci95": [
+          0.6258731612803865,
+          0.8570260866267341
+        ],
+        "correct": 38,
+        "incorrect": 11,
+        "format_failure": 1,
+        "ambiguous": 0,
+        "accuracy_given_answer": 0.7755102040816326
+      },
+      "normalized": {
+        "n": 50,
+        "accuracy": 0.76,
+        "accuracy_ci95": [
+          0.6258731612803865,
+          0.8570260866267341
+        ],
+        "correct": 38,
+        "incorrect": 11,
+        "format_failure": 1,
+        "ambiguous": 0,
+        "accuracy_given_answer": 0.7755102040816326
+      },
+      "n_error": 0,
+      "invalid_response_rate": 0.02,
+      "empty_answer_rate": 0.02,
+      "hit_budget_rate": 0.02,
+      "thinking_truncated_rate": 0.02,
+      "prompt_tokens_mean": 158.94,
+      "generated_tokens_mean": 297.84,
+      "thinking_tokens_mean": 294.72,
+      "latency_s_mean": 20.693202829996007,
+      "latency_s_median": 16.292842499984545,
+      "peak_vram_mib_max": 1540.64990234375,
+      "energy_j_mean": null,
+      "energy_j_per_generated_token": null,
+      "energy_method": [
+        "nvml_energy_counter"
+      ],
+      "spill_items": 50
+    },
+    "gsm8k": {
+      "n": 50,
+      "strict": {
+        "n": 50,
+        "accuracy": 0.74,
+        "accuracy_ci95": [
+          0.6044684262151608,
+          0.8412847256991044
+        ],
+        "correct": 37,
+        "incorrect": 0,
+        "format_failure": 13,
+        "ambiguous": 0,
+        "accuracy_given_answer": 1.0
+      },
+      "normalized": {
+        "n": 50,
+        "accuracy": 0.8,
+        "accuracy_ci95": [
+          0.6696289395351799,
+          0.8875625003576518
+        ],
+        "correct": 40,
+        "incorrect": 0,
+        "format_failure": 10,
+        "ambiguous": 0,
+        "accuracy_given_answer": 1.0
+      },
+      "n_error": 0,
+      "invalid_response_rate": 0.2,
+      "empty_answer_rate": 0.2,
+      "hit_budget_rate": 0.18,
+      "thinking_truncated_rate": 0.2,
+      "prompt_tokens_mean": 95.42,
+      "generated_tokens_mean": 1074.62,
+      "thinking_tokens_mean": 979.14,
+      "latency_s_mean": 75.76295198200096,
+      "latency_s_median": 65.49615694998647,
+      "peak_vram_mib_max": 1672.900390625,
+      "energy_j_mean": null,
+      "energy_j_per_generated_token": null,
+      "energy_method": [
+        "nvml_energy_counter"
+      ],
+      "spill_items": 50
+    },
+    "ifeval": {
+      "n": 50,
+      "strict": {
+        "n": 0,
+        "accuracy": null,
+        "accuracy_ci95": null,
+        "correct": 0,
+        "incorrect": 0,
+        "format_failure": 0,
+        "ambiguous": 0,
+        "accuracy_given_answer": null
+      },
+      "normalized": {
+        "n": 0,
+        "accuracy": null,
+        "accuracy_ci95": null,
+        "correct": 0,
+        "incorrect": 0,
+        "format_failure": 0,
+        "ambiguous": 0,
+        "accuracy_given_answer": null
+      },
+      "ifeval": {
+        "n_prompts": 50,
+        "n_prompts_scorable": 50,
+        "n_prompts_unscorable": 0,
+        "prompt_strict": 0.74,
+        "prompt_loose": 0.78,
+        "n_instructions_supported": 67,
+        "instruction_strict": 0.7761194029850746,
+        "instruction_loose": 0.8059701492537313,
+        "note": "Port of the reference checkers; see results/evals/ifeval_validation for agreement with the reference evaluator. Pilot subsets are not comparable to published IFEval scores."
+      },
+      "n_error": 0,
+      "invalid_response_rate": 0.1,
+      "empty_answer_rate": 0.06,
+      "hit_budget_rate": 0.1,
+      "thinking_truncated_rate": 0.06,
+      "prompt_tokens_mean": 48.86,
+      "generated_tokens_mean": 852.3,
+      "thinking_tokens_mean": 577.8,
+      "latency_s_mean": 59.533428022002916,
+      "latency_s_median": 49.25599335000152,
+      "peak_vram_mib_max": 1656.85009765625,
+      "energy_j_mean": null,
+      "energy_j_per_generated_token": null,
+      "energy_method": [
+        "nvml_energy_counter"
+      ],
+      "spill_items": 50
+    }
+  }
+}

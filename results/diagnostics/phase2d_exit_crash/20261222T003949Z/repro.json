@@ -1,0 +1,131 @@
+{
+ "versions": {
+  "python": "3.12.12",
+  "torch": "2.11.0+cu128",
+  "torch_cuda": "12.8",
+  "cudnn": 91900,
+  "device": "NVIDIA GeForce RTX 3050 Laptop GPU"
+ },
+ "results": [
+  {
+   "variant": "load_unload_model",
+   "rep": 0,
+   "exit_code": 0,
+   "hex": "0x0",
+   "seconds": 7.2,
+   "printed_done": true,
+   "stderr_tail": []
+  },
+  {
+   "variant": "load_unload_model",
+   "rep": 1,
+   "exit_code": 0,
+   "hex": "0x0",
+   "seconds": 5.8,
+   "printed_done": true,
+   "stderr_tail": []
+  },
+  {
+   "variant": "telemetry_sampler_only",
+   "rep": 0,
+   "exit_code": 0,
+   "hex": "0x0",
+   "seconds": 2.6,
+   "printed_done": true,
+   "stderr_tail": []
+  },
+  {
+   "variant": "telemetry_sampler_only",
+   "rep": 1,
+   "exit_code": 0,
+   "hex": "0x0",
+   "seconds": 2.6,
+   "printed_done": true,
+   "stderr_tail": []
+  },
+  {
+   "variant": "preflight_capture_only",
+   "rep": 0,
+   "exit_code": 0,
+   "hex": "0x0",
+   "seconds": 5.6,
+   "printed_done": true,
+   "stderr_tail": []
+  },
+  {
+   "variant": "preflight_capture_only",
+   "rep": 1,
+   "exit_code": 0,
+   "hex": "0x0",
+   "seconds": 6.8,
+   "printed_done": true,
+   "stderr_tail": []
+  },
+  {
+   "variant": "host_cpu_describe_only",
+   "rep": 0,
+   "exit_code": 0,
+   "hex": "0x0",
+   "seconds": 2.3,
+   "printed_done": true,
+   "stderr_tail": []
+  },
+  {
+   "variant": "host_cpu_describe_only",
+   "rep": 1,
+   "exit_code": 0,
+   "hex": "0x0",
+   "seconds": 2.4,
+   "printed_done": true,
+   "stderr_tail": []
+  },
+  {
+   "variant": "profile_stage_no_sampler",
+   "rep": 0,
+   "exit_code": 0,
+   "hex": "0x0",
+   "seconds": 17.1,
+   "printed_done": true,
+   "stderr_tail": [
+    "C:\\Users\\gvsak\\ai-engineering-portfolio\\llm-engineering-lab\\.venv\\Lib\\site-packages\\torch\\profiler\\profiler.py:224: UserWarning: Warning: Profiler clears events at the end of each cycle.Only events from the current cycle will be reported.To keep events across cycles, set acc_events=True.",
+    "  _warn_once("
+   ]
+  },
+  {
+   "variant": "profile_stage_no_sampler",
+   "rep": 1,
+   "exit_code": 0,
+   "hex": "0x0",
+   "seconds": 18.2,
+   "printed_done": true,
+   "stderr_tail": [
+    "C:\\Users\\gvsak\\ai-engineering-portfolio\\llm-engineering-lab\\.venv\\Lib\\site-packages\\torch\\profiler\\profiler.py:224: UserWarning: Warning: Profiler clears events at the end of each cycle.Only events from the current cycle will be reported.To keep events across cycles, set acc_events=True.",
+    "  _warn_once("
+   ]
+  },
+  {
+   "variant": "profile_stage_with_sampler",
+   "rep": 0,
+   "exit_code": 0,
+   "hex": "0x0",
+   "seconds": 18.4,
+   "printed_done": true,
+   "stderr_tail": [
+    "C:\\Users\\gvsak\\ai-engineering-portfolio\\llm-engineering-lab\\.venv\\Lib\\site-packages\\torch\\profiler\\profiler.py:224: UserWarning: Warning: Profiler clears events at the end of each cycle.Only events from the current cycle will be reported.To keep events across cycles, set acc_events=True.",
+    "  _warn_once("
+   ]
+  },
+  {
+   "variant": "profile_stage_with_sampler",
+   "rep": 1,
+   "exit_code": 0,
+   "hex": "0x0",
+   "seconds": 19.0,
+   "printed_done": true,
+   "stderr_tail": [
+    "C:\\Users\\gvsak\\ai-engineering-portfolio\\llm-engineering-lab\\.venv\\Lib\\site-packages\\torch\\profiler\\profiler.py:224: UserWarning: Warning: Profiler clears events at the end of each cycle.Only events from the current cycle will be reported.To keep events across cycles, set acc_events=True.",
+    "  _warn_once("
+   ]
+  }
+ ]
+}

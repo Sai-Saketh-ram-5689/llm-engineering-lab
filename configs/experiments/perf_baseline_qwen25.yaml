@@ -1,0 +1,33 @@
+# Phase 2 baseline grid for the two cached Qwen2.5 models (exploratory).
+# 20 repetitions per condition: enough to report p90/p95 and bootstrap CIs
+# (see llmlab.stats gates). Expected duration: roughly 1-2 hours on an RTX
+# 3050 Laptop GPU. Run on AC power with a fixed Windows power mode and record
+# both in RESEARCH_PROGRESS.md.
+experiment: inference_performance
+name: perf_baseline_qwen25
+seed: 20261219
+models:
+  - qwen2.5-0.5b-instruct
+  - qwen2.5-1.5b-instruct
+load_configs:
+  - {precision: fp16, quantization: none, device: gpu, attn_implementation: sdpa}
+  - {precision: bf16, quantization: none, device: gpu, attn_implementation: sdpa}
+  - {precision: fp16, quantization: int8, device: gpu, attn_implementation: sdpa}
+  - {precision: fp16, quantization: nf4, device: gpu, attn_implementation: sdpa}
+  - {precision: fp16, quantization: nf4_double, device: gpu, attn_implementation: sdpa}
+workload:
+  input_tokens: [128, 512, 2048]
+  output_tokens: [128]
+  batch_sizes: [1]
+  use_cache: [true]
+  decoding: {do_sample: false}
+  force_output_length: true
+protocol:
+  repetitions: 20
+  warmup_runs: 3
+  cold_start_probe: true
+  randomize_trial_order: true
+  randomize_group_order: true
+telemetry:
+  enabled: true
+  interval_ms: 100

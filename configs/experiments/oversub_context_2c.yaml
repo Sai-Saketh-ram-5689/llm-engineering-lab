@@ -1,0 +1,44 @@
+# PRE-REGISTERED DESCRIPTIVE CAPACITY STUDY. Phase 2C memory oversubscription.
+# Protocol: docs/protocols/phase2c_oversubscription.md (criteria fixed before running).
+# NVIDIA sysmem fallback: driver default (enabled), by user decision 2026-12-19.
+experiment: inference_performance
+name: oversub_context_2c
+seed: 2026121920
+models:
+  - qwen2.5-0.5b-instruct
+  - qwen2.5-1.5b-instruct
+load_configs:
+  - {precision: fp16, quantization: none, device: gpu, attn_implementation: sdpa}
+  - {precision: fp16, quantization: none, device: gpu, attn_implementation: sdpa, sdpa_backend: cudnn}
+  - {precision: fp16, quantization: nf4, device: gpu, attn_implementation: sdpa}
+  - {precision: fp16, quantization: nf4, device: gpu, attn_implementation: sdpa, sdpa_backend: cudnn}
+exclude_groups:
+  - {model: qwen2.5-0.5b-instruct, load_config: gpu-fp16-nf4-sdpa}
+  - {model: qwen2.5-0.5b-instruct, load_config: gpu-fp16-nf4-sdpa-cudnn}
+  - {model: qwen2.5-1.5b-instruct, load_config: gpu-fp16-none-sdpa}
+  - {model: qwen2.5-1.5b-instruct, load_config: gpu-fp16-none-sdpa-cudnn}
+workload:
+  input_tokens: [256, 512, 1024, 2048, 3072, 4096, 5120, 6144, 8192]
+  output_tokens: [32]
+  batch_sizes: [1]
+  use_cache: [true]
+  decoding: {do_sample: false}
+  force_output_length: true
+protocol:
+  mode: capacity            # ascending lengths; a group stops at its first OOM or timeout
+  repetitions: 3
+  warmup_runs: 1
+  cold_start_probe: true
+  require_ac_power: true
+  max_gpu_temp_c: 80
+  cooldown_target_c: 70
+  max_cooldown_s: 300
+  trial_timeout_s: 180
+  min_available_ram_mib: 1024
+  spill_threshold_mib: 64
+  max_consecutive_errors: 2
+telemetry:
+  enabled: true
+  interval_ms: 100
+manual_environment:
+  nvidia_sysmem_fallback_policy: "driver default (fallback enabled); user decision 2026-12-19"

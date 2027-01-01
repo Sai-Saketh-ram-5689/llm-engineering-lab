@@ -1,0 +1,37 @@
+{
+  "tag": "ci_20261230",
+  "profile": "ci (GPU and optional libraries blocked)",
+  "blocked_modules": [
+    "torch",
+    "torchvision",
+    "torchaudio",
+    "transformers",
+    "accelerate",
+    "bitsandbytes",
+    "safetensors",
+    "huggingface_hub",
+    "datasets",
+    "pynvml",
+    "nvidia",
+    "triton",
+    "langdetect",
+    "nltk",
+    "absl",
+    "immutabledict",
+    "pyarrow",
+    "matplotlib",
+    "scipy"
+  ],
+  "finished_at": "2026-12-30T17:19:42+00:00",
+  "python": "3.12.12",
+  "tests_run": 293,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 2,
+  "ok": true,
+  "failed_tests": [],
+  "skipped_tests": [
+    "test_required_kwargs_match_the_reference (test_ifeval_kwargs.ReferenceContractTest.test_required_kwargs_match_the_reference)",
+    "test_tiny_run_resume_and_validate (test_integration_perf.TestPerfEndToEnd.test_tiny_run_resume_and_validate)"
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "status": "completed_with_missing",
+  "history": [
+    {
+      "status": "running",
+      "at": "2026-12-19T07:26:22.129+00:00"
+    },
+    {
+      "status": "completed_with_missing",
+      "at": "2026-12-19T07:41:46.224+00:00",
+      "counts": {
+        "success": 20,
+        "oom": 2,
+        "error": 0,
+        "skipped_done": 0
+      }
+    }
+  ],
+  "sessions": [
+    {
+      "started_at": "2026-12-19T07:26:22.095+00:00",
+      "git_commit": "503d4469ed447c9276373bb4c9f0d863be6745eb",
+      "git_commit_changed": false,
+      "software": {
+        "python": "3.12.12",
+        "python_implementation": "CPython",
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6",
+        "accelerate": "1.16.0",
+        "bitsandbytes": "0.50.2",
+        "huggingface-hub": "0.36.2",
+        "safetensors": "0.8.0",
+        "tokenizers": "0.22.2",
+        "numpy": "2.5.4",
+        "pandas": "3.1.1",
+        "psutil": "7.2.2",
+        "pyyaml": "6.0.4",
+        "nvidia-ml-py": "13.620.70",
+        "torch_cuda": "12.8",
+        "cudnn": 91900
+      }
+    }
+  ]
+}

@@ -1,0 +1,392 @@
+{
+  "n_prompts": 139,
+  "n_prompts_scorable": 139,
+  "n_instruction_checks": 139,
+  "n_instruction_checks_scored": 139,
+  "instruction_types_covered": 25,
+  "instruction_types_not_covered": [],
+  "prompt_level_agreement": {
+    "strict": 1.0,
+    "loose": 1.0
+  },
+  "instruction_level_agreement": {
+    "strict": 1.0,
+    "loose": 1.0
+  },
+  "n_disagreements": 0,
+  "n_prompt_disagreements": 0,
+  "passed": true,
+  "per_instruction": {
+    "change_case:capital_word_frequency": {
+      "n": 5,
+      "agree_strict": 5,
+      "agree_loose": 5,
+      "unsupported": 0
+    },
+    "change_case:english_capital": {
+      "n": 5,
+      "agree_strict": 5,
+      "agree_loose": 5,
+      "unsupported": 0
+    },
+    "change_case:english_lowercase": {
+      "n": 6,
+      "agree_strict": 6,
+      "agree_loose": 6,
+      "unsupported": 0
+    },
+    "combination:repeat_prompt": {
+      "n": 3,
+      "agree_strict": 3,
+      "agree_loose": 3,
+      "unsupported": 0
+    },
+    "combination:two_responses": {
+      "n": 6,
+      "agree_strict": 6,
+      "agree_loose": 6,
+      "unsupported": 0
+    },
+    "detectable_content:number_placeholders": {
+      "n": 5,
+      "agree_strict": 5,
+      "agree_loose": 5,
+      "unsupported": 0
+    },
+    "detectable_content:postscript": {
+      "n": 6,
+      "agree_strict": 6,
+      "agree_loose": 6,
+      "unsupported": 0
+    },
+    "detectable_format:constrained_response": {
+      "n": 5,
+      "agree_strict": 5,
+      "agree_loose": 5,
+      "unsupported": 0
+    },
+    "detectable_format:json_format": {
+      "n": 8,
+      "agree_strict": 8,
+      "agree_loose": 8,
+      "unsupported": 0
+    },
+    "detectable_format:multiple_sections": {
+      "n": 4,
+      "agree_strict": 4,
+      "agree_loose": 4,
+      "unsupported": 0
+    },
+    "detectable_format:number_bullet_lists": {
+      "n": 7,
+      "agree_strict": 7,
+      "agree_loose": 7,
+      "unsupported": 0
+    },
+    "detectable_format:number_highlighted_sections": {
+      "n": 6,
+      "agree_strict": 6,
+      "agree_loose": 6,
+      "unsupported": 0
+    },
+    "detectable_format:title": {
+      "n": 5,
+      "agree_strict": 5,
+      "agree_loose": 5,
+      "unsupported": 0
+    },
+    "keywords:existence": {
+      "n": 5,
+      "agree_strict": 5,
+      "agree_loose": 5,
+      "unsupported": 0
+    },
+    "keywords:forbidden_words": {
+      "n": 4,
+      "agree_strict": 4,
+      "agree_loose": 4,
+      "unsupported": 0
+    },
+    "keywords:frequency": {
+      "n": 8,
+      "agree_strict": 8,
+      "agree_loose": 8,
+      "unsupported": 0
+    },
+    "keywords:letter_frequency": {
+      "n": 6,
+      "agree_strict": 6,
+      "agree_loose": 6,
+      "unsupported": 0
+    },
+    "language:response_language": {
+      "n": 4,
+      "agree_strict": 4,
+      "agree_loose": 4,
+      "unsupported": 0
+    },
+    "length_constraints:nth_paragraph_first_word": {
+      "n": 9,
+      "agree_strict": 9,
+      "agree_loose": 9,
+      "unsupported": 0
+    },
+    "length_constraints:number_paragraphs": {
+      "n": 6,
+      "agree_strict": 6,
+      "agree_loose": 6,
+      "unsupported": 0
+    },
+    "length_constraints:number_sentences": {
+      "n": 5,
+      "agree_strict": 5,
+      "agree_loose": 5,
+      "unsupported": 0
+    },
+    "length_constraints:number_words": {
+      "n": 5,
+      "agree_strict": 5,
+      "agree_loose": 5,
+      "unsupported": 0
+    },
+    "punctuation:no_comma": {
+      "n": 5,
+      "agree_strict": 5,
+      "agree_loose": 5,
+      "unsupported": 0
+    },
+    "startend:end_checker": {
+      "n": 5,
+      "agree_strict": 5,
+      "agree_loose": 5,
+      "unsupported": 0
+    },
+    "startend:quotation": {
+      "n": 6,
+      "agree_strict": 6,
+      "agree_loose": 6,
+      "unsupported": 0
+    }
+  },
+  "disagreements": [],
+  "prompt_disagreements": [],
+  "unscorable_prompts": [],
+  "coverage": {
+    "n_reference_types": 25,
+    "n_available_now": 25,
+    "unavailable_now": [],
+    "requirements": {
+      "language:response_language": "langdetect",
+      "length_constraints:number_sentences": "nltk",
+      "change_case:capital_word_frequency": "nltk",
+      "change_case:english_capital": "langdetect",
+      "change_case:english_lowercase": "langdetect"
+    },
+    "langdetect_seeded": true
+  },
+  "reference_nondeterministic_probe": {
+    "n_probes": 15,
+    "all_declined": true,
+    "probes": [
+      {
+        "instruction_id": "keywords:letter_frequency",
+        "kwargs": {
+          "letter": " Z ",
+          "let_relation": "at least",
+          "let_frequency": 2
+        },
+        "declined": true,
+        "reason": "letter=' Z ' is not a single a-z character; the reference substitutes a random letter, so its verdict is not reproducible",
+        "flagged_nondeterministic": true
+      },
+      {
+        "instruction_id": "keywords:letter_frequency",
+        "kwargs": {
+          "letter": "#",
+          "let_relation": "less than",
+          "let_frequency": 2
+        },
+        "declined": true,
+        "reason": "letter='#' is not a single a-z character; the reference substitutes a random letter, so its verdict is not reproducible",
+        "flagged_nondeterministic": true
+      },
+      {
+        "instruction_id": "keywords:letter_frequency",
+        "kwargs": {
+          "letter": "!",
+          "let_relation": "at least",
+          "let_frequency": 1
+        },
+        "declined": true,
+        "reason": "letter='!' is not a single a-z character; the reference substitutes a random letter, so its verdict is not reproducible",
+        "flagged_nondeterministic": true
+      },
+      {
+        "instruction_id": "keywords:letter_frequency",
+        "kwargs": {
+          "letter": "",
+          "let_relation": "at least",
+          "let_frequency": 1
+        },
+        "declined": true,
+        "reason": "letter='' is not a single a-z character; the reference substitutes a random letter, so its verdict is not reproducible",
+        "flagged_nondeterministic": true
+      },
+      {
+        "instruction_id": "keywords:letter_frequency",
+        "kwargs": {
+          "letter": "z",
+          "let_relation": "at least"
+        },
+        "declined": true,
+        "reason": "the reference draws 'let_frequency' at random when it is absent",
+        "flagged_nondeterministic": true
+      },
+      {
+        "instruction_id": "keywords:frequency",
+        "kwargs": {
+          "keyword": "the",
+          "relation": "at least"
+        },
+        "declined": true,
+        "reason": "the reference draws 'frequency' at random when it is absent",
+        "flagged_nondeterministic": true
+      },
+      {
+        "instruction_id": "keywords:frequency",
+        "kwargs": {
+          "keyword": "",
+          "relation": "at least",
+          "frequency": 1
+        },
+        "declined": true,
+        "reason": "the reference draws 'keyword' at random when it is empty",
+        "flagged_nondeterministic": true
+      },
+      {
+        "instruction_id": "keywords:existence",
+        "kwargs": {
+          "keywords": []
+        },
+        "declined": true,
+        "reason": "the reference draws 'keywords' at random when it is empty",
+        "flagged_nondeterministic": true
+      },
+      {
+        "instruction_id": "length_constraints:nth_paragraph_first_word",
+        "kwargs": {
+          "num_paragraphs": 2,
+          "nth_paragraph": 3,
+          "first_word": "b"
+        },
+        "declined": true,
+        "reason": "nth_paragraph=3 is outside 1..num_paragraphs=2; the reference redraws it from randint(1, 3), so its verdict is not reproducible",
+        "flagged_nondeterministic": true
+      },
+      {
+        "instruction_id": "length_constraints:nth_paragraph_first_word",
+        "kwargs": {
+          "num_paragraphs": 2,
+          "nth_paragraph": 0,
+          "first_word": "b"
+        },
+        "declined": true,
+        "reason": "nth_paragraph=0 is outside 1..num_paragraphs=2; the reference redraws it from randint(1, 3), so its verdict is not reproducible",
+        "flagged_nondeterministic": true
+      },
+      {
+        "instruction_id": "length_constraints:number_words",
+        "kwargs": {
+          "relation": "at least",
+          "num_words": -1
+        },
+        "declined": true,
+        "reason": "the reference draws 'num_words' at random when it is negative",
+        "flagged_nondeterministic": true
+      },
+      {
+        "instruction_id": "length_constraints:number_words",
+        "kwargs": {
+          "relation": "at least"
+        },
+        "declined": true,
+        "reason": "the reference draws 'num_words' at random when it is absent",
+        "flagged_nondeterministic": true
+      },
+      {
+        "instruction_id": "detectable_content:number_placeholders",
+        "kwargs": {},
+        "declined": true,
+        "reason": "the reference draws 'num_placeholders' at random when it is absent",
+        "flagged_nondeterministic": true
+      },
+      {
+        "instruction_id": "startend:end_checker",
+        "kwargs": {},
+        "declined": true,
+        "reason": "the reference draws 'end_phrase' at random when it is absent",
+        "flagged_nondeterministic": true
+      },
+      {
+        "instruction_id": "language:response_language",
+        "kwargs": {},
+        "declined": true,
+        "reason": "the reference draws 'language' at random when it is absent",
+        "flagged_nondeterministic": true
+      }
+    ]
+  },
+  "dataset_scan": {
+    "dataset": "ifeval",
+    "split": "train",
+    "revision": "966cd89545d6b6acfd7638bc708b98261ca58e84",
+    "n_rows": 541,
+    "n_affected_instructions": 2,
+    "by_pool": {
+      "confirmatory": 2
+    },
+    "affected": [
+      {
+        "index": 19,
+        "key": 1122,
+        "instruction_id": "keywords:letter_frequency",
+        "kwargs": {
+          "let_relation": "at least",
+          "letter": "#",
+          "let_frequency": 4
+        },
+        "reason": "letter='#' is not a single a-z character; the reference substitutes a random letter, so its verdict is not reproducible",
+        "pool": "confirmatory"
+      },
+      {
+        "index": 22,
+        "key": 1129,
+        "instruction_id": "keywords:letter_frequency",
+        "kwargs": {
+          "let_relation": "at least",
+          "letter": "!",
+          "let_frequency": 6
+        },
+        "reason": "letter='!' is not a single a-z character; the reference substitutes a random letter, so its verdict is not reproducible",
+        "pool": "confirmatory"
+      }
+    ]
+  },
+  "source": "synthetic edge cases",
+  "environment": {
+    "package_versions": {
+      "langdetect": "1.0.9",
+      "nltk": "3.10.4",
+      "absl-py": "2.5.1",
+      "immutabledict": "4.3.1"
+    },
+    "reference_sha256": [
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 *__init__.py",
+      "35decc06000718487f44d7deafa6d3f48a8ec0886281edf40162c0265b7d248c *evaluation_lib.py",
+      "60e086f5342a03ce8e18b64bbcccf86308f523c08aa826707a562150a52f3edf *instructions.py",
+      "ec92d72c264f6d906978613085db262356174300370a3fffe6fefd5969ce9cfc *instructions_registry.py",
+      "a73797261eee5bf447e279d82a2b700b1bdd3cb1193412dbab1270a85832bc6b *instructions_util.py"
+    ],
+    "python": "3.12.12"
+  }
+}

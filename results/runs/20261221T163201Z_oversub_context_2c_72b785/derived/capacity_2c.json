@@ -1,0 +1,736 @@
+{
+  "run": "20261221T163201Z_oversub_context_2c_72b785",
+  "groups": {
+    "qwen2.5-0.5b-instruct|gpu-fp16-none-sdpa": {
+      "per_length": [
+        {
+          "L": 256,
+          "n": 3,
+          "n_success": 3,
+          "statuses": [
+            "success"
+          ],
+          "direct_spill_any": false,
+          "direct_spill_measured": true,
+          "max_spill_direct_mib": 0.0,
+          "inferred_spill_any": false,
+          "median_ttft_ms": 51.112999999531894,
+          "median_tpot_ms": 41.37101612902752,
+          "max_peak_reserved_mib": 988.0,
+          "meets_criteria": true,
+          "practical": true
+        },
+        {
+          "L": 512,
+          "n": 3,
+          "n_success": 3,
+          "statuses": [
+            "success"
+          ],
+          "direct_spill_any": false,
+          "direct_spill_measured": true,
+          "max_spill_direct_mib": 0.0,
+          "inferred_spill_any": false,
+          "median_ttft_ms": 80.22519999940414,
+          "median_tpot_ms": 38.39990322581622,
+          "max_peak_reserved_mib": 1018.0,
+          "meets_criteria": true,
+          "practical": true
+        },
+        {
+          "L": 1024,
+          "n": 3,
+          "n_success": 3,
+          "statuses": [
+            "success"
+          ],
+          "direct_spill_any": false,
+          "direct_spill_measured": true,
+          "max_spill_direct_mib": 0.0,
+          "inferred_spill_any": false,
+          "median_ttft_ms": 210.2298999998311,
+          "median_tpot_ms": 42.72469999998594,
+          "max_peak_reserved_mib": 1152.0,
+          "meets_criteria": true,
+          "practical": true
+        },
+        {
+          "L": 2048,
+          "n": 3,
+          "n_success": 3,
+          "statuses": [
+            "success"
+          ],
+          "direct_spill_any": false,
+          "direct_spill_measured": true,
+          "max_spill_direct_mib": 0.0,
+          "inferred_spill_any": false,
+          "median_ttft_ms": 625.770199998442,
+          "median_tpot_ms": 39.20853225803688,
+          "max_peak_reserved_mib": 1616.0,
+          "meets_criteria": true,
+          "practical": true
+        },
+        {
+          "L": 3072,
+          "n": 3,
+          "n_success": 3,
+          "statuses": [
+            "success"
+          ],
+          "direct_spill_any": false,
+          "direct_spill_measured": true,
+          "max_spill_direct_mib": 0.0,
+          "inferred_spill_any": false,
+          "median_ttft_ms": 1338.4550000009767,
+          "median_tpot_ms": 39.161816128985414,
+          "max_peak_reserved_mib": 2642.0,
+          "meets_criteria": true,
+          "practical": true
+        },
+        {
+          "L": 4096,
+          "n": 3,
+          "n_success": 3,
+          "statuses": [
+            "success"
+          ],
+          "direct_spill_any": true,
+          "direct_spill_measured": true,
+          "max_spill_direct_mib": 576.0,
+          "inferred_spill_any": true,
+          "median_ttft_ms": 15725.413799998933,
+          "median_tpot_ms": 81.68702258063281,
+          "max_peak_reserved_mib": 4434.0,
+          "meets_criteria": false,
+          "practical": false
+        },
+        {
+          "L": 5120,
+          "n": 3,
+          "n_success": 3,
+          "statuses": [
+            "success"
+          ],
+          "direct_spill_any": true,
+          "direct_spill_measured": true,
+          "max_spill_direct_mib": 2800.0,
+          "inferred_spill_any": true,
+          "median_ttft_ms": 61262.29809999859,
+          "median_tpot_ms": 80.47572903225016,
+          "max_peak_reserved_mib": 7234.0,
+          "meets_criteria": false,
+          "practical": false
+        },
+        {
+          "L": 6144,
+          "n": 3,
+          "n_success": 3,
+          "statuses": [
+            "success"
+          ],
+          "direct_spill_any": true,
+          "direct_spill_measured": true,
+          "max_spill_direct_mib": 2148.0,
+          "inferred_spill_any": true,
+          "median_ttft_ms": 45897.217399999136,
+          "median_tpot_ms": 74.72115806452959,
+          "max_peak_reserved_mib": 9250.0,
+          "meets_criteria": false,
+          "practical": false
+        },
+        {
+          "L": 8192,
+          "n": 3,
+          "n_success": 3,
+          "statuses": [
+            "success"
+          ],
+          "direct_spill_any": true,
+          "direct_spill_measured": true,
+          "max_spill_direct_mib": 3776.0,
+          "inferred_spill_any": true,
+          "median_ttft_ms": 110154.61680000044,
+          "median_tpot_ms": 57.042319354819014,
+          "max_peak_reserved_mib": 9914.0,
+          "meets_criteria": false,
+          "practical": false
+        }
+      ],
+      "max_successful_context": 8192,
+      "max_practical_context": 3072,
+      "direct_oversubscription_threshold": 4096,
+      "inferred_oversubscription_threshold": 4096,
+      "direct_spill_measurable": true,
+      "first_failure": null,
+      "latency_degradation": {
+        "first_spill_L": 4096,
+        "observed_ttft_ms": 15725.413799998933,
+        "predicted_ttft_ms_no_spill": 2098.1986090576524,
+        "ttft_ratio": 7.494721296694389,
+        "fit_exponent": 1.6729363772788122,
+        "fit_points": [
+          1024,
+          2048,
+          3072
+        ],
+        "tpot_ratio_vs_L_min": 1.9744988212488699
+      }
+    },
+    "qwen2.5-0.5b-instruct|gpu-fp16-none-sdpa-cudnn": {
+      "per_length": [
+        {
+          "L": 256,
+          "n": 3,
+          "n_success": 3,
+          "statuses": [
+            "success"
+          ],
+          "direct_spill_any": false,
+          "direct_spill_measured": true,
+          "max_spill_direct_mib": 0.0,
+          "inferred_spill_any": false,
+          "median_ttft_ms": 53.007099999376805,
+          "median_tpot_ms": 55.94093225807874,
+          "max_peak_reserved_mib": 984.0,
+          "meets_criteria": true,
+          "practical": true
+        },
+        {
+          "L": 512,
+          "n": 3,
+          "n_success": 3,
+          "statuses": [
+            "success"
+          ],
+          "direct_spill_any": false,
+          "direct_spill_measured": true,
+          "max_spill_direct_mib": 0.0,
+          "inferred_spill_any": false,
+          "median_ttft_ms": 227.03759999967588,
+          "median_tpot_ms": 38.08022580649835,
+          "max_peak_reserved_mib": 1010.0,
+          "meets_criteria": true,
+          "practical": true
+        },
+        {
+          "L": 1024,
+          "n": 3,
+          "n_success": 3,
+          "statuses": [
+            "success"
+          ],
+          "direct_spill_any": false,
+          "direct_spill_measured": true,
+          "max_spill_direct_mib": 0.0,
+          "inferred_spill_any": false,
+          "median_ttft_ms": 212.99270000054094,
+          "median_tpot_ms": 28.24823548384771,
+          "max_peak_reserved_mib": 1036.0,
+          "meets_criteria": true,
+          "practical": true
+        },
+        {
+          "L": 2048,
+          "n": 3,
+          "n_success": 3,
+          "statuses": [
+            "success"
+          ],
+          "direct_spill_any": false,
+          "direct_spill_measured": true,
+          "max_spill_direct_mib": 0.0,
+          "inferred_spill_any": false,
+          "median_ttft_ms": 314.7312000000966,
+          "median_tpot_ms": 55.647619354849375,
+          "max_peak_reserved_mib": 1096.0,
+          "meets_criteria": true,
+          "practical": true
+        },
+        {
+          "L": 3072,
+          "n": 3,
+          "n_success": 3,
+          "statuses": [
+            "success"
+          ],
+          "direct_spill_any": false,
+          "direct_spill_measured": true,
+          "max_spill_direct_mib": 0.0,
+          "inferred_spill_any": false,
+          "median_ttft_ms": 404.4016999996529,
+          "median_tpot_ms": 69.42481290324424,
+          "max_peak_reserved_mib": 1200.0,
+          "meets_criteria": true,
+          "practical": true
+        },
+        {
+          "L": 4096,
+          "n": 3,
+          "n_success": 3,
+          "statuses": [
+            "success"
+          ],
+          "direct_spill_any": false,
+          "direct_spill_measured": true,
+          "max_spill_direct_mib": 0.0,
+          "inferred_spill_any": false,
+          "median_ttft_ms": 568.169799998941,
+          "median_tpot_ms": 76.82515161292442,
+          "max_peak_reserved_mib": 1314.0,
+          "meets_criteria": true,
+          "practical": true
+        },
+        {
+          "L": 5120,
+          "n": 3,
+          "n_success": 3,
+          "statuses": [
+            "success"
+          ],
+          "direct_spill_any": false,
+          "direct_spill_measured": true,
+          "max_spill_direct_mib": 0.0,
+          "inferred_spill_any": false,
+          "median_ttft_ms": 633.6889000012889,
+          "median_tpot_ms": 74.49382903224989,
+          "max_peak_reserved_mib": 1458.0,
+          "meets_criteria": true,
+          "practical": true
+        },
+        {
+          "L": 6144,
+          "n": 3,
+          "n_success": 3,
+          "statuses": [
+            "success"
+          ],
+          "direct_spill_any": false,
+          "direct_spill_measured": true,
+          "max_spill_direct_mib": 0.0,
+          "inferred_spill_any": false,
+          "median_ttft_ms": 713.0551000009291,
+          "median_tpot_ms": 61.24633870967955,
+          "max_peak_reserved_mib": 1632.0,
+          "meets_criteria": true,
+          "practical": true
+        },
+        {
+          "L": 8192,
+          "n": 3,
+          "n_success": 3,
+          "statuses": [
+            "success"
+          ],
+          "direct_spill_any": false,
+          "direct_spill_measured": true,
+          "max_spill_direct_mib": 0.0,
+          "inferred_spill_any": false,
+          "median_ttft_ms": 1063.8038000015513,
+          "median_tpot_ms": 54.006441935510544,
+          "max_peak_reserved_mib": 1860.0,
+          "meets_criteria": true,
+          "practical": true
+        }
+      ],
+      "max_successful_context": 8192,
+      "max_practical_context": 8192,
+      "direct_oversubscription_threshold": null,
+      "inferred_oversubscription_threshold": null,
+      "direct_spill_measurable": true,
+      "first_failure": null,
+      "latency_degradation": null
+    },
+    "qwen2.5-1.5b-instruct|gpu-fp16-nf4-sdpa": {
+      "per_length": [
+        {
+          "L": 256,
+          "n": 3,
+          "n_success": 3,
+          "statuses": [
+            "success"
+          ],
+          "direct_spill_any": false,
+          "direct_spill_measured": true,
+          "max_spill_direct_mib": 0.0,
+          "inferred_spill_any": false,
+          "median_ttft_ms": 143.0599000013899,
+          "median_tpot_ms": 78.93283225806249,
+          "max_peak_reserved_mib": 1252.0,
+          "meets_criteria": true,
+          "practical": true
+        },
+        {
+          "L": 512,
+          "n": 3,
+          "n_success": 3,
+          "statuses": [
+            "success"
+          ],
+          "direct_spill_any": false,
+          "direct_spill_measured": true,
+          "max_spill_direct_mib": 0.0,
+          "inferred_spill_any": false,
+          "median_ttft_ms": 269.4941999998264,
+          "median_tpot_ms": 79.50222580644375,
+          "max_peak_reserved_mib": 1262.0,
+          "meets_criteria": true,
+          "practical": true
+        },
+        {
+          "L": 1024,
+          "n": 3,
+          "n_success": 3,
+          "statuses": [
+            "success"
+          ],
+          "direct_spill_any": false,
+          "direct_spill_measured": true,
+          "max_spill_direct_mib": 0.0,
+          "inferred_spill_any": false,
+          "median_ttft_ms": 440.8815999995568,
+          "median_tpot_ms": 80.33879677420755,
+          "max_peak_reserved_mib": 1378.0,
+          "meets_criteria": true,
+          "practical": true
+        },
+        {
+          "L": 2048,
+          "n": 3,
+          "n_success": 3,
+          "statuses": [
+            "success"
+          ],
+          "direct_spill_any": false,
+          "direct_spill_measured": true,
+          "max_spill_direct_mib": 0.0,
+          "inferred_spill_any": false,
+          "median_ttft_ms": 1020.3283999999258,
+          "median_tpot_ms": 83.49813870964066,
+          "max_peak_reserved_mib": 1780.0,
+          "meets_criteria": true,
+          "practical": true
+        },
+        {
+          "L": 3072,
+          "n": 3,
+          "n_success": 3,
+          "statuses": [
+            "success"
+          ],
+          "direct_spill_any": false,
+          "direct_spill_measured": true,
+          "max_spill_direct_mib": 0.0,
+          "inferred_spill_any": false,
+          "median_ttft_ms": 1964.0908000001218,
+          "median_tpot_ms": 92.19617419353933,
+          "max_peak_reserved_mib": 2644.0,
+          "meets_criteria": true,
+          "practical": true
+        },
+        {
+          "L": 4096,
+          "n": 3,
+          "n_success": 3,
+          "statuses": [
+            "success"
+          ],
+          "direct_spill_any": true,
+          "direct_spill_measured": true,
+          "max_spill_direct_mib": 448.0,
+          "inferred_spill_any": true,
+          "median_ttft_ms": 12812.013599999773,
+          "median_tpot_ms": 77.26642258063704,
+          "max_peak_reserved_mib": 4180.0,
+          "meets_criteria": false,
+          "practical": false
+        },
+        {
+          "L": 5120,
+          "n": 3,
+          "n_success": 3,
+          "statuses": [
+            "success"
+          ],
+          "direct_spill_any": true,
+          "direct_spill_measured": true,
+          "max_spill_direct_mib": 2400.0,
+          "inferred_spill_any": true,
+          "median_ttft_ms": 54026.820099999895,
+          "median_tpot_ms": 77.68727096774982,
+          "max_peak_reserved_mib": 6580.0,
+          "meets_criteria": false,
+          "practical": false
+        },
+        {
+          "L": 6144,
+          "n": 3,
+          "n_success": 3,
+          "statuses": [
+            "success"
+          ],
+          "direct_spill_any": true,
+          "direct_spill_measured": true,
+          "max_spill_direct_mib": 3456.0,
+          "inferred_spill_any": true,
+          "median_ttft_ms": 84384.00189999993,
+          "median_tpot_ms": 85.2900161289947,
+          "max_peak_reserved_mib": 10036.0,
+          "meets_criteria": false,
+          "practical": false
+        },
+        {
+          "L": 8192,
+          "n": 3,
+          "n_success": 3,
+          "statuses": [
+            "success"
+          ],
+          "direct_spill_any": true,
+          "direct_spill_measured": true,
+          "max_spill_direct_mib": 128.0,
+          "inferred_spill_any": true,
+          "median_ttft_ms": 116453.02540000012,
+          "median_tpot_ms": 93.28978709673984,
+          "max_peak_reserved_mib": 10036.0,
+          "meets_criteria": false,
+          "practical": false
+        }
+      ],
+      "max_successful_context": 8192,
+      "max_practical_context": 3072,
+      "direct_oversubscription_threshold": 4096,
+      "inferred_oversubscription_threshold": 4096,
+      "direct_spill_measurable": true,
+      "first_failure": null,
+      "latency_degradation": {
+        "first_spill_L": 4096,
+        "observed_ttft_ms": 12812.013599999773,
+        "predicted_ttft_ms_no_spill": 2770.5831195943,
+        "ttft_ratio": 4.624302194505485,
+        "fit_exponent": 1.3438243594945452,
+        "fit_points": [
+          1024,
+          2048,
+          3072
+        ],
+        "tpot_ratio_vs_L_min": 0.9788882568919192
+      }
+    },
+    "qwen2.5-1.5b-instruct|gpu-fp16-nf4-sdpa-cudnn": {
+      "per_length": [
+        {
+          "L": 256,
+          "n": 3,
+          "n_success": 3,
+          "statuses": [
+            "success"
+          ],
+          "direct_spill_any": false,
+          "direct_spill_measured": true,
+          "max_spill_direct_mib": 0.0,
+          "inferred_spill_any": false,
+          "median_ttft_ms": 135.0328000007721,
+          "median_tpot_ms": 82.57637419357648,
+          "max_peak_reserved_mib": 1252.0,
+          "meets_criteria": true,
+          "practical": true
+        },
+        {
+          "L": 512,
+          "n": 3,
+          "n_success": 3,
+          "statuses": [
+            "success"
+          ],
+          "direct_spill_any": false,
+          "direct_spill_measured": true,
+          "max_spill_direct_mib": 0.0,
+          "inferred_spill_any": false,
+          "median_ttft_ms": 357.03470000044035,
+          "median_tpot_ms": 77.51106451612414,
+          "max_peak_reserved_mib": 1262.0,
+          "meets_criteria": true,
+          "practical": true
+        },
+        {
+          "L": 1024,
+          "n": 3,
+          "n_success": 3,
+          "statuses": [
+            "success"
+          ],
+          "direct_spill_any": false,
+          "direct_spill_measured": true,
+          "max_spill_direct_mib": 0.0,
+          "inferred_spill_any": false,
+          "median_ttft_ms": 488.69639999975334,
+          "median_tpot_ms": 119.14674838713367,
+          "max_peak_reserved_mib": 1310.0,
+          "meets_criteria": true,
+          "practical": true
+        },
+        {
+          "L": 2048,
+          "n": 3,
+          "n_success": 3,
+          "statuses": [
+            "success"
+          ],
+          "direct_spill_any": false,
+          "direct_spill_measured": true,
+          "max_spill_direct_mib": 0.0,
+          "inferred_spill_any": false,
+          "median_ttft_ms": 592.9979999982606,
+          "median_tpot_ms": 102.38703548390232,
+          "max_peak_reserved_mib": 1436.0,
+          "meets_criteria": true,
+          "practical": true
+        },
+        {
+          "L": 3072,
+          "n": 3,
+          "n_success": 3,
+          "statuses": [
+            "success"
+          ],
+          "direct_spill_any": false,
+          "direct_spill_measured": true,
+          "max_spill_direct_mib": 0.0,
+          "inferred_spill_any": false,
+          "median_ttft_ms": 941.8561000002228,
+          "median_tpot_ms": 99.28153870966908,
+          "max_peak_reserved_mib": 1598.0,
+          "meets_criteria": true,
+          "practical": true
+        },
+        {
+          "L": 4096,
+          "n": 3,
+          "n_success": 3,
+          "statuses": [
+            "success"
+          ],
+          "direct_spill_any": false,
+          "direct_spill_measured": true,
+          "max_spill_direct_mib": 0.0,
+          "inferred_spill_any": false,
+          "median_ttft_ms": 1258.8258999985555,
+          "median_tpot_ms": 74.24236774192738,
+          "max_peak_reserved_mib": 1808.0,
+          "meets_criteria": true,
+          "practical": true
+        },
+        {
+          "L": 5120,
+          "n": 3,
+          "n_success": 3,
+          "statuses": [
+            "success"
+          ],
+          "direct_spill_any": false,
+          "direct_spill_measured": true,
+          "max_spill_direct_mib": 0.0,
+          "inferred_spill_any": false,
+          "median_ttft_ms": 1558.92330000097,
+          "median_tpot_ms": 70.35188387095742,
+          "max_peak_reserved_mib": 2072.0,
+          "meets_criteria": true,
+          "practical": true
+        },
+        {
+          "L": 6144,
+          "n": 3,
+          "n_success": 3,
+          "statuses": [
+            "success"
+          ],
+          "direct_spill_any": false,
+          "direct_spill_measured": true,
+          "max_spill_direct_mib": 0.0,
+          "inferred_spill_any": false,
+          "median_ttft_ms": 1873.310400000264,
+          "median_tpot_ms": 69.07183225807638,
+          "max_peak_reserved_mib": 2390.0,
+          "meets_criteria": true,
+          "practical": true
+        },
+        {
+          "L": 8192,
+          "n": 3,
+          "n_success": 3,
+          "statuses": [
+            "success"
+          ],
+          "direct_spill_any": false,
+          "direct_spill_measured": true,
+          "max_spill_direct_mib": 0.0,
+          "inferred_spill_any": false,
+          "median_ttft_ms": 2467.983099999401,
+          "median_tpot_ms": 70.66729354840889,
+          "max_peak_reserved_mib": 2810.0,
+          "meets_criteria": true,
+          "practical": true
+        }
+      ],
+      "max_successful_context": 8192,
+      "max_practical_context": 8192,
+      "direct_oversubscription_threshold": null,
+      "inferred_oversubscription_threshold": null,
+      "direct_spill_measurable": true,
+      "first_failure": null,
+      "latency_degradation": null
+    }
+  },
+  "H-C1": [
+    {
+      "group": "qwen2.5-0.5b-instruct|gpu-fp16-none-sdpa",
+      "statement": "direct oversubscription threshold <= 6144",
+      "observed": 4096,
+      "holds": true
+    },
+    {
+      "group": "qwen2.5-0.5b-instruct|gpu-fp16-none-sdpa",
+      "statement": "max practical context <= 5120",
+      "observed": 3072,
+      "holds": true
+    },
+    {
+      "group": "qwen2.5-0.5b-instruct|gpu-fp16-none-sdpa-cudnn",
+      "statement": "max practical context == 8192",
+      "observed": 8192,
+      "holds": true
+    },
+    {
+      "group": "qwen2.5-0.5b-instruct|gpu-fp16-none-sdpa-cudnn",
+      "statement": "no direct spill at any length",
+      "observed": null,
+      "holds": true
+    },
+    {
+      "group": "qwen2.5-1.5b-instruct|gpu-fp16-nf4-sdpa",
+      "statement": "direct oversubscription threshold <= 6144",
+      "observed": 4096,
+      "holds": true
+    },
+    {
+      "group": "qwen2.5-1.5b-instruct|gpu-fp16-nf4-sdpa",
+      "statement": "max practical context <= 5120",
+      "observed": 3072,
+      "holds": true
+    },
+    {
+      "group": "qwen2.5-1.5b-instruct|gpu-fp16-nf4-sdpa-cudnn",
+      "statement": "max practical context == 8192",
+      "observed": 8192,
+      "holds": true
+    },
+    {
+      "group": "qwen2.5-1.5b-instruct|gpu-fp16-nf4-sdpa-cudnn",
+      "statement": "no direct spill at any length",
+      "observed": null,
+      "holds": true
+    }
+  ],
+  "H-C1_holds": true
+}

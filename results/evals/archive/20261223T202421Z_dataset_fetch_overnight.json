@@ -1,0 +1,193 @@
+{
+  "free_gib_before": 19.66,
+  "min_free_gib": 10.0,
+  "datasets": {
+    "gsm8k": {
+      "repo_id": "openai/gsm8k",
+      "revision": "740312add88f781978c0658806c59bc2815b9866",
+      "split": "test",
+      "license": "mit",
+      "config": "main",
+      "dry_run": {
+        "key": "gsm8k",
+        "split": "test",
+        "repo_id": "openai/gsm8k",
+        "revision": "740312add88f781978c0658806c59bc2815b9866",
+        "files": [
+          {
+            "path": "main/test-00000-of-00001.parquet",
+            "size_bytes": 419088
+          }
+        ]
+      },
+      "fetch": {
+        "key": "gsm8k",
+        "split": "test",
+        "repo_id": "openai/gsm8k",
+        "revision": "740312add88f781978c0658806c59bc2815b9866",
+        "files": [
+          {
+            "path": "main/test-00000-of-00001.parquet",
+            "size_bytes": 419088
+          }
+        ],
+        "local_paths": [
+          "C:\\Users\\gvsak\\.cache\\huggingface\\hub\\datasets--openai--gsm8k\\snapshots\\740312add88f781978c0658806c59bc2815b9866\\main\\test-00000-of-00001.parquet"
+        ],
+        "rows": 1319
+      },
+      "n_rows": 1319,
+      "columns": [
+        "answer",
+        "question"
+      ],
+      "file_sha256": [
+        "main/test-00000-of-00001.parquet:ee7b8da9e381df27b9e3f7758a159ab2bdaa4dbaa910546cbbc47e0cb44e4f59"
+      ],
+      "ok": true,
+      "free_gib_after": 19.66
+    },
+    "arc_easy": {
+      "repo_id": "allenai/ai2_arc",
+      "revision": "210d026faf9955653af8916fad021475a3f00453",
+      "split": "test",
+      "license": "cc-by-sa-4.0",
+      "config": "ARC-Easy",
+      "dry_run": {
+        "key": "arc_easy",
+        "split": "test",
+        "repo_id": "allenai/ai2_arc",
+        "revision": "210d026faf9955653af8916fad021475a3f00453",
+        "files": [
+          {
+            "path": "ARC-Easy/test-00000-of-00001.parquet",
+            "size_bytes": 346257
+          }
+        ]
+      },
+      "fetch": {
+        "key": "arc_easy",
+        "split": "test",
+        "repo_id": "allenai/ai2_arc",
+        "revision": "210d026faf9955653af8916fad021475a3f00453",
+        "files": [
+          {
+            "path": "ARC-Easy/test-00000-of-00001.parquet",
+            "size_bytes": 346257
+          }
+        ],
+        "local_paths": [
+          "C:\\Users\\gvsak\\.cache\\huggingface\\hub\\datasets--allenai--ai2_arc\\snapshots\\210d026faf9955653af8916fad021475a3f00453\\ARC-Easy\\test-00000-of-00001.parquet"
+        ],
+        "rows": 2376
+      },
+      "n_rows": 2376,
+      "columns": [
+        "answerKey",
+        "choices",
+        "id",
+        "question"
+      ],
+      "file_sha256": [
+        "ARC-Easy/test-00000-of-00001.parquet:4160597d618ae851c7eb04e281574f3f654776216ac6b6641588d64527b47177"
+      ],
+      "ok": true,
+      "free_gib_after": 19.65
+    },
+    "boolq": {
+      "repo_id": "google/boolq",
+      "revision": "35b264d03638db9f4ce671b711558bf7ff0f80d5",
+      "split": "validation",
+      "license": "cc-by-sa-3.0",
+      "config": "default",
+      "dry_run": {
+        "key": "boolq",
+        "split": "validation",
+        "repo_id": "google/boolq",
+        "revision": "35b264d03638db9f4ce671b711558bf7ff0f80d5",
+        "files": [
+          {
+            "path": "data/validation-00000-of-00001.parquet",
+            "size_bytes": 1257630
+          }
+        ]
+      },
+      "fetch": {
+        "key": "boolq",
+        "split": "validation",
+        "repo_id": "google/boolq",
+        "revision": "35b264d03638db9f4ce671b711558bf7ff0f80d5",
+        "files": [
+          {
+            "path": "data/validation-00000-of-00001.parquet",
+            "size_bytes": 1257630
+          }
+        ],
+        "local_paths": [
+          "C:\\Users\\gvsak\\.cache\\huggingface\\hub\\datasets--google--boolq\\snapshots\\35b264d03638db9f4ce671b711558bf7ff0f80d5\\data\\validation-00000-of-00001.parquet"
+        ],
+        "rows": 3270
+      },
+      "n_rows": 3270,
+      "columns": [
+        "answer",
+        "passage",
+        "question"
+      ],
+      "file_sha256": [
+        "data/validation-00000-of-00001.parquet:52355d11524b4b874a9b9dcc278feb10f672d52c4f4eff9872e695ede59820f8"
+      ],
+      "ok": true,
+      "free_gib_after": 19.65
+    },
+    "ifeval": {
+      "repo_id": "google/IFEval",
+      "revision": "966cd89545d6b6acfd7638bc708b98261ca58e84",
+      "split": "train",
+      "license": "apache-2.0",
+      "config": "default",
+      "dry_run": {
+        "key": "ifeval",
+        "split": "train",
+        "repo_id": "google/IFEval",
+        "revision": "966cd89545d6b6acfd7638bc708b98261ca58e84",
+        "files": [
+          {
+            "path": "ifeval_input_data.jsonl",
+            "size_bytes": 207111
+          }
+        ]
+      },
+      "fetch": {
+        "key": "ifeval",
+        "split": "train",
+        "repo_id": "google/IFEval",
+        "revision": "966cd89545d6b6acfd7638bc708b98261ca58e84",
+        "files": [
+          {
+            "path": "ifeval_input_data.jsonl",
+            "size_bytes": 207111
+          }
+        ],
+        "local_paths": [
+          "C:\\Users\\gvsak\\.cache\\huggingface\\hub\\datasets--google--IFEval\\snapshots\\966cd89545d6b6acfd7638bc708b98261ca58e84\\ifeval_input_data.jsonl"
+        ],
+        "rows": 541
+      },
+      "n_rows": 541,
+      "columns": [
+        "instruction_id_list",
+        "key",
+        "kwargs",
+        "prompt"
+      ],
+      "file_sha256": [
+        "ifeval_input_data.jsonl:6a85310ca8ce15eff755aa08a3a4ff931c7e273e7515ebb3c492ea85fd8288f2"
+      ],
+      "ok": true,
+      "free_gib_after": 19.65
+    }
+  },
+  "free_gib_after": 19.65,
+  "all_ok": true
+}
